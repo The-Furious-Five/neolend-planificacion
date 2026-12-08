@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="302" viewBox="0 0 1500 302">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect width="100%" height="58" fill="#0b3d91"/>
+  <text x="28" y="37" class="h">E-4.5 · Auditoría mensual de sesgo (regla 4/5 + prueba z)</text>
+  <style>
+    .h { fill:#ffffff; font:700 19px 'Segoe UI',Arial,sans-serif; }
+    .t { fill:#17233c; font:13px 'Cascadia Mono',Consolas,monospace; }
+  </style>
+  <text x="28" y="82" class="t">Período: 2026-12   n=2   alerta_global=False</text><text x="28" y="106" class="t"></text><text x="28" y="130" class="t">genero: impacto_dispar=1.0  z=None  p=None  alerta=False</text><text x="28" y="154" class="t">   F                n=2    aprobadas=2    tasa=1.0</text><text x="28" y="178" class="t">rango_edad: impacto_dispar=1.0  z=None  p=None  alerta=False</text><text x="28" y="202" class="t">   26-35            n=2    aprobadas=2    tasa=1.0</text><text x="28" y="226" class="t">zona: impacto_dispar=1.0  z=None  p=None  alerta=False</text><text x="28" y="250" class="t">   URBANA           n=2    aprobadas=2    tasa=1.0</text>
+  <text x="1130" y="284" class="t">NeoLend · evidencia generada 2026-12-08 23:34:30Z</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="398" viewBox="0 0 1500 398">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect width="100%" height="58" fill="#0b3d91"/>
+  <text x="28" y="37" class="h">E-4.4 · Reporte mensual a la Superintendencia firmado + acuse</text>
+  <style>
+    .h { fill:#ffffff; font:700 19px 'Segoe UI',Arial,sans-serif; }
+    .t { fill:#17233c; font:13px 'Cascadia Mono',Consolas,monospace; }
+  </style>
+  <text x="28" y="82" class="t">Período: 2026-12   decisiones=2   registros=10</text><text x="28" y="106" class="t">Totales por decisión: {'APROBADA': 2}</text><text x="28" y="130" class="t">Modelos usados: ['v1']</text><text x="28" y="154" class="t">raiz_hash: 02644aee1e8f756126ee860bb87152f88493ae0741095df1fc6c7b579e548c55</text><text x="28" y="178" class="t">firma: clave_id=auditoria-region-a-2 hash=cf890494d4736afbee976693b587c334cc0e330053fefaf9cbfaa061e07fa356</text><text x="28" y="202" class="t"></text><text x="28" y="226" class="t">POST /v1/reportes/superintendencia/enviar -&gt; acuse=SUP-ACK-69483B91</text><text x="28" y="250" class="t">recibido_en=2026-12-08T23:34:27.960Z</text><text x="28" y="274" class="t"></text><text x="28" y="298" class="t">Primeras decisiones del reporte:</text><text x="28" y="322" class="t">  SOL-0a1b2c3d4e5f  APROBADA   AUTOMATICA puntaje=792 banda=A modelo=v1</text><text x="28" y="346" class="t">  SOL-9853ca361464  APROBADA   AUTOMATICA puntaje=792 banda=A modelo=v1</text>
+  <text x="1130" y="380" class="t">NeoLend · evidencia generada 2026-12-08 23:34:27Z</text>
+</svg>
