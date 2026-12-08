@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 
 from neolend_common.bus import ClienteBus
 
-from . import api
+from . import api, consumidor
 from .config import Config
 from .db import inicializar
 from .servicio import ServicioScoring
@@ -29,5 +29,6 @@ def create_app(config: Config | None = None, bus=None) -> FastAPI:
         return {"servicio": config.nombre, "estado": "ok", "region": config.region}
 
     app.include_router(api.router)
+    app.include_router(consumidor.router)
     return app
 
