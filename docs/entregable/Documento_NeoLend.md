@@ -253,7 +253,7 @@ BOM, acuse del regulador, rotación de claves, WORM y verificador offline.
 | A4 | WORM diario 0444 + manifiesto firmado y retención a 10 años | `test_avanzado.py::test_a4_*` |
 | A5 | Prueba z de dos proporciones integrada al reporte de sesgo | `test_integracion_reportes.py` |
 | A6 | `tools/caos.py` (scoring caído durante carga) | script documentado en §7 |
-| A7 | `tools/demo_activo_activo.py` (dos regiones) | script documentado en §7 |
+| A7 | `tools/demo_activo_activo.py` (dos regiones; modo `--eventos-demo` sin depender de P1) | validado con dos regiones reales |
 
 ## 7. Pruebas
 
@@ -288,11 +288,29 @@ python tools/verificar_traza.py traza.json <clave_publica_b64>   # A2
 python tools/demo_manipulacion.py                                # E-4.3
 python tools/load_test.py --n 50                                 # T7 (requiere MVP 1)
 python tools/caos.py --duracion 20                               # A6 (requiere MVP 1/2)
-python tools/demo_activo_activo.py                               # A7 (requiere MVP 1)
+python tools/demo_activo_activo.py                               # A7 (dos regiones; --eventos-demo sin MVP 1)
 ./tools/split_repos.sh                                           # H4
 ```
 
-### 7.3 Pruebas manuales humanas
+### 7.3 Despliegue activo-activo (A7)
+
+Con las dos regiones levantadas:
+
+```bash
+# Región B
+python tools/run_all.py --solo bus,simulador,auditoria --region region-b \
+  --puerto-base 9000 --bus-par http://localhost:8000 --silencioso
+# Región A
+python tools/run_all.py --solo bus,simulador,auditoria \
+  --bus-par http://localhost:9000 --silencioso
+# Verificación (no requiere el MVP 1)
+python tools/demo_activo_activo.py --eventos-demo
+```
+
+Resultado validado: los 5 eventos publicados en el bus de A aparecen con el mismo
+`evento_id` y `hash_evento` en la auditoría de A y en la de B, y las dos cadenas son válidas.
+
+### 7.4 Pruebas manuales humanas
 
 Lista en `docs/plan/07_PRUEBAS_MANUALES.md` y en la sección 8 de cada archivo
 `docs/equipo/<NOMBRE>.md`. Para P5: abrir `http://localhost:8008/consola-regulador`, buscar una

@@ -19,7 +19,7 @@
 - [x] A4 — retención de 10 años + export WORM diario 0444 con manifiesto firmado
 - [x] A5 — sesgo con regla 4/5 + prueba z de dos proporciones (`n`, tasas, z, p_valor, alerta)
 - [x] A6 — `tools/caos.py` implementado (requiere MVP 1/2 levantado para el informe real)
-- [x] A7 — `tools/demo_activo_activo.py` implementado (requiere dos regiones levantadas)
+- [x] A7 — `tools/demo_activo_activo.py`; validado con dos regiones reales y `--eventos-demo` (5 eventos idénticos en la auditoría de A y de B, ambas cadenas válidas)
 
 ## Pruebas manuales
 - [ ] Mi lista de la sección 8 (hora: __:__) — pendiente de revisión humana (H7/H8)
