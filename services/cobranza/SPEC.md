@@ -38,7 +38,7 @@ Para los créditos **activos** del documento: `tasa_nueva = max(0.015, tasa - 0.
 Genera los registros `{credito_id, documento_numero, saldo, dias_mora_max, estado}`, calcula el hash SHA-256 del JSON canónico, lo envía a `POST /v1/buro/reportes` del simulador y publica `ReporteBuroGenerado` (con `acuse_buro`).
 
 ## 7. API de consulta
-`GET /v1/prestamos/{credito_id}` (cronograma, estado y saldo) · `GET /v1/prestamos?estado=EN_MORA` · `GET /v1/recordatorios?credito_id=` · `GET /salud`.
+`GET /v1/prestamos/{credito_id}` → `{"credito_id", "documento_numero", "estado", "tasa_mensual", "saldo_capital_usd", "cuotas": [{"numero", "vence_en", "capital", "interes", "cuota", "saldo_despues", "pagada", "dias_mora"}]}` (404 si no existe) · `GET /v1/prestamos?estado=EN_MORA` · `GET /v1/recordatorios?credito_id=` · `GET /salud`.
 
 ## Pruebas obligatorias
 - [ ] Unit: el cronograma de ANA suma un capital de 300,00 y las 6 cuotas valen 53,56 (la última ajusta); los intereses son decrecientes.

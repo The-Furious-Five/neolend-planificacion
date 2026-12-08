@@ -18,7 +18,7 @@
 | Método y ruta | Descripción |
 |---|---|
 | `GET /v1/desembolsos/{id}` | detalle (la cuenta se muestra enmascarada, `****0001`) |
-| `GET /v1/desembolsos?credito_id=&estado=` | lista |
+| `GET /v1/desembolsos?credito_id=&estado=` | lista `[{"desembolso_id", "credito_id", "canal", "proveedor", "estado", "monto_usd", "codigo_retiro", "intentos", "uso_canal_respaldo"}]` (estados: `PENDIENTE`, `PROCESANDO`, `COMPLETADO`, `FALLIDO`, `RETIRADO`) |
 | `POST /v1/desembolsos/{id}/reintentar` | reintenta un `FALLIDO` (409 si ya está `COMPLETADO`) |
 | `POST /v1/corresponsales/retiros/confirmar` | `{"codigo_retiro", "corresponsal_id"}` → marca `RETIRADO` (404 si el código no existe, 409 si ya fue retirado o venció) |
 | `GET /v1/canales` | estado por canal: intentos, éxitos y fallos (evidencia) |
