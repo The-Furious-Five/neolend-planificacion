@@ -2,7 +2,7 @@
 
 > Solo Nicole (o su agente) edita este archivo. Actualízalo en cada checkpoint.
 
-- [ ] Preparación (doctor en verde, primer push)
+- [x] Preparación (doctor en verde, primer push)
 - [x] T1 **(OBLIGATORIA)**: modelo de referencia vs resultados_esperados (8×v1/v2×0/1 curso) + propiedad SHAP + adaptadores fake (74 passed)
 - [ ] T2 **(OBLIGATORIA)**
 - [ ] T3 **(OBLIGATORIA)**
