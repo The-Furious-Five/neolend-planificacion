@@ -3,7 +3,7 @@
 > Solo Nicole (o su agente) edita este archivo. Actualízalo en cada checkpoint.
 
 - [ ] Preparación (doctor en verde, primer push)
-- [ ] T1 **(OBLIGATORIA)**
+- [x] T1 **(OBLIGATORIA)**: modelo de referencia vs resultados_esperados (8×v1/v2×0/1 curso) + propiedad SHAP + adaptadores fake (74 passed)
 - [ ] T2 **(OBLIGATORIA)**
 - [ ] T3 **(OBLIGATORIA)**
 - [ ] T4 **(OBLIGATORIA)**
@@ -24,7 +24,7 @@
 - [ ] Prueba cruzada recibida y bugs resueltos
 
 ## Resultado de pruebas (pega la última línea)
-- CP1 (19:50):
+- CP1 (19:50): T1 scoring `74 passed`
 - CP2 (20:25):
 - CP3 (20:45):
 
