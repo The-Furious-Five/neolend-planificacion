@@ -55,9 +55,9 @@ Empieza ahora por la primera tarea y muéstrame el resultado de las pruebas al t
 | T3 **(OBLIGATORIA)** | auditoria: `GET /v1/trazas/{id}` (dictamen + `firma_paquete`) + `GET /v1/verificacion/cadena` + claves públicas | 20:15 | contrato de traza + firma verificable |
 | T4 **(OBLIGATORIA)** | auditoria: reporte de superintendencia (JSON/CSV firmado) + envío al regulador (simulador) + reporte de sesgo | 20:30 | integración |
 | T5 | auditoria: `/consola-regulador` (HTML) + `tools/demo_manipulacion.py` | 20:40 | captura E-4.3 |
-| T6 **(OBLIGATORIA, sesión B desde las 19:15)** | Integración: correr `python tools/test_all.py` cada 20 min, revisar `docs/estado/*` y avisar al responsable de lo que esté en rojo; completar `docs/entregable/caratula.md` (H3) | continuo | CI en verde |
+| T6 **(OBLIGATORIA, sesión B desde las 19:15)** | Integración: correr `python tools/test_all.py` cada 20 min, revisar `docs/estado/*` y avisar al responsable de lo que esté en rojo; completar `docs/entregable/informe/datos.tex` (H3) | continuo | CI en verde |
 | T7 **(OBLIGATORIA)** | `tools/load_test.py` (N solicitudes concurrentes, p50/p95, porcentaje bajo 60 s) y `tools/split_repos.sh` (por si aplica H4) | 20:30 | salida del load test para la captura E-5.1 |
-| T8 **(OBLIGATORIA)** | 20:25–20:45 correr E2E por MVP; 20:45–21:07 armar el documento con `docs/entregable/PLANTILLA_DOCUMENTO.md` y exportar a PDF; **21:08 subir al LMS** (H9) | 21:08 | PDF subido |
+| T8 **(OBLIGATORIA)** | 20:25–20:45 correr E2E por MVP; 20:30 ensayo `python tools/generar_informe.py` (verificar que hay `pdflatex`); 21:00 versión final con `python tools/generar_informe.py --pruebas --e2e` (guía: `docs/entregable/PLANTILLA_DOCUMENTO.md`); **21:08 subir al LMS** (H9) | 21:08 | PDF subido |
 
 Comando de pruebas: `python tools/test_all.py --solo <servicio>` · Todo: `python tools/test_all.py` · Sistema: `python tools/run_all.py` y luego `python tools/test_all.py --e2e`.
 

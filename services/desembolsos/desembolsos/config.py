@@ -1,3 +1,4 @@
+import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -27,3 +28,11 @@ class Config:
     # Opciones del servicio (agregar aquí las de tu SPEC, siempre con valor por defecto)
     procesamiento_sincrono: bool = field(default_factory=lambda: _env("PROCESAMIENTO_SINCRONO", "false") == "true")
     publicar_inmediato: bool = True
+    desembolsos_url: str = field(default_factory=lambda: _env("DESEMBOLSOS_URL", "http://localhost:8004"))
+    esperas_reintento: tuple = (0.5, 1.0, 2.0)  # 3 intentos por canal; (0, 0, 0) en pruebas
+    banco_asincrono: bool = field(default_factory=lambda: _env("BANCO_ASINCRONO", "true") == "true")
+    conciliar_tras_s: float = field(default_factory=lambda: float(_env("CONCILIAR_TRAS_S", "60")))
+    # Límite diario (USD) por proveedor; los que no aparecen no tienen límite
+    limites_diarios: dict = field(default_factory=lambda: json.loads(
+        _env("LIMITES_DIARIOS", '{"BILLETERA_A": 10000, "BILLETERA_B": 10000}')))
+    intervalo_fondo_s: float = 2.0  # hilo que publica el outbox y concilia; 0 = apagado (pruebas)

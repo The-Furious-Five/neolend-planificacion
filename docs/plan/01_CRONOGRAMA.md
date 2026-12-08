@@ -12,7 +12,7 @@ Todos trabajan con agentes avanzados (Claude Code o Codex), **dos sesiones en pa
 | 20:40–20:50 | **Pruebas manuales, ronda 2** (cruzadas) + corrección de P0/P1 | Rotación de `docs/plan/07_PRUEBAS_MANUALES.md` | bugs P0/P1 corregidos |
 | **20:50** | **CP3 y congelamiento** | No se agregan funciones; solo se corrigen P0 | `python tools/test_all.py --e2e` en verde |
 | 20:50–20:58 | **Ronda 3: guion de demo** + capturas | P5 maneja; cada persona captura lo suyo | `docs/entregable/capturas/` completo |
-| 20:58–21:07 | Ensamblado | P5 arma el documento (la plantilla ya trae arquitectura y ADRs) y exporta a PDF | PDF |
+| 20:58–21:07 | Ensamblado | P5 completa `datos.tex` (H8) y corre `python tools/generar_informe.py --pruebas --e2e` (el informe LaTeX ya trae arquitectura, ADR, tareas, dailys y capturas) | PDF |
 | 21:07–21:10 | **Entrega** | Subir al LMS (H9) | acuse del LMS |
 | 21:10–21:20 | Margen | Consultas del docente | — |
 

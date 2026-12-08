@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeoLend · Consola del Regulador</title>
+  <style>
+    :root { --azul:#0b3d91; --verde:#0f9d58; --rojo:#c5221f; --gris:#f4f6fa; --texto:#17233c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; color:var(--texto); background:var(--gris); }
+    header { background:linear-gradient(120deg,#0b3d91,#1957c2); color:#fff; padding:18px 28px; }
+    header h1 { margin:0; font-size:20px; letter-spacing:.3px; }
+    header p { margin:4px 0 0; opacity:.85; font-size:13px; }
+    main { max-width:1180px; margin:22px auto; padding:0 18px 60px; }
+    .barra { display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:#fff; padding:14px; border-radius:12px; box-shadow:0 2px 10px #0b3d9114; }
+    input { flex:1; min-width:240px; padding:10px 12px; border:1px solid #c9d3e5; border-radius:8px; font-size:14px; }
+    button { padding:10px 14px; border:0; border-radius:8px; background:var(--azul); color:#fff; font-weight:600; cursor:pointer; }
+    button.sec { background:#e8eefb; color:var(--azul); }
+    .estado { margin-top:12px; padding:10px 12px; border-radius:8px; background:#fff; font-size:13px; box-shadow:0 1px 6px #0b3d9110; }
+    .ok { color:var(--verde); font-weight:700; } .falla { color:var(--rojo); font-weight:700; }
+    .rejilla { display:grid; grid-template-columns: 1.1fr .9fr; gap:16px; margin-top:16px; }
+    @media (max-width:900px){ .rejilla{ grid-template-columns:1fr; } }
+    .tarjeta { background:#fff; border-radius:12px; padding:16px; box-shadow:0 2px 10px #0b3d9114; }
+    .tarjeta h2 { font-size:15px; margin:0 0 12px; text-transform:uppercase; letter-spacing:.6px; color:#52627f; }
+    .linea { border-left:3px solid #cfd9ee; margin-left:8px; padding:0 0 14px 16px; position:relative; }
+    .linea:last-child { padding-bottom:0; }
+    .linea::before { content:""; position:absolute; left:-7px; top:3px; width:11px; height:11px; border-radius:50%; background:var(--azul); }
+    .linea .tipo { font-weight:700; font-size:13.5px; }
+    .linea .meta { color:#6b7894; font-size:12px; margin:2px 0 7px; }
+    .insignia { display:inline-block; padding:2px 7px; border-radius:999px; font-size:11px; font-weight:700; margin-right:5px; }
+    .si { background:#e6f4ea; color:var(--verde); } .no { background:#fce8e6; color:var(--rojo); }
+    .neutro { background:#eef1f7; color:#52627f; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th,td { text-align:left; padding:7px 8px; border-bottom:1px solid #edf0f6; vertical-align:top; }
+    th { color:#52627f; font-size:11.5px; text-transform:uppercase; letter-spacing:.4px; }
+    .barra-shap { height:9px; border-radius:5px; background:#e8eefb; overflow:hidden; min-width:70px; }
+    .barra-shap span { display:block; height:100%; }
+    .dec { font-size:22px; font-weight:800; margin:4px 0 0; }
+    .motivos { color:#52627f; font-size:13px; }
+    .chip { display:inline-block; background:#eef1f7; color:#34435f; border-radius:6px; padding:3px 8px; margin:2px 4px 2px 0; font-size:12px; }
+    .nota { font-size:12px; color:#6b7894; margin-top:10px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>NeoLend · Consola del Regulador</h1>
+  <p>Trazabilidad completa de las decisiones de crédito · firmas Ed25519 · cadena de hashes inmutable · retención 10 años</p>
+</header>
+<main>
+  <div class="barra">
+    <input id="solicitud" placeholder="SOL-0a1b2c3d4e5f (o pega el ID de la solicitud)" autocomplete="off">
+    <button onclick="buscar()">Buscar traza</button>
+    <button class="sec" onclick="verificarCadena()">Verificar cadena completa</button>
+    <button class="sec" onclick="cargarSesgo()">Reporte de sesgo</button>
+    <button class="sec" onclick="cargarAnclaje()">Anclaje Merkle del mes</button>
+  </div>
+  <div id="estado" class="estado">Escribe una solicitud y pulsa <strong>Buscar traza</strong>.</div>
+
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h2>Línea de tiempo auditada</h2>
+      <div id="linea"><p class="nota">Sin datos todavía.</p></div>
+    </section>
+    <section class="tarjeta">
+      <h2>Dictamen regulatorio</h2>
+      <div id="dictamen"><p class="nota">Sin datos todavía.</p></div>
+    </section>
+  </div>
+
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h2>Variables de entrada y pesos del modelo</h2>
+      <div id="variables"><p class="nota">Sin datos todavía.</p></div>
+    </section>
+    <section class="tarjeta">
+      <h2>Explicación SHAP (contribución al riesgo)</h2>
+      <div id="shap"><p class="nota">Sin datos todavía.</p></div>
+    </section>
+  </div>
+
+  <div class="rejilla">
+    <section class="tarjeta">
+      <h2>Reporte de sesgo</h2>
+      <div id="sesgo"><p class="nota">Pulsa «Reporte de sesgo».</p></div>
+    </section>
+    <section class="tarjeta">
+      <h2>Anclaje Merkle</h2>
+      <div id="anclaje"><p class="nota">Pulsa «Anclaje Merkle del mes».</p></div>
+    </section>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (x) => (x === null || x === undefined) ? "—" : (Number(x) * 100).toFixed(2) + " %";
+const num = (x) => (x === null || x === undefined) ? "—" : Number(x).toFixed(4);
+
+function insignia(ok, textoSi, textoNo) {
+  return `<span class="insignia ${ok ? 'si' : 'no'}">${ok ? '✔ ' + (textoSi || 'OK') : '✖ ' + (textoNo || 'FALLA')}</span>`;
+}
+
+async function buscar() {
+  const sid = $("solicitud").value.trim();
+  if (!sid) return;
+  $("estado").innerHTML = "Consultando la traza…";
+  try {
+    const r = await fetch(`/v1/trazas/${encodeURIComponent(sid)}`);
+    const t = await r.json();
+    if (!r.ok) { $("estado").innerHTML = `<span class="falla">${esc(t?.error?.mensaje || r.status)}</span>`; return; }
+    $("estado").innerHTML = insignia(t.cadena_valida, "Cadena válida", "Cadena inválida") +
+      insignia(!!t.firma_paquete, "Paquete firmado", "Sin firma") +
+      `<span class="insignia neutro">${t.registros.length} registros</span>` +
+      `<span class="insignia neutro">clave ${esc(t.firma_paquete.clave_id)}</span>`;
+    pintarLinea(t);
+    pintarDictamen(t.dictamen);
+    pintarVariables(t.dictamen);
+    pintarShap(t.dictamen);
+  } catch (e) {
+    $("estado").innerHTML = `<span class="falla">${esc(e)}</span>`;
+  }
+}
+
+function pintarLinea(t) {
+  $("linea").innerHTML = t.registros.map((r) => {
+    const firma = r.firma_valida ? insignia(true, "Firma") : insignia(false, "", "Firma");
+    const origen = r.verificacion_origen === "FIRMA_SCORING_VALIDA" ? insignia(true, "Firma scoring") : "";
+    const desc = r.datos ? `<span class="chip">${esc(r.tipo === "ScoreCalculado" ? ('puntaje ' + esc(r.datos.puntaje) + ' · banda ' + esc(r.datos.banda)) : (r.datos.decision || r.datos.resultado || r.datos.estado || ''))}</span>` : "";
+    return `<div class="linea">
+      <div class="tipo">${esc(r.tipo)}</div>
+      <div class="meta">#${r.secuencia} · ${esc(r.registrado_en)} · ${esc(r.fuente)} · ${esc(r.registro_id)}</div>
+      ${firma}${origen}${desc}
+      <div class="meta">hash ${esc(String(r.hash_registro).slice(0, 24))}…</div>
+    </div>`;
+  }).join("");
+}
+
+function pintarDictamen(d) {
+  const clase = d.decision_final === "APROBADA" ? "ok" : (d.decision_final === "RECHAZADA" ? "falla" : "");
+  $("dictamen").innerHTML = `
+    <div class="dec ${clase}">${esc(d.decision_final)}</div>
+    <p class="motivos">${(d.motivos || []).map(m => `<span class="chip">${esc(m)}</span>`).join("") || "Sin motivos"}</p>
+    <table>
+      <tr><th>Puntaje</th><td>${esc(d.puntaje)} · banda ${esc(d.banda)}</td></tr>
+      <tr><th>PD</th><td>${pct(d.probabilidad_incumplimiento)}</td></tr>
+      <tr><th>Modelo</th><td>${esc(d.modelo_version)} · ${esc(d.modelo_color || "")}</td></tr>
+      <tr><th>Política</th><td>${esc(d.politica_version || "—")}</td></tr>
+      <tr><th>Tipo decisión</th><td>${esc(d.tipo_decision || "—")} ${d.analista_id ? '· analista ' + esc(d.analista_id) : ''}</td></tr>
+      <tr><th>Firma scoring</th><td>${insignia(d.firma_scoring_valida, "Válida", "Inválida")}</td></tr>
+      <tr><th>Intercepto</th><td>${num(d.intercepto)}</td></tr>
+    </table>`;
+}
+
+function pintarVariables(d) {
+  const vars = d.variables_entrada || {}, pesos = d.pesos_modelo || {};
+  const claves = Object.keys(vars).sort();
+  if (!claves.length) { $("variables").innerHTML = '<p class="nota">Sin variables.</p>'; return; }
+  $("variables").innerHTML = `<table><tr><th>Variable</th><th>Valor</th><th>Peso</th><th>Aporte</th></tr>` +
+    claves.map(k => `<tr><td>${esc(k)}</td><td>${num(vars[k])}</td><td>${num(pesos[k])}</td><td>${num((vars[k] || 0) * (pesos[k] || 0))}</td></tr>`).join("") +
+    `</table>`;
+}
+
+function pintarShap(d) {
+  const filas = (d.explicacion_shap || []).slice().sort((a, b) => Math.abs(b.contribucion) - Math.abs(a.contribucion));
+  if (!filas.length) { $("shap").innerHTML = '<p class="nota">Sin explicación SHAP.</p>'; return; }
+  const max = Math.max(...filas.map(f => Math.abs(f.contribucion)), 0.0001);
+  $("shap").innerHTML = `<table><tr><th>Variable</th><th>Contribución</th><th></th></tr>` +
+    filas.map(f => {
+      const ancho = Math.max(4, Math.abs(f.contribucion) / max * 100);
+      const color = f.contribucion <= 0 ? "var(--verde)" : "var(--rojo)";
+      return `<tr><td>${esc(f.variable)}</td><td>${num(f.contribucion)}</td>
+        <td><div class="barra-shap"><span style="width:${ancho}%;background:${color}"></span></div></td></tr>`;
+    }).join("") + `</table>
+    <p class="nota">Verde reduce el riesgo; rojo lo aumenta. Base SHAP: ${num(d.shap_valor_base)}.</p>`;
+}
+
+async function verificarCadena() {
+  $("estado").innerHTML = "Recalculando toda la cadena…";
+  try {
+    const r = await fetch("/v1/verificacion/cadena");
+    const j = await r.json();
+    $("estado").innerHTML = insignia(j.valida, `Cadena válida (${j.registros} registros)`, `Cadena inválida · primer error en #${j.primer_error?.secuencia} (${j.primer_error?.motivo})`);
+  } catch (e) { $("estado").innerHTML = `<span class="falla">${esc(e)}</span>`; }
+}
+
+async function cargarSesgo() {
+  const periodo = prompt("Período (AAAA-MM)", new Date().toISOString().slice(0, 7));
+  if (!periodo) return;
+  const r = await fetch(`/v1/reportes/sesgo?periodo=${encodeURIComponent(periodo)}`);
+  const j = await r.json();
+  if (!r.ok) { $("sesgo").innerHTML = `<span class="falla">${esc(j?.error?.mensaje)}</span>`; return; }
+  const attrs = j.atributos || {};
+  $("sesgo").innerHTML = `<p class="nota">n = ${j.n} · alerta global: ${insignia(!!j.alerta_global, "SÍ", "No")}</p>` +
+    Object.entries(attrs).map(([k, v]) => `<h3 style="font-size:13px;margin:10px 0 4px">${esc(k)}</h3>
+      <table><tr><th>Grupo</th><th>n</th><th>Aprobadas</th><th>Tasa</th></tr>` +
+      Object.entries(v.tasas || {}).map(([g, t]) => `<tr><td>${esc(g)}</td><td>${t.n}</td><td>${t.aprobadas}</td><td>${pct(t.tasa)}</td></tr>`).join("") +
+      `</table><p class="nota">impacto dispar ${num(v.impacto_dispar)} · z ${num(v.z)} · p ${num(v.p_valor)} ${v.alerta ? '· <span class="falla">ALERTA</span>' : ''}</p>`).join("");
+}
+
+async function cargarAnclaje() {
+  const periodo = prompt("Período (AAAA-MM o AAAA-MM-DD)", new Date().toISOString().slice(0, 7));
+  if (!periodo) return;
+  const r = await fetch(`/v1/anclajes?periodo=${encodeURIComponent(periodo)}`);
+  const j = await r.json();
+  if (!r.ok) { $("anclaje").innerHTML = `<span class="falla">${esc(j?.error?.mensaje)}</span>`; return; }
+  $("anclaje").innerHTML = `<table>
+    <tr><th>Período</th><td>${esc(j.periodo)}</td></tr>
+    <tr><th>Hojas</th><td>${j.registros}</td></tr>
+    <tr><th>Raíz Merkle</th><td style="word-break:break-all">${esc(j.raiz)}</td></tr>
+    <tr><th>Clave</th><td>${esc(j.firma.clave_id)}</td></tr>
+    <tr><th>Firmado</th><td>${insignia(true, "Sello de tiempo")}</td></tr>
+  </table>`;
+}
+</script>
+</body>
+</html>

@@ -12,3 +12,16 @@ logs/
 *.egg-info/
 build/
 dist/
+# Informe LaTeX: archivos intermedios (los PDF de diagramas y el PDF final sí se suben)
+docs/entregable/informe/*.aux
+docs/entregable/informe/*.log
+docs/entregable/informe/*.out
+docs/entregable/informe/*.toc
+docs/entregable/informe/*.fls
+docs/entregable/informe/*.fdb_latexmk
+docs/entregable/informe/diagramas/*.aux
+docs/entregable/informe/diagramas/*.log
+docs/entregable/informe/informe.pdf
+docs/entregable/informe/caratula.pdf
+docs/entregable/informe_overleaf.zip
+docs/entregable/documento.html

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="278" viewBox="0 0 1500 278">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <rect width="100%" height="58" fill="#0b3d91"/>
+  <text x="28" y="37" class="h">E-4.3 · Manipulación de un registro detectada en la secuencia exacta</text>
+  <style>
+    .h { fill:#ffffff; font:700 19px 'Segoe UI',Arial,sans-serif; }
+    .t { fill:#17233c; font:13px 'Cascadia Mono',Consolas,monospace; }
+  </style>
+  <text x="28" y="82" class="t">Base de datos: C:\Users\Juan Jose\Desktop\Ingenieria de Sistemas\Arquitectura de Software\neolend-planificacion\services\auditoria\data\region-a\auditoria.db</text><text x="28" y="106" class="t">Registro objetivo: AUD-1b90eb5a9996 (secuencia 6)</text><text x="28" y="130" class="t">Antes: valida=True registros=10</text><text x="28" y="154" class="t">[!!] Se altero un byte del payload_cifrado del registro #6.</text><text x="28" y="178" class="t">Despues: valida=False primer_error={'secuencia': 6, 'motivo': 'payload_no_descifrable: InvalidTag'}</text><text x="28" y="202" class="t">RESULTADO: OK: la manipulacion fue detectada en la secuencia exacta</text><text x="28" y="226" class="t">Restaurado: valida=True (el trigger append-only quedo activo)</text>
+  <text x="1130" y="260" class="t">NeoLend · evidencia generada 2026-12-08 23:34:20Z</text>
+</svg>

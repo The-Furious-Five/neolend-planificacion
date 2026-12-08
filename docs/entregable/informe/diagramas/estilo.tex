@@ -1,0 +1,44 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[none]{hyphenat}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.symbols,shapes.multipart,fit,backgrounds,calc}
+\definecolor{ucbblue}{HTML}{003B71}
+\definecolor{ucbyellow}{HTML}{FFC600}
+\definecolor{c4persona}{HTML}{08427B}
+\definecolor{c4sistema}{HTML}{1168BD}
+\definecolor{c4cont}{HTML}{438DD5}
+\definecolor{c4comp}{HTML}{85BBF0}
+\definecolor{c4ext}{HTML}{8C8C8C}
+\definecolor{c4base}{HTML}{2E7D32}
+\definecolor{c4broker}{HTML}{C05600}
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  caja/.style={rectangle,rounded corners=3pt,draw=#1!70!black,fill=#1,text=white,align=center,
+               font=\footnotesize,inner sep=4pt,minimum height=11mm,text width=29mm},
+  persona/.style={caja=c4persona},
+  sistema/.style={caja=c4sistema,text width=38mm,minimum height=16mm},
+  externo/.style={caja=c4ext},
+  cont/.style={caja=c4cont},
+  comp/.style={caja=c4comp,text=black},
+  base/.style={cylinder,shape border rotate=90,aspect=0.18,draw=c4base!70!black,fill=c4base,text=white,
+               align=center,font=\scriptsize,minimum height=11mm,text width=22mm,inner sep=2pt},
+  broker/.style={caja=c4broker,text width=34mm},
+  rel/.style={->,draw=black!65,thick},
+  relt/.style={font=\scriptsize,text=black!80,fill=white,inner sep=1pt,align=center},
+  limite/.style={draw=black!50,dashed,rounded corners=6pt,inner sep=7pt},
+  etiqueta/.style={font=\scriptsize\bfseries,text=black!60,anchor=north west},
+}
+% --- Agregados para NeoLend ---
+\usepackage{amssymb}
+\definecolor{c4seg}{HTML}{6A1B9A}
+\tikzset{
+  seg/.style={caja=c4seg},
+  estado/.style={circle,draw=c4sistema!70!black,fill=c4sistema,text=white,font=\footnotesize\bfseries,minimum size=20mm,align=center},
+  paso/.style={caja=c4cont,text width=34mm},
+  decision/.style={diamond,aspect=2.2,draw=c4broker!70!black,fill=c4broker,text=white,font=\scriptsize,align=center,inner sep=1pt,text width=22mm},
+  nota/.style={rectangle,draw=black!35,fill=yellow!12,font=\scriptsize,align=left,inner sep=3pt,text width=#1},
+  nota/.default=40mm,
+}

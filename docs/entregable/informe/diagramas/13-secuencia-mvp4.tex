@@ -1,0 +1,23 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\usepackage{pgf-umlsd}
+\renewcommand{\mess}[4][0]{\stepcounter{seqlevel}\path(#2)+(0,-\theseqlevel*\unitfactor-0.7*\unitfactor) node (mess from) {};\addtocounter{seqlevel}{#1}\path(#4)+(0,-\theseqlevel*\unitfactor-0.7*\unitfactor) node (mess to) {};\draw[->,>=angle 60] (mess from) -- (mess to) node[midway,above,font=\scriptsize,text width=40mm,align=center] {#3};}
+\begin{document}
+\footnotesize
+\begin{sequencediagram}\renewcommand{\unitfactor}{1.0}
+\newinst{bus}{\shortstack{Bus de\\eventos}}
+\newinst[2.0]{aud}{auditoria}
+\newinst[2.0]{sco}{scoring}
+\newinst[2.0]{reg}{\shortstack{Superintendencia\\(consola y API)}}
+\mess{bus}{cualquier evento (sobre firmado si es ScoreCalculado)}{aud}
+\begin{call}{aud}{GET /v1/claves-publicas}{sco}{clave Ed25519}
+\end{call}
+\begin{call}{aud}{hash\_registro = sha256(anterior + evento + secuencia + ts); firma; AES-256-GCM}{aud}{}
+\end{call}
+\begin{call}{reg}{GET /v1/trazas/\{solicitud\}}{aud}{variables, pesos, SHAP, decisión, firmas, firma\_paquete}
+\end{call}
+\begin{call}{reg}{GET /v1/verificacion/cadena}{aud}{válida (o secuencia alterada)}
+\end{call}
+\mess{aud}{reporte mensual firmado (JSON/CSV) y sesgo (regla 4/5)}{reg}
+\end{sequencediagram}
+\end{document}

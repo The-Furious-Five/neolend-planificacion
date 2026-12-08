@@ -1,0 +1,12 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=4mm,
+  capa/.style={rectangle,rounded corners=3pt,draw=#1!70!black,fill=#1,text=white,font=\footnotesize,align=center,text width=118mm,minimum height=13mm,inner sep=3pt}]
+\node[capa=c4persona] (p) {\textbf{Presentación}\\\scriptsize app móvil web (/app) · POS de comercios (/pos) · consola del analista (/analista) · portal de inversionistas (/portal) · academia (/academia) · consola del regulador (/consola-regulador)};
+\node[capa=c4cont,below=of p] (n) {\textbf{Negocio} (un microservicio FastAPI por capacidad)\\\scriptsize solicitudes (saga, política) · scoring (modelo, SHAP, blue/green) · fraude · desembolsos · cobranza · inversionistas · educacion · auditoria};
+\node[capa=c4broker,below=of n] (i) {\textbf{Integración}\\\scriptsize eventos con sobre común (17 tipos, JSON Schema) · outbox · consumidores idempotentes · bus HTTP (MVP) / Kafka (producción) · HTTP síncrono solo en la saga};
+\node[capa=c4base,below=of i] (d) {\textbf{Datos} (una base por servicio)\\\scriptsize event store y modelos de lectura · ledger encadenado · plantillas biométricas cifradas · SQLite (MVP) / PostgreSQL (producción)};
+\node[capa=c4seg,right=5mm of $(n.north east)!0.5!(i.south east)$,text width=26mm,minimum height=56mm,anchor=west] (s) {\textbf{Transversal}\\[3pt]\scriptsize Seguridad: Ed25519, AES-256-GCM, HSM/KMS\\[3pt]Residencia de datos\\[3pt]Observabilidad: /salud, /metrics, correlacion\_id\\[3pt]Pruebas: unitarias, integración, contrato, E2E, carga};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=9mm and 9mm]
+\node[comp] (api) {\textbf{API REST + UI}\\\scriptsize POST /v1/solicitudes, revisiones, /app, /analista};
+\node[comp,right=of api] (cmd) {\textbf{Manejador de comandos}\\\scriptsize valida, Idempotency-Key, carga el agregado};
+\node[comp,right=of cmd] (saga) {\textbf{Saga de originación}\\\scriptsize OCR → fraude → scoring → decisión (85 s, reanudable)};
+\node[comp,below=of cmd] (agr) {\textbf{Agregado Solicitud}\\\scriptsize aplicar / reconstruir, versión, snapshots};
+\node[comp,below=of saga] (pol) {\textbf{Política POL-2026-12}\\\scriptsize límites, bandas, tasas, motivos de revisión};
+\node[comp,below=of agr] (es) {\textbf{Event store}\\\scriptsize solo inserción, UNIQUE(agregado, versión), cadena de hashes};
+\node[comp,left=of es] (proy) {\textbf{Proyecciones (CQRS)}\\\scriptsize rm\_solicitudes, rm\_revisiones (reconstruibles)};
+\node[comp,right=of es] (out) {\textbf{Outbox + publicador}\\\scriptsize misma transacción, envío cada 0,5 s};
+\node[comp,above=of api] (cons) {\textbf{Consumidor de eventos}\\\scriptsize CursoCompletado, Desembolso*; idempotente};
+\node[base,below=of es] (db) {solicitudes.db\\eventos · outbox · rm\_*};
+\node[externo,right=of pol] (fra) {\textbf{fraude}\\\scriptsize POST /v1/verificaciones};
+\node[externo,above=of fra] (sco) {\textbf{scoring}\\\scriptsize POST /v1/evaluaciones};
+\node[broker,below=of out] (bus) {\textbf{Bus de eventos}};
+\begin{scope}[on background layer]\node[limite,fit=(api)(cmd)(saga)(agr)(pol)(es)(proy)(out)(cons)(db),label={[etiqueta,anchor=south west]north west:Contenedor: solicitudes (FastAPI)}] {};\end{scope}
+\draw[rel] (api) -- (cmd); \draw[rel] (cmd) -- (saga); \draw[rel] (cmd) -- (agr); \draw[rel] (saga) -- (pol);
+\draw[rel] (saga) -- (fra); \draw[rel] (saga) -- (sco); \draw[rel] (agr) -- (es); \draw[rel] (es) -- (proy);
+\draw[rel] (es) -- (out); \draw[rel] (out) -- (bus); \draw[rel] (es) -- (db); \draw[rel] (api) -- (proy);
+\draw[rel] (bus.west) -| ([xshift=-6mm]proy.south west) |- (cons.west); \draw[rel] (cons) -- (cmd);
+\end{tikzpicture}
+\end{document}

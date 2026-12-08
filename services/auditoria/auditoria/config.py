@@ -27,3 +27,20 @@ class Config:
     # Opciones del servicio (agregar aquí las de tu SPEC, siempre con valor por defecto)
     procesamiento_sincrono: bool = field(default_factory=lambda: _env("PROCESAMIENTO_SINCRONO", "false") == "true")
     publicar_inmediato: bool = True
+    anios_retencion: int = field(default_factory=lambda: int(_env("ANIOS_RETENCION", "10")))
+    scoring_cache_segundos: int = field(default_factory=lambda: int(_env("SCORING_CACHE_SEGUNDOS", "60")))
+    reporte_automatico: bool = field(default_factory=lambda: _env("REPORTE_AUTOMATICO", "0") == "1")
+    # Claves de scoring inyectables en pruebas: {clave_id: clave_publica_b64}
+    claves_scoring: dict = field(default_factory=dict)
+
+    @property
+    def claves_dir(self) -> Path:
+        return Path(self.dir_datos) / "claves"
+
+    @property
+    def claves_tmp_dir(self) -> Path:
+        return Path(self.dir_datos) / "tmp"
+
+    @property
+    def worm_dir(self) -> Path:
+        return Path(self.dir_datos) / "worm"

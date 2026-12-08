@@ -1,0 +1,27 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=30mm]
+\node[estado,fill=c4base,draw=c4base!70!black] (c) {CERRADO};
+\node[estado,fill=red!65!black,draw=red!40!black,right=46mm of c] (a) {ABIERTO};
+\node[estado,fill=c4broker,draw=c4broker!70!black,below=26mm of $(c)!0.5!(a)$] (s) {SEMI-\\ABIERTO};
+\draw[rel,bend left=18] (c) to node[relt,above]{$\geq$ 50 \% fallos (ventana 10, mín. 5)\\o 5 fallos seguidos\\o $\geq$ 80 \% llamadas $>$ 15 s} (a);
+\draw[rel,bend left=18] (a) to node[relt,pos=0.35,left]{pasaron\\30 s} (s);
+\draw[rel,bend left=18] (s) to node[relt,left]{3 llamadas de\\prueba exitosas} (c);
+\draw[rel,bend right=40] (s.east) to node[relt,below right]{1 fallo} (a.south east);
+\node[nota=40mm,above=6mm of a] {No llama al buró: responde al instante con caché \textit{stale} ($\leq$ 30 días) o NO\_DISPONIBLE + imputación.};
+\node[nota=40mm,above=6mm of c] {Llama al buró a través de caché, rate limiter (9 req/s), bulkhead (10) y timeout (20 s).};
+% Capas
+\begin{scope}[xshift=118mm,yshift=14mm,node distance=2.5mm,
+   capa/.style={rectangle,rounded corners=2pt,draw=c4sistema!70!black,fill=c4comp,font=\scriptsize,align=left,text width=62mm,inner sep=3pt}]
+\node[etiqueta,anchor=west] (tt) at (-31mm,7mm) {Capas de protección (de afuera hacia adentro)};
+\node[capa] (l1) {\textbf{1. Caché}: 24 h fresca, 30 días \textit{stale}, single-flight};
+\node[capa,below=of l1] (l2) {\textbf{2. Rate limiter}: token bucket 9 req/s (límite 10)};
+\node[capa,below=of l2] (l3) {\textbf{3. Bulkhead}: máximo 10 llamadas concurrentes};
+\node[capa,below=of l3] (l4) {\textbf{4. Timeout}: 20 s por llamada};
+\node[capa,below=of l4] (l5) {\textbf{5. Circuit breaker}: máquina de estados de la izquierda};
+\node[capa,below=of l5] (l6) {\textbf{6. Respaldo}: caché vencida o imputación + datos\_degradados};
+\node[capa,below=of l6] (l7) {\textbf{7. Política}: degradado solo se autoaprueba con puntaje $\geq$ 680};
+\end{scope}
+\end{tikzpicture}
+\end{document}

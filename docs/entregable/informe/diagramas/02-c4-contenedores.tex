@@ -1,0 +1,48 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\tikzset{sv/.style={cont,text width=31mm,minimum height=15mm},db/.style={base,text width=14mm,minimum height=9mm,font=\tiny}}
+% Personas
+\node[persona] (p1) at (0,52) {\textbf{Solicitante / comercio}\\\scriptsize app móvil web, POS};
+\node[persona] (p2) at (52,52) {\textbf{Analista}\\\scriptsize consola de revisión};
+\node[persona] (p3) at (104,52) {\textbf{Cliente}\\\scriptsize academia financiera};
+\node[persona] (p4) at (156,52) {\textbf{Superintendencia}\\\scriptsize consola del regulador};
+% Fila A
+\node[sv] (sol) at (0,22) {\textbf{solicitudes}\\\scriptsize FastAPI · CQRS + Event Sourcing · saga · /app /analista /pos};
+\node[sv] (sco) at (52,22) {\textbf{scoring}\\\scriptsize pipeline · SHAP · blue/green · circuit breaker};
+\node[sv] (edu) at (104,22) {\textbf{educacion}\\\scriptsize cursos, puntos, insignias · /academia};
+\node[sv] (aud) at (156,22) {\textbf{auditoria}\\\scriptsize ledger encadenado y firmado · reportes · sesgo};
+\node[db] (dsol) at (22,6) {event store\\+ outbox};
+\node[db] (dsco) at (74,6) {evaluaciones\\caché buró};
+\node[db] (dedu) at (126,6) {progreso};
+\node[db] (daud) at (178,6) {ledger\\AES-256};
+% Bus
+\node[broker,text width=190mm,minimum height=9mm] (bus) at (78,-10) {\textbf{Bus de eventos} (HTTP propio en el MVP; Kafka + MirrorMaker 2 en producción) · 17 tipos de evento · entrega ordenada · reintentos · DLQ · réplica entre regiones};
+% Fila B
+\node[sv] (fra) at (0,-42) {\textbf{fraude}\\\scriptsize biometría local cifrada · reglas · redes};
+\node[sv] (des) at (52,-42) {\textbf{desembolsos}\\\scriptsize billetera, banco, corresponsal · respaldo · idempotencia};
+\node[sv] (cob) at (104,-42) {\textbf{cobranza}\\\scriptsize cronograma · recordatorios · acuerdos · reporte al buró};
+\node[sv] (inv) at (156,-42) {\textbf{inversionistas}\\\scriptsize proyección · TIR, PAR30 · SSE · /portal};
+\node[db] (dfra) at (22,-58) {plantillas\\cifradas};
+\node[db] (ddes) at (74,-58) {desembolsos};
+\node[db] (dcob) at (126,-58) {préstamos\\pagos};
+\node[db] (dinv) at (178,-58) {modelo de\\lectura};
+% Externos
+\node[externo,text width=120mm] (sim) at (52,-80) {\textbf{Externos} (simulados en \texttt{plataforma/simulador}): buró SOAP · servicios públicos · billeteras · e-commerce · OCR · rieles de pago · WhatsApp, SMS, email · regulador};
+\node[persona] (p5) at (156,-80) {\textbf{Fondo inversionista}\\\scriptsize portal en tiempo real};
+% Relaciones
+\draw[rel] (p1) -- (sol); \draw[rel] (p2) -- (sol.north east); \draw[rel] (p3) -- (edu); \draw[rel] (p4) -- (aud);
+\draw[rel] (sol) -- node[relt]{HTTP} (sco);
+\draw[rel] (sol.south west) ++(3,0) -- ++(0,-10) -| (fra.north west);
+\node[relt] at (-12,-26) {HTTP};
+\foreach \s/\d in {sol/dsol,sco/dsco,edu/dedu,aud/daud,fra/dfra,des/ddes,cob/dcob,inv/dinv} \draw[rel,<->,draw=c4base] (\s) -- (\d);
+\foreach \s in {sol,sco,edu,aud} \draw[rel,<->] ([xshift=-8mm]\s.south) -- ([xshift=-8mm]\s.south |- bus.north);
+\foreach \s in {des,cob,inv} \draw[rel,<->] ([xshift=-8mm]\s.north) -- ([xshift=-8mm]\s.north |- bus.south);
+\draw[rel,<->] (fra.north) -- (fra.north |- bus.south);
+\draw[rel] (p5) -- (inv);
+\draw[rel,dashed] (sco.west) ++(0,-4) -| ([xshift=-16mm]sim.north);
+\draw[rel,dashed] (des.south) ++(-8,0) -- ++(0,-6) -| ([xshift=6mm]sim.north);
+\draw[rel,dashed] (cob.south) ++(-8,0) -- ++(0,-8) -| ([xshift=30mm]sim.north);
+\end{tikzpicture}
+\end{document}

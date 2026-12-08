@@ -1,9 +1,12 @@
 import sqlite3
 from pathlib import Path
 
-# TODO(P2): pega aquí las tablas de la SPEC (CREATE TABLE IF NOT EXISTS ...). Debe ser idempotente.
 ESQUEMA = """
 CREATE TABLE IF NOT EXISTS eventos_procesados (evento_id TEXT PRIMARY KEY, procesado_en TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS cache_buro (documento TEXT PRIMARY KEY, respuesta_json TEXT NOT NULL, obtenida_en TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS evaluaciones (id TEXT PRIMARY KEY, solicitud_id TEXT NOT NULL, json TEXT NOT NULL, creado_en TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS ix_evaluaciones_solicitud ON evaluaciones (solicitud_id);
+CREATE TABLE IF NOT EXISTS cursos (documento TEXT PRIMARY KEY, cursos_completados_total INTEGER NOT NULL, actualizado_en TEXT NOT NULL);
 """
 
 

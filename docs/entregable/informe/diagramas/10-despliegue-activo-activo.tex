@@ -1,0 +1,32 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[x=1mm,y=1mm]
+\tikzset{k8s/.style={cont,text width=58mm,minimum height=18mm},db/.style={base,text width=17mm,font=\tiny,minimum height=10mm}}
+\node[persona,text width=70mm] (u) at (75,62) {\textbf{Usuarios}: app, comercios, analistas, fondos, regulador};
+\node[externo,text width=78mm] (dns) at (75,46) {\textbf{DNS global con health checks}\\\scriptsize latencia + geolocalización; retira una región en $<$ 60 s};
+\foreach \r/\x/\n in {A/0/a,B/150/b} {
+  \node[externo,text width=40mm] (waf\n) at (\x,28) {\textbf{WAF + API Gateway} (región \r)};
+  \node[k8s] (k\n) at (\x,8) {\textbf{Kubernetes \r} (3 zonas)\\\scriptsize 8 microservicios, $\geq$ 2 réplicas, HPA; scoring con ranuras BLUE/GREEN};
+  \node[broker,text width=40mm] (kf\n) at (\x,-14) {\textbf{Kafka \r} (3 brokers)};
+  \node[db] (pg\n) at (\x-27,-34) {PostgreSQL por servicio (+ réplica)};
+  \node[db] (rd\n) at (\x-9,-34) {Redis\\caché buró};
+  \node[db] (hs\n) at (\x+9,-34) {HSM/KMS\\Ed25519, AES};
+  \node[db] (wo\n) at (\x+27,-34) {WORM\\ledger 10 años};
+  \node[db,fill=c4seg,draw=c4seg!70!black] (bi\n) at (\x,-52) {biometría cifrada};
+  \draw[rel] (waf\n) -- (k\n); \draw[rel,<->] (k\n) -- (kf\n);
+  \foreach \d in {pg,rd,hs,wo} \draw[rel,<->] (kf\n.south -| \d\n) ++(0,0) -- (\d\n);
+  \draw[rel,<->] (k\n.west) -| ([xshift=-6mm]pg\n.west) |- (bi\n.west);
+}
+\begin{scope}[on background layer]
+\node[limite,fit=(wafa)(ka)(kfa)(pga)(woa)(bia),label={[etiqueta,anchor=south west]north west:REGIÓN A (activa) · dentro del país}] {};
+\node[limite,fit=(wafb)(kb)(kfb)(pgb)(wob)(bib),label={[etiqueta,anchor=south west]north west:REGIÓN B (activa) · otra ciudad del país ($>$ 300 km)}] {};
+\end{scope}
+\draw[rel] (u) -- (dns); \draw[rel] (dns) -| (wafa); \draw[rel] (dns) -| (wafb);
+\draw[rel,<->,very thick,draw=c4broker] (kfa) -- node[relt]{MirrorMaker 2: réplica bidireccional\\deduplicación por evento\_id, campo region} (kfb);
+\draw[rel,<->,dashed,draw=c4seg] (bia) -- node[relt]{réplica cifrada SOLO entre regiones del país} (bib);
+\node[externo,text width=52mm] (buro) at (75,-72) {\textbf{Buró} (10 req/s): límite repartido 5 + 4 (+1 de margen)};
+\draw[rel] (ka.south east) ++(-3,0) |- ([yshift=2mm]buro.west); \draw[rel] (kb.south west) ++(3,0) |- ([yshift=2mm]buro.east);
+\node[nota=60mm] at (75,8) {\textbf{Región hogar por solicitud}: la región que la recibe es dueña del agregado. IDs globales. RPO de segundos, RTO $<$ 5 min. Cada región soporta el 100 \% del pico.};
+\end{tikzpicture}
+\end{document}

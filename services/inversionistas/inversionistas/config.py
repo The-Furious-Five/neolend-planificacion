@@ -27,3 +27,4 @@ class Config:
     # Opciones del servicio (agregar aquí las de tu SPEC, siempre con valor por defecto)
     procesamiento_sincrono: bool = field(default_factory=lambda: _env("PROCESAMIENTO_SINCRONO", "false") == "true")
     publicar_inmediato: bool = True
+    latido_sse_s: float = field(default_factory=lambda: float(_env("LATIDO_SSE_S", "15")))

@@ -70,7 +70,7 @@ docs/plan/                ← resumen del kata, cronograma, asignación, pruebas
 docs/equipo/              ← instrucciones personales + prompt para el agente de cada persona
 docs/estado/              ← cada persona actualiza SOLO su archivo de estado
 docs/arquitectura/        ← C4, pipeline de scoring, Event Sourcing, circuit breaker, despliegue activo-activo, ADRs
-docs/entregable/          ← plantilla del documento final + lista de capturas
+docs/entregable/          ← informe LaTeX (misma estructura del informe anterior), guía, lista de capturas
 contracts/                ← contratos congelados: eventos (JSON Schema), APIs, datos de prueba, firma digital
 libs/neolend_common/      ← librería común (eventos, bus, firma Ed25519, AES-256-GCM, personas de prueba)
 plataforma/bus/           ← bus de eventos (puerto 8000), ya implementado

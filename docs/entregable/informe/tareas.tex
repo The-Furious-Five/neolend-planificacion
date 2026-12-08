@@ -1,0 +1,94 @@
+% Generado por tools/generar_informe.py (no editar a mano)
+\newcommand{\tablatareas}{
+\paragraph{Jhon (P1)}
+\begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
+T1* & \texttt{dominio.py}: agregado \texttt{Solicitud} (\texttt{aplicar}, \texttt{reconstruir}, \texttt{TransicionInvalida}), \texttt{decidir()} con \texttt{POL-2026-12} y \texttt{tasa\_para()} & \textcolor{red}{pendiente} \\
+T2* & \texttt{db.py} + \texttt{event\_store.py}: tablas, triggers append-only, \texttt{agregar\_eventos(agregado\_id, version\_esperada, eventos)} con cadena de hashes, \texttt{cargar(agregado\_id)}, outbox & \textcolor{red}{pendiente} \\
+T3* & \texttt{adaptadores.py} (OCR, fraude y scoring en modo fake/http) + \texttt{saga.py} + \texttt{POST /v1/solicitudes} y \texttt{GET /v1/solicitudes/\{id\}} (modo síncrono) + publicación de eventos & \textcolor{red}{pendiente} \\
+T4* & Revisión manual: \texttt{GET /v1/revisiones}, \texttt{GET /v1/revisiones/\{id\}} (evidencia con SHAP), \texttt{POST .../decision} & \textcolor{red}{pendiente} \\
+T5 & \texttt{POST /v1/admin/proyecciones/reconstruir}, \texttt{GET /v1/eventos-store/verificar}, \texttt{GET /v1/solicitudes/\{id\}/eventos}, consumidor \texttt{/v1/eventos/entrantes} & \textcolor{red}{pendiente} \\
+T6* & \texttt{static/app.html} (app móvil con cronómetro) y \texttt{static/analista.html} (barras SHAP) & \textcolor{red}{pendiente} \\
+T7 & Modo asíncrono (202 + tarea en segundo plano), publicador del outbox, \texttt{GET /v1/metricas} & \textcolor{red}{pendiente} \\
+A1 & Snapshots del agregado cada 5 eventos (tabla \texttt{snapshots}); \texttt{cargar()} parte del último snapshot y aplica solo los eventos posteriores & \textcolor{red}{pendiente} \\
+A2 & Idempotencia de la API: cabecera \texttt{Idempotency-Key} en \texttt{POST /v1/solicitudes} (misma clave $\rightarrow$ misma respuesta, sin crear un agregado nuevo; tabla \texttt{idempotencia}) + anti-duplicado: mismo documento con una... & \textcolor{red}{pendiente} \\
+A3 & SSE \texttt{GET /v1/solicitudes/\{id\}/stream} (un evento por cambio de estado); la app usa \texttt{EventSource} en lugar de consultar cada segundo & \textcolor{red}{pendiente} \\
+A4 & Saga explícita como máquina de estados (\texttt{PASO\_FRAUDE $\rightarrow$ PASO\_SCORING $\rightarrow$ PASO\_DECISION}), guardada en la tabla \texttt{sagas} con \texttt{intentos} y \texttt{ultimo\_error}; \texttt{POST /v1/admin/sagas/reanudar} retoma las sagas... & \textcolor{red}{pendiente} \\
+A5 & Comercios afiliados (punto de venta): \texttt{POST /v1/comercios/\{comercio\_id\}/solicitudes} (el desembolso va a la cuenta del comercio: \texttt{canal\_desembolso = \{"tipo": "BANCO", "proveedor": "COMERCIO-\textless{}id\textgreater{}", "cuenta":...} & \textcolor{red}{pendiente} \\
+A6 & Gestión de analistas: asignación round-robin entre \texttt{ANALISTAS = ["ana.risk", "beto.risk", "caro.risk"]}, SLA de 4 h (\texttt{vence\_sla\_en}), prioridad = monto $\times$ (1 - puntaje/850); \texttt{GET /v1/revisiones/metricas}... & \textcolor{red}{pendiente} \\
+A7 & Trazabilidad técnica: cabecera \texttt{X-Correlacion-Id} (= solicitud\_id) propagada a fraude y scoring; logs en JSON por línea (\texttt{\{"ts", "nivel", "servicio", "correlacion\_id", "msg"\}}) & \textcolor{red}{pendiente} \\
+\bottomrule\end{longtable}
+{\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
+\paragraph{Nicole (P2)}
+\begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
+T1* & Pruebas de \texttt{modelo\_referencia.py} contra \texttt{resultados\_esperados.json} (8 personas $\times$ v1/v2 $\times$ 0/1 curso) + adaptadores fake de las 4 fuentes & \textcolor{red}{pendiente} \\
+T2* & \texttt{resiliencia.py}: CircuitBreaker (reloj inyectable), RateLimiter, caché 24 h/30 días con single-flight + parser y cliente SOAP del buró & \textcolor{red}{pendiente} \\
+T3* & \texttt{POST /v1/evaluaciones} (fuentes en paralelo, firma Ed25519, persistencia, \texttt{ScoreCalculado}) + \texttt{GET /v1/claves-publicas} + \texttt{GET /v1/dependencias} & \textcolor{red}{pendiente} \\
+T4* & Blue/green: \texttt{registro\_modelos.py} + \texttt{/v1/modelos}, \texttt{/desplegar}, \texttt{/activar}, \texttt{/rollback} + \texttt{ModeloActivado} & \textcolor{red}{pendiente} \\
+T5 & Consumidor \texttt{CursoCompletado} (tabla \texttt{cursos}) $\rightarrow$ variable \texttt{cursos\_educacion} & \textcolor{red}{pendiente} \\
+T6 & Servicio \texttt{educacion} completo según su SPEC (catálogo, lecciones, quiz, puntos, niveles, insignias, ranking, \texttt{/academia}, \texttt{CursoCompletado}) & \textcolor{red}{pendiente} \\
+A1 & Canary: \texttt{POST /v1/modelos/canary \{"porcentaje": 10\}} $\rightarrow$ ese \% de evaluaciones (determinista con \texttt{int(sha256(solicitud\_id),16) \% 100}) va a la ranura inactiva; \texttt{modelo.color} lo refleja; \texttt{GET...} & \textcolor{red}{pendiente} \\
+A2 & Rollback automático: durante el canary, si la ranura nueva tiene \textgreater{} 5 \% de errores o su PD media se desvía \textgreater{} 0,15 de la activa (en las últimas 50) $\rightarrow$ rollback, canary 0 y \texttt{ModeloActivado} con motivo... & \textcolor{red}{pendiente} \\
+A3 & Control de sesgo al desplegar (IA no discriminatoria): el smoke test de \texttt{/desplegar} puntúa 500 documentos sintéticos (\texttt{perfil\_externo} de "20000000" a "20000499") y calcula la tasa A/B por \texttt{genero} y por... & \textcolor{red}{pendiente} \\
+A4 & Monitoreo de deriva: \texttt{GET /v1/monitoreo/psi} = PSI de la distribución de puntajes (10 cubetas de 300 a 850) entre la referencia (los 500 sintéticos) y las últimas N evaluaciones; alerta si PSI \textgreater{} 0,25 & \textcolor{red}{pendiente} \\
+A5 & Refresh-ahead de la caché: si la entrada tiene entre 20 y 24 h y el CB está CERRADO, se responde con la caché y se refresca en segundo plano & \textcolor{red}{pendiente} \\
+A6 & Métricas tipo Prometheus \texttt{GET /metrics} (texto): \texttt{scoring\_evaluaciones\_total\{color\}}, histograma de latencia, \texttt{scoring\_circuito\_estado} (0, 1 o 2), \texttt{scoring\_cache\_aciertos\_total} & \textcolor{red}{pendiente} \\
+A7 & Educación, nivel avanzado: consume \texttt{ScoreCalculado} (ya está en \texttt{suscripciones.json}) y guarda los 3 factores de mayor riesgo por documento $\rightarrow$ \texttt{GET /v1/estudiantes/\{doc\}/recomendaciones} (por ejemplo,... & \textcolor{red}{pendiente} \\
+\bottomrule\end{longtable}
+{\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
+\paragraph{Alvaro (P3)}
+\begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
+T1* & desembolsos: dominio (canal, respaldo, reintentos, enmascarado) + adaptadores de rieles fake/http & \textbf{hecha} \\
+T2* & desembolsos: consumidor \texttt{CreditoAprobado} idempotente $\rightarrow$ \texttt{DesembolsoRealizado}/\texttt{DesembolsoFallido} (cuenta cifrada AES) + \texttt{GET} & \textbf{hecha} \\
+T3 & desembolsos: confirmación de retiro en corresponsal, reintento manual, \texttt{GET /v1/canales} & \textbf{hecha} \\
+T4* & cobranza: cronograma francés + consumidor \texttt{DesembolsoRealizado} $\rightarrow$ \texttt{CronogramaGenerado} & \textbf{hecha} \\
+T5* & cobranza: \texttt{POST /v1/pagos} $\rightarrow$ \texttt{PagoRegistrado} & \textbf{hecha} \\
+T6* & cobranza: \texttt{evaluar-cartera} (recordatorios WhatsApp/SMS/email + \texttt{CuotaVencida}) & \textbf{hecha} \\
+T7 & cobranza: acuerdos de pago + reestructuración & \textbf{hecha} \\
+T8 & cobranza: reporte a buró + bonificación por \texttt{CursoCompletado} & \textbf{hecha} \\
+A1 & Riel bancario asíncrono: enviar \texttt{callback\_url} al simulador (\texttt{\{DESEMBOLSOS\_URL\}/v1/rieles/callbacks}) $\rightarrow$ la respuesta inicial es \texttt{PROCESANDO} y el simulador confirma unos 2 s después con un callback. Estados... & \textbf{hecha} \\
+A2 & Límites diarios por proveedor (por ejemplo, BILLETERA\_A 10.000 USD/día, configurable): si se supera $\rightarrow$ canal de respaldo; \texttt{GET /v1/canales} muestra el consumo del día & \textbf{hecha} \\
+A3 & Outbox transaccional en desembolsos y cobranza (como en solicitudes): evento y cambio de estado en la misma transacción & \textbf{hecha} \\
+A4 & Cobranza segmentada por riesgo (champion/challenger): bandas C y D reciben además un recordatorio en -5 días y una plantilla "firme"; las bandas A y B, plantilla "amable". Cada crédito se asigna a la... & \textbf{hecha} \\
+A5 & Interés moratorio (0,1 \% diario sobre el vencido, con tope de 30 días) y orden de imputación del pago: moratorio $\rightarrow$ interés $\rightarrow$ capital & \textbf{hecha} \\
+A6 & Promesas de pago \texttt{POST /v1/promesas-pago \{"credito\_id", "fecha", "monto"\}}; \texttt{evaluar-cartera} marca \texttt{INCUMPLIDA} si pasó la fecha sin pago y envía WhatsApp & \textbf{hecha} \\
+A7 & Castigo (write-off) a los 180 días de mora (estado \texttt{CASTIGADO}) + reporte al buró en formato posicional (ancho fijo, como los burós reales) además del JSON, con el hash SHA-256 de ese archivo & \textbf{hecha} \\
+\bottomrule\end{longtable}
+{\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
+\paragraph{Franco (P4)}
+\begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
+T1* & fraude: dominio (similitud coseno, reglas, puntaje de riesgo) + carga cifrada de identidades robadas & \textcolor{red}{pendiente} \\
+T2* & fraude: \texttt{POST /v1/verificaciones} (fake/http) + \texttt{FraudeEvaluado} + \texttt{GET} & \textcolor{red}{pendiente} \\
+T3 & fraude: velocidad, ilegible, \texttt{/v1/identidades-robadas}, \texttt{/v1/estadisticas} & \textcolor{red}{pendiente} \\
+T4* & inversionistas: proyección por eventos (idempotente) + asignación de fondo & \textcolor{red}{pendiente} \\
+T5* & inversionistas: métricas (TIR por bisección, PAR30 por segmento, flujo proyectado, exposición y pérdida esperada) + \texttt{GET /v1/metricas} & \textcolor{red}{pendiente} \\
+T6* & inversionistas: SSE \texttt{/v1/stream} + página \texttt{/portal} & \textcolor{red}{pendiente} \\
+T7 & inversionistas: métricas por fondo \texttt{/v1/fondos/\{id\}/metricas} & \textcolor{red}{pendiente} \\
+A1 & Detección de redes de fraude (grafo): grafo documento $\leftrightarrow$ teléfono $\leftrightarrow$ dispositivo construido con las verificaciones; si un teléfono o dispositivo conecta $\geq$ 3 documentos distintos $\rightarrow$ regla \texttt{RED\_DE\_FRAUDE} (ya está... & \textcolor{red}{pendiente} \\
+A2 & Índice vectorial para escalar la base de identidades robadas: opción \texttt{FRAUDE\_SINTETICAS=10000} que genera 10.000 plantillas sintéticas al iniciar; índice por cubetas (LSH con 8 hiperplanos aleatorios con... & \textcolor{red}{pendiente} \\
+A3 & Explicación del riesgo de fraude para el analista: \texttt{GET /v1/verificaciones/\{id\}/explicacion} $\rightarrow$ reglas, similitud, identidad robada más cercana (solo su documento enmascarado y la fuente, nunca la plantilla) & \textcolor{red}{pendiente} \\
+A4 & Inversionistas: análisis de cosechas (vintages): por mes de desembolso, \% de capital en PAR30 en cada mes posterior $\rightarrow$ \texttt{GET /v1/cosechas} & \textcolor{red}{pendiente} \\
+A5 & Inversionistas: pruebas de estrés \texttt{POST /v1/escenarios \{"multiplicador\_pd": 1.5, "lgd": 0.7\}} $\rightarrow$ pérdida esperada, TIR ajustada y flujo bajo el escenario (sin modificar el estado real) & \textcolor{red}{pendiente} \\
+A6 & Inversionistas: límites por fondo (máximo 25 \% de la cartera del fondo en banda C y máximo 5 \% en un solo deudor); si un crédito rompe un límite $\rightarrow$ siguiente fondo elegible; \texttt{GET /v1/fondos/\{id\}} muestra la... & \textcolor{red}{pendiente} \\
+A7 & Inversionistas: historia de métricas (snapshot en cada evento, tabla \texttt{historia\_metricas}) + gráfico de línea de cartera y PAR30 en \texttt{/portal} (\texttt{\textless{}canvas\textgreater{}} sin librerías) & \textcolor{red}{pendiente} \\
+\bottomrule\end{longtable}
+{\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
+\paragraph{Juanjo (P5)}
+\begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
+T1* & auditoria: libro mayor (tabla, triggers, cadena de hashes, firma por registro, payload AES-256-GCM con AAD) & \textbf{hecha} \\
+T2* & auditoria: consumidor \texttt{*} idempotente + verificación de la firma de \texttt{ScoreCalculado} & \textbf{hecha} \\
+T3* & auditoria: \texttt{GET /v1/trazas/\{id\}} (dictamen + \texttt{firma\_paquete}) + \texttt{GET /v1/verificacion/cadena} + claves públicas & \textbf{hecha} \\
+T4* & auditoria: reporte de superintendencia (JSON/CSV firmado) + envío al regulador (simulador) + reporte de sesgo & \textbf{hecha} \\
+T5 & auditoria: \texttt{/consola-regulador} (HTML) + \texttt{tools/demo\_manipulacion.py} & \textbf{hecha} \\
+T6* & Integración: correr \texttt{python tools/test\_all.py} cada 20 min, revisar \texttt{docs/estado/*} y avisar al responsable de lo que esté en rojo; completar \texttt{docs/entregable/informe/datos.tex} (H3) & \textbf{hecha} \\
+T7* & \texttt{tools/load\_test.py} (N solicitudes concurrentes, p50/p95, porcentaje bajo 60 s) y \texttt{tools/split\_repos.sh} (por si aplica H4) & \textbf{hecha} \\
+T8* & 20:25--20:45 correr E2E por MVP; 20:30 ensayo \texttt{python tools/generar\_informe.py} (verificar que hay \texttt{pdflatex}); 21:00 versión final con \texttt{python tools/generar\_informe.py -{}-pruebas -{}-e2e} (guía:... & \textbf{hecha} \\
+A1 & Árbol de Merkle por período (día o mes): \texttt{GET /v1/anclajes?periodo=} $\rightarrow$ raíz de Merkle de los \texttt{hash\_registro} del período, firmada (sello de tiempo del sistema); \texttt{GET /v1/pruebas-inclusion/\{registro\_id\}} $\rightarrow$... & \textbf{hecha} \\
+A2 & Verificador offline para el regulador \texttt{tools/verificar\_traza.py \textless{}traza.json\textgreater{} \textless{}clave\_publica\_b64\textgreater{}}: verifica la \texttt{firma\_paquete}, la firma de scoring (si viene su clave), la continuidad de la cadena y (si viene)... & \textbf{hecha} \\
+A3 & Rotación de claves: varias claves con \texttt{clave\_id} (\texttt{auditoria-region-a-1}, \texttt{-2}); \texttt{POST /v1/admin/claves/rotar}; las firmas antiguas siguen verificándose con su \texttt{clave\_id} & \textbf{hecha} \\
+A4 & Retención de 10 años y WORM: cada registro guarda \texttt{retener\_hasta} (+10 años); export diario \texttt{POST /v1/admin/exportar-worm} a \texttt{data/worm/AAAA-MM-DD.jsonl} (cifrado, con permisos 444) + manifiesto firmado & \textbf{hecha} \\
+A5 & Sesgo con significancia estadística: además de la regla de los 4/5, una prueba z de dos proporciones (p \textless{} 0,05) por atributo; el reporte incluye \texttt{n}, tasas, \texttt{z}, \texttt{p\_valor} y \texttt{alerta} & \textbf{hecha} \\
+A6 & Pruebas de caos \texttt{tools/caos.py}: con todo levantado, detiene scoring durante 20 s en medio de un load test $\rightarrow$ las solicitudes van a revisión (\texttt{SCORING\_NO\_DISPONIBLE}) sin errores 500 y el sistema se recupera... & \textbf{hecha} \\
+A7 & Demo activo-activo: \texttt{python tools/run\_all.py -{}-region region-b -{}-puerto-base 9000 -{}-bus-par http://localhost:8000} y, en la región A, \texttt{-{}-bus-par http://localhost:9000} $\rightarrow$ los eventos se replican entre buses... & \textbf{hecha} \\
+\bottomrule\end{longtable}
+{\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
+}

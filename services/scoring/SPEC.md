@@ -37,7 +37,7 @@ Objetivo: **p95 < 60 s** con el buró en modo realista (8–15 s); en modo rápi
 
 ## 3. Blue/green del modelo (`registro_modelos.py`, ADR-007)
 - Dos ranuras: `BLUE` y `GREEN`. Al arrancar: BLUE = v1 (activa), GREEN = vacía.
-- `POST /v1/modelos/desplegar {"version": "v2"}` → carga `modelos/modelo_v2.json` en la ranura **inactiva**, corre un **smoke test** (puntúa las 8 personas: puntajes entre 300 y 850, 11 contribuciones SHAP, la suma `base + Σφ` igual al logit con tolerancia 1e-6). Si falla → 422 y la ranura queda como estaba.
+- `POST /v1/modelos/desplegar {"version": "v2"}` → 200; carga (o recarga, si ya estaba) `modelos/modelo_v2.json` en la ranura **inactiva**, corre un **smoke test** (puntúa las 8 personas: puntajes entre 300 y 850, 11 contribuciones SHAP, la suma `base + Σφ` igual al logit con tolerancia 1e-6). Si falla → 422 y la ranura queda como estaba.
 - `POST /v1/modelos/activar {"color": "GREEN", "activado_por": "nicole", "motivo": "..."}` → **cambio atómico** del puntero (bajo un `threading.Lock`). Las evaluaciones en curso terminan con el modelo que tomaron al empezar (guardan la referencia al inicio). Publica `ModeloActivado`.
 - `POST /v1/modelos/rollback` → activa la otra ranura (si está cargada) y publica `ModeloActivado` con motivo `ROLLBACK`.
 - `GET /v1/modelos` → `{"activo": "BLUE", "ranuras": {"BLUE": {"version", "hash_sha256", "cargado_en"}, "GREEN": {...}|null}}`.

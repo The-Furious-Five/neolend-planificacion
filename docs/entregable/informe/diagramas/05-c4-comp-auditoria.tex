@@ -1,0 +1,25 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=9mm and 9mm]
+\node[comp] (cons) {\textbf{Consumidor universal}\\\scriptsize suscrito a todos los eventos (*), idempotente};
+\node[comp,right=of cons] (ver) {\textbf{Verificador de firmas}\\\scriptsize ScoreCalculado con la clave pública de scoring};
+\node[comp,right=of ver] (ledger) {\textbf{Ledger}\\\scriptsize solo inserción, hash\_registro encadenado};
+\node[seg,below=of ledger] (cif) {\textbf{Cifrador AES-256-GCM}\\\scriptsize payload con AAD = registro};
+\node[seg,below=of ver] (fir) {\textbf{Firmador Ed25519}\\\scriptsize registro, traza y reporte};
+\node[comp,below=of cons] (traza) {\textbf{Constructor de trazas}\\\scriptsize variables, pesos, SHAP, decisión, firma\_paquete};
+\node[comp,below=of traza] (cad) {\textbf{Verificador de cadena}\\\scriptsize ubica la secuencia alterada};
+\node[comp,right=of cad] (rep) {\textbf{Reportes}\\\scriptsize Superintendencia (JSON/CSV firmado)};
+\node[comp,right=of rep] (ses) {\textbf{Auditoría de sesgo}\\\scriptsize regla 4/5 por género, edad, zona};
+\node[comp,below=of rep] (ui) {\textbf{Consola del regulador}\\\scriptsize /consola-regulador};
+\node[base,below=of ses] (db) {auditoria.db\\ledger (WORM en prod.)};
+\node[broker,left=12mm of cons] (bus) {\textbf{Bus de eventos}};
+\node[externo,above=of ver] (sco) {\textbf{scoring}\\\scriptsize GET /v1/claves-publicas};
+\node[persona,left=12mm of ui] (sup) {\textbf{Superintendencia}};
+\begin{scope}[on background layer]\node[limite,fit=(cons)(ver)(ledger)(cif)(fir)(traza)(cad)(rep)(ses)(ui)(db),label={[etiqueta,anchor=south west]north west:Contenedor: auditoria (FastAPI)}] {};\end{scope}
+\draw[rel] (bus) -- (cons); \draw[rel] (cons) -- (ver); \draw[rel] (ver) -- (ledger); \draw[rel] (sco) -- (ver);
+\draw[rel] (ledger) -- (cif); \draw[rel] (ledger) -- (fir); \draw[rel] (traza) -- (fir); \draw[rel] (cons) -- (traza);
+\draw[rel] (cad) -- (traza); \draw[rel] (rep) -- (ses); \draw[rel] (ses) -- (db); \draw[rel] (cif) -| (db);
+\draw[rel] (ui) -- (rep); \draw[rel] (sup) -- (ui);
+\end{tikzpicture}
+\end{document}

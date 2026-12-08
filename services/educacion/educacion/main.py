@@ -1,11 +1,30 @@
 """Arranque: uvicorn educacion.main:create_app --factory --port 8007  (desde services/educacion)
 o simplemente: python tools/run_all.py"""
-from fastapi import FastAPI
+import logging
+import threading
+import time
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from neolend_common.bus import ClienteBus
 
+from . import api, consumidor
 from .config import Config
 from .db import inicializar
+from .dominio import cargar_catalogo
+
+log = logging.getLogger("educacion")
+
+
+def _publicador(state, intervalo: float) -> None:
+    while True:
+        time.sleep(intervalo)
+        try:
+            api.publicar_pendientes(state)
+        except Exception:  # el hilo no debe morir
+            log.exception("publicador de outbox")
 
 
 def create_app(config: Config | None = None, bus=None) -> FastAPI:
@@ -13,11 +32,21 @@ def create_app(config: Config | None = None, bus=None) -> FastAPI:
     app = FastAPI(title="NeoLend - educacion", version="0.1.0")
     app.state.config = config
     app.state.bus = bus if bus is not None else ClienteBus(config.bus_url)
-    app.state.db = inicializar(config.db_path)
+    app.state.catalogo = cargar_catalogo()
+    app.state.db = inicializar(config.db_path, app.state.catalogo)
+    app.state.lock = threading.RLock()
+
+    @app.exception_handler(RequestValidationError)
+    def datos_invalidos(request: Request, exc: RequestValidationError):
+        detalle = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
+        return JSONResponse(status_code=422, content={"error": {"codigo": "DATOS_INVALIDOS", "mensaje": detalle}})
 
     @app.get("/salud")
     def salud():
         return {"servicio": config.nombre, "estado": "ok", "region": config.region}
 
-    # TODO(P2): app.include_router(api.router) y el consumidor de eventos según ../SPEC.md
+    app.include_router(api.router)
+    app.include_router(consumidor.router)
+    if not config.procesamiento_sincrono:  # reintenta el outbox si el bus estuvo caído
+        threading.Thread(target=_publicador, args=(app.state, 5.0), daemon=True).start()
     return app

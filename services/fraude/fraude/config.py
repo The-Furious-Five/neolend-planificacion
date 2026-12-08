@@ -27,3 +27,11 @@ class Config:
     # Opciones del servicio (agregar aquí las de tu SPEC, siempre con valor por defecto)
     procesamiento_sincrono: bool = field(default_factory=lambda: _env("PROCESAMIENTO_SINCRONO", "false") == "true")
     publicar_inmediato: bool = True
+    intervalo_fondo_s: float = field(default_factory=lambda: float(_env("FRAUDE_INTERVALO_FONDO_S", "2")))  # reintento del outbox; 0 = apagado
+    timeout_externos_s: float = field(default_factory=lambda: float(_env("FRAUDE_TIMEOUT_EXTERNOS_S", "2")))
+    sinteticas: int = field(default_factory=lambda: int(_env("FRAUDE_SINTETICAS", "0")))  # A2: identidades sintéticas para prueba de carga
+
+    def __post_init__(self):
+        # En Windows, "localhost" prueba primero IPv6 y suma hasta 2 s por conexión: rompería el objetivo de < 1 s
+        self.bus_url = self.bus_url.replace("//localhost", "//127.0.0.1")
+        self.simulador_url = self.simulador_url.replace("//localhost", "//127.0.0.1")

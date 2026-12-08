@@ -16,7 +16,8 @@ Entrada: esquema `fraude.verificacion.solicitud`. Pasos:
    | `DOCUMENTO_REPORTADO_ROBADO` | el documento está en la base | FRAUDE, riesgo 1,0 |
    | `BIOMETRIA_COINCIDE_IDENTIDAD_ROBADA` | similitud ≥ **0,92** | FRAUDE, riesgo 1,0 |
    | `BIOMETRIA_SIMILAR_IDENTIDAD_ROBADA` | 0,85 ≤ similitud < 0,92 | SOSPECHOSO, riesgo ≥ 0,7 |
-   | `VELOCIDAD_SOLICITUDES` | ≥ 3 verificaciones previas del mismo `telefono` o `dispositivo_id` en las últimas 24 h | SOSPECHOSO, riesgo ≥ 0,6 |
+   | `VELOCIDAD_SOLICITUDES` | ≥ 20 verificaciones del **mismo documento** en los últimos 10 min (bots) | SOSPECHOSO, riesgo ≥ 0,6 |
+   | `RED_DE_FRAUDE` | el mismo `telefono` o `dispositivo_id` aparece con ≥ 3 **documentos distintos** en 24 h (versión simple; el grafo completo es la tarea A1) | SOSPECHOSO, riesgo ≥ 0,65 |
    | `DOCUMENTO_ILEGIBLE` | viene una imagen y el OCR no encuentra un número | SOSPECHOSO, riesgo ≥ 0,5 |
    - `puntaje_riesgo` = 1,0 si es FRAUDE; si no, el máximo entre `max(0, similitud_maxima) * 0.5` (redondeado a 4 decimales) y los mínimos de las reglas activadas.
    - `resultado` = FRAUDE > SOSPECHOSO > LIMPIO.
@@ -34,7 +35,7 @@ Entrada: esquema `fraude.verificacion.solicitud`. Pasos:
 
 ## Pruebas obligatorias
 - [ ] Unit: `similitud_coseno` (vectores iguales → 1, ortogonales → 0); la tabla de reglas con similitudes 0,95, 0,88, 0,5 y un documento robado.
-- [ ] Unit: velocidad: 3 previas del mismo teléfono → SOSPECHOSO.
+- [ ] Unit: 3 documentos distintos con el mismo teléfono → `RED_DE_FRAUDE` (SOSPECHOSO); el mismo documento repetido 5 veces **no** activa nada (las pruebas E2E repiten personas).
 - [ ] Unit: el texto guardado de la plantilla está cifrado (`v1:` y no contiene números en claro) y se descifra igual.
 - [ ] Integración: las 8 personas coinciden con `resultados_esperados.json` (resultado, similitud ±0,001 y reglas).
 - [ ] Integración: la respuesta y el evento **no** contienen `plantilla` (buscar la cadena en el JSON).

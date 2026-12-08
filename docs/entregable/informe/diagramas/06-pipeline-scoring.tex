@@ -1,0 +1,29 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=7mm and 6mm]
+\node[persona,text width=40mm] (in) {\textbf{Evaluación pedida por la saga}\\\scriptsize documento, monto, plazo, correlacion\_id};
+\node[paso,below left=9mm and 28mm of in] (b) {\textbf{Buró}\\\scriptsize caché → rate limit → bulkhead → CB → SOAP (timeout 20 s)};
+\node[paso,right=of b] (s) {\textbf{Servicios públicos}\\\scriptsize luz, agua, telefonía (5 s)};
+\node[paso,right=of s] (w) {\textbf{Billetera móvil}\\\scriptsize ingresos, recargas (5 s)};
+\node[paso,right=of w] (e) {\textbf{E-commerce}\\\scriptsize compras, devoluciones (5 s)};
+\node[decision] (deg) at ($(s.south)!0.5!(w.south)+(0,-15mm)$) {¿falta alguna\\fuente?};
+\node[paso,right=24mm of deg] (imp) {\textbf{Imputación por media}\\\scriptsize datos\_degradados = true};
+\node[paso,below=of deg] (var) {\textbf{11 variables}\\\scriptsize puntaje y moras del buró, puntualidad, antigüedad, ingreso, recargas, compras, devoluciones, carga cuota/ingreso, cursos};
+\node[paso,below=of var] (mod) {\textbf{Modelo activo (BLUE/GREEN)}\\\scriptsize logit $= b + \sum w_i x_i$; PD $= \sigma(\mathrm{logit})$};
+\node[paso,below=of mod] (pun) {\textbf{Puntaje y banda}\\\scriptsize $\lfloor 850 - 550\,\mathrm{PD} + 0{,}5\rfloor$; A $\geq$ 700, B $\geq$ 620, C $\geq$ 540, D};
+\node[paso,below=of pun] (shap) {\textbf{Explicación SHAP exacta}\\\scriptsize $\varphi_i = w_i(x_i-\mu_i)$, base $+ \sum\varphi_i =$ logit};
+\node[paso,below=of shap] (fir) {\textbf{Firma Ed25519}\\\scriptsize modelo\_version + hash del modelo};
+\node[broker,below=of fir] (ev) {\textbf{ScoreCalculado}\\\scriptsize evento firmado → auditoría};
+\node[decision,below=10mm of ev,text width=26mm] (pol) {Política\\POL-2026-12};
+\node[caja=c4base,below left=8mm and 10mm of pol,text width=26mm] (apr) {\textbf{APROBADA}\\\scriptsize $\leq$ 500 USD, banda A/B, sin alertas};
+\node[caja=c4broker,below=10mm of pol,text width=26mm] (rev) {\textbf{EN\_REVISIÓN}\\\scriptsize zona gris, monto alto, degradado, sospecha};
+\node[caja=red!60!black,below right=8mm and 10mm of pol,text width=26mm] (rec) {\textbf{RECHAZADA}\\\scriptsize banda D o fraude};
+\node[nota=44mm,right=10mm of mod] (pres) {\textbf{Presupuesto de tiempo}\\Fuentes en paralelo: peor caso 20 s (buró).\\Cálculo y firma: $<$ 50 ms.\\Saga completa: timeout 85 s ($<$ 90 s).\\Objetivo: p95 $<$ 60 s.};
+\draw[rel] (in) -- (b); \draw[rel] (in) -- (s); \draw[rel] (in) -- (w); \draw[rel] (in) -- (e);
+\foreach \f in {b,s,w,e} \draw[rel] (\f.south) -- (deg);
+\draw[rel] (deg) -- node[relt]{sí} (imp); \draw[rel] (imp) |- (var); \draw[rel] (deg) -- node[relt]{no} (var);
+\draw[rel] (var) -- (mod); \draw[rel] (mod) -- (pun); \draw[rel] (pun) -- (shap); \draw[rel] (shap) -- (fir); \draw[rel] (fir) -- (ev);
+\draw[rel] (ev) -- (pol); \draw[rel] (pol) -- (apr); \draw[rel] (pol) -- (rev); \draw[rel] (pol) -- (rec);
+\end{tikzpicture}
+\end{document}
