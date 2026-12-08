@@ -1,9 +1,10 @@
 # Estado de Jhon (P1)
 
 > Solo Jhon (o su agente) edita este archivo. Actualízalo en cada checkpoint.
+> **Paquete P1 desarrollado por Franco** (intercambio acordado con Jhon), en la rama `feature/franco-p1`.
 
-- [ ] Preparación (doctor en verde, primer push)
-- [ ] T1 **(OBLIGATORIA)**
+- [x] Preparación (doctor en verde, primer push)
+- [x] T1 **(OBLIGATORIA)** dominio: agregado `Solicitud`, `decidir()` POL-2026-12, `tasa_para()`, cadena de hashes
 - [ ] T2 **(OBLIGATORIA)**
 - [ ] T3 **(OBLIGATORIA)**
 - [ ] T4 **(OBLIGATORIA)**
@@ -25,7 +26,7 @@
 - [ ] Prueba cruzada recibida y bugs resueltos
 
 ## Resultado de pruebas (pega la última línea)
-- CP1 (19:50):
+- CP1 (19:50): `solicitudes 68 passed`
 - CP2 (20:25):
 - CP3 (20:45):
 
