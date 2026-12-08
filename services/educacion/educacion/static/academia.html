@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia NeoLend · Educación financiera</title>
+<style>
+  :root { --fondo:#f6f7fb; --tarjeta:#fff; --texto:#1d2433; --suave:#5b6478; --marca:#2f5bea; --ok:#1f8a4c; --mal:#c0392b; --borde:#e2e6ef; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--fondo); color:var(--texto); }
+  header { background:var(--marca); color:#fff; padding:16px 24px; display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; flex:1; }
+  header input { padding:8px 10px; border-radius:6px; border:0; width:150px; font-size:15px; }
+  button { cursor:pointer; border:0; border-radius:6px; padding:8px 14px; font-size:14px; background:var(--marca); color:#fff; }
+  button.sec { background:#fff; color:var(--marca); border:1px solid var(--marca); }
+  button:disabled { opacity:.5; cursor:default; }
+  main { max-width:1100px; margin:0 auto; padding:20px; display:grid; grid-template-columns: 2fr 1fr; gap:20px; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--borde); border-radius:10px; padding:16px; margin-bottom:16px; }
+  h2 { font-size:17px; margin:0 0 12px; }
+  .curso { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--borde); gap:10px; }
+  .curso:last-child { border-bottom:0; }
+  .chip { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; background:#eef2ff; color:var(--marca); margin:2px; }
+  .chip.ok { background:#e6f6ec; color:var(--ok); }
+  .barra { height:10px; background:#e8ebf3; border-radius:999px; overflow:hidden; margin:6px 0 2px; }
+  .barra > div { height:100%; background:var(--ok); width:0; transition: width .4s; }
+  .leccion { border:1px solid var(--borde); border-radius:8px; padding:12px; margin-bottom:10px; }
+  .leccion.hecha { border-color:var(--ok); background:#f3fbf6; }
+  .pregunta { margin:12px 0; }
+  .pregunta label { display:block; padding:4px 0; }
+  .fb-ok { color:var(--ok); font-weight:600; } .fb-mal { color:var(--mal); font-weight:600; }
+  .mensaje { padding:10px 12px; border-radius:8px; margin-top:10px; }
+  .mensaje.ok { background:#e6f6ec; color:var(--ok); } .mensaje.mal { background:#fdecea; color:var(--mal); }
+  table { width:100%; border-collapse:collapse; font-size:14px; } td, th { padding:6px 4px; text-align:left; border-bottom:1px solid var(--borde); }
+  .grande { font-size:28px; font-weight:700; }
+  .suave { color:var(--suave); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 Academia NeoLend</h1>
+  <label for="doc">Tu número de documento</label>
+  <input id="doc" inputmode="numeric" placeholder="10000006" value="10000006">
+  <button id="entrar">Entrar</button>
+</header>
+<main>
+  <section>
+    <div class="tarjeta" id="catalogo"><h2>Cursos</h2><div id="lista">Cargando…</div></div>
+    <div class="tarjeta" id="curso" hidden></div>
+  </section>
+  <aside>
+    <div class="tarjeta">
+      <h2>Tu progreso</h2>
+      <div class="grande" id="puntos">0 pts</div>
+      <div>Nivel: <strong id="nivel">BRONCE</strong></div>
+      <div class="barra"><div id="barra-nivel"></div></div>
+      <div class="suave" id="siguiente"></div>
+      <p>Cursos aprobados: <strong id="aprobados">0 de 3</strong></p>
+      <p>Descuento en tu tasa: <strong id="bono">0,0</strong> puntos porcentuales</p>
+      <div id="insignias"></div>
+    </div>
+    <div class="tarjeta"><h2>Ranking</h2><table><thead><tr><th>#</th><th>Estudiante</th><th>Puntos</th><th>Nivel</th></tr></thead><tbody id="ranking"></tbody></table></div>
+  </aside>
+</main>
+<script>
+const NOMBRE_INSIGNIA = { PRIMER_CURSO: "🥉 Primer curso", CONSTANTE: "🥈 Constante", EXPERTO_FINANCIERO: "🥇 Experto financiero", RACHA_3_DIAS: "🔥 Racha de 3 días" };
+const NIVELES = [["BRONCE", 0], ["PLATA", 150], ["ORO", 300]];
+let doc = "", progreso = null, cursoActual = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+async function api(ruta, opciones = {}) {
+  const r = await fetch(ruta, { headers: { "Content-Type": "application/json" }, ...opciones });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error((j.error && j.error.mensaje) || ("Error " + r.status));
+  return j;
+}
+
+async function cargarProgreso() {
+  progreso = await api(`/v1/estudiantes/${doc}/progreso`);
+  const p = progreso.puntos_totales;
+  $("puntos").textContent = p + " pts";
+  $("nivel").textContent = progreso.nivel;
+  const i = NIVELES.findIndex(([n]) => n === progreso.nivel);
+  const sig = NIVELES[i + 1];
+  if (sig) {
+    const base = NIVELES[i][1];
+    $("barra-nivel").style.width = Math.min(100, ((p - base) / (sig[1] - base)) * 100) + "%";
+    $("siguiente").textContent = `Te faltan ${sig[1] - p} puntos para llegar a ${sig[0]}.`;
+  } else {
+    $("barra-nivel").style.width = "100%";
+    $("siguiente").textContent = "¡Llegaste al nivel máximo!";
+  }
+  $("aprobados").textContent = `${progreso.cursos_completados_total} de 3`;
+  $("bono").textContent = progreso.bonificacion_tasa_pp.toFixed(1).replace(".", ",");
+  $("insignias").innerHTML = progreso.insignias.length
+    ? progreso.insignias.map((x) => `<span class="chip ok">${esc(NOMBRE_INSIGNIA[x] || x)}</span>`).join("")
+    : '<span class="suave">Aún no tienes insignias. ¡Aprueba tu primer curso!</span>';
+}
+
+async function cargarRanking() {
+  const r = await api("/v1/ranking?limite=10");
+  $("ranking").innerHTML = r.ranking.map((f) => `<tr><td>${f.posicion}</td><td>${esc(f.documento)}</td><td>${f.puntos_totales}</td><td>${esc(f.nivel)}</td></tr>`).join("")
+    || '<tr><td colspan="4" class="suave">Sé la primera persona en el ranking.</td></tr>';
+}
+
+async function cargarCatalogo() {
+  const { cursos } = await api("/v1/cursos");
+  $("lista").innerHTML = cursos.map((c) => {
+    const hechas = (progreso.lecciones_completadas[c.curso_id] || []).length;
+    const aprobado = progreso.cursos_completados.includes(c.curso_id);
+    return `<div class="curso"><div><strong>${esc(c.titulo)}</strong> ${aprobado ? '<span class="chip ok">Aprobado</span>' : ""}
+      <div class="barra" style="width:220px"><div style="width:${(hechas / c.lecciones) * 100}%"></div></div>
+      <span class="suave">${hechas} de ${c.lecciones} lecciones</span></div>
+      <button data-curso="${esc(c.curso_id)}">${aprobado ? "Repasar" : hechas ? "Continuar" : "Empezar"}</button></div>`;
+  }).join("");
+  $("lista").querySelectorAll("button").forEach((b) => b.onclick = () => abrirCurso(b.dataset.curso));
+}
+
+async function abrirCurso(id) {
+  cursoActual = await api(`/v1/cursos/${id}`);
+  pintarCurso();
+  $("curso").scrollIntoView({ behavior: "smooth" });
+}
+
+function pintarCurso(resultado) {
+  const c = cursoActual, hechas = progreso.lecciones_completadas[c.curso_id] || [];
+  const todas = hechas.length === c.lecciones.length;
+  let html = `<h2>${esc(c.titulo)}</h2><p class="suave">${c.puntos_por_leccion} puntos por lección · ${c.puntos_por_aprobar} puntos al aprobar la evaluación</p>`;
+  html += c.lecciones.map((l) => {
+    const ok = hechas.includes(l.numero);
+    return `<div class="leccion ${ok ? "hecha" : ""}"><strong>Lección ${l.numero}: ${esc(l.titulo)}</strong><p>${esc(l.contenido)}</p>
+      ${ok ? '<span class="chip ok">✓ Completada</span>' : `<button data-leccion="${l.numero}">Marcar como leída (+${c.puntos_por_leccion})</button>`}</div>`;
+  }).join("");
+  html += `<h2>Evaluación</h2>`;
+  if (!todas) html += `<p class="suave">Completa las ${c.lecciones.length} lecciones para rendir la evaluación.</p>`;
+  html += `<form id="quiz">` + c.preguntas.map((p, i) => {
+    const fb = resultado ? (resultado.detalle[i] ? '<span class="fb-ok">✓ Bien</span>' : '<span class="fb-mal">✗ Revisa esta pregunta</span>') : "";
+    return `<div class="pregunta"><strong>${p.numero}. ${esc(p.texto)}</strong> ${fb}
+      ${p.opciones.map((o, j) => `<label><input type="radio" name="p${i}" value="${j}" ${todas ? "" : "disabled"}> ${esc(o)}</label>`).join("")}</div>`;
+  }).join("") + `<button type="submit" ${todas ? "" : "disabled"}>Enviar respuestas</button></form><div id="resultado"></div>`;
+  $("curso").innerHTML = html;
+  $("curso").hidden = false;
+  $("curso").querySelectorAll("button[data-leccion]").forEach((b) => b.onclick = () => completarLeccion(Number(b.dataset.leccion)));
+  $("quiz").onsubmit = enviarQuiz;
+  if (resultado) {
+    $("resultado").innerHTML = `<div class="mensaje ${resultado.aprobado ? "ok" : "mal"}">${esc(resultado.mensaje)}</div>`;
+  }
+}
+
+async function completarLeccion(n) {
+  try {
+    await api(`/v1/cursos/${cursoActual.curso_id}/lecciones/${n}/completar`, { method: "POST", body: JSON.stringify({ documento_numero: doc }) });
+    await refrescar();
+    pintarCurso();
+  } catch (e) { alertaEnPagina(e.message); }
+}
+
+async function enviarQuiz(ev) {
+  ev.preventDefault();
+  const respuestas = cursoActual.preguntas.map((_, i) => {
+    const x = document.querySelector(`input[name="p${i}"]:checked`);
+    return x ? Number(x.value) : -1;
+  });
+  if (respuestas.includes(-1)) { alertaEnPagina("Responde todas las preguntas antes de enviar."); return; }
+  try {
+    const r = await api(`/v1/cursos/${cursoActual.curso_id}/evaluacion`, { method: "POST", body: JSON.stringify({ documento_numero: doc, respuestas }) });
+    await refrescar();
+    pintarCurso(r);
+  } catch (e) { alertaEnPagina(e.message); }
+}
+
+function alertaEnPagina(texto) {
+  const div = $("resultado") || $("lista");
+  div.insertAdjacentHTML("afterbegin", `<div class="mensaje mal">${esc(texto)}</div>`);
+}
+
+async function refrescar() {
+  await cargarProgreso();
+  await Promise.all([cargarCatalogo(), cargarRanking()]);
+}
+
+async function entrar() {
+  const v = $("doc").value.trim();
+  if (!/^\d{6,12}$/.test(v)) { $("lista").innerHTML = '<div class="mensaje mal">Escribe un número de documento válido (de 6 a 12 dígitos).</div>'; return; }
+  doc = v;
+  $("curso").hidden = true;
+  await refrescar();
+}
+
+$("entrar").onclick = entrar;
+$("doc").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar(); });
+entrar();
+</script>
+</body>
+</html>

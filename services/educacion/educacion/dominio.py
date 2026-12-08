@@ -1,0 +1,130 @@
+"""Reglas puras de la academia (sin I/O). Ver ../SPEC.md."""
+import re
+
+from neolend_common.contratos import cargar_json
+
+PUNTOS_POR_LECCION = 10
+PUNTOS_POR_APROBAR = 50
+NIVELES = (("ORO", 300), ("PLATA", 150), ("BRONCE", 0))
+BONIFICACION_POR_CURSO = 0.1
+MAX_CURSOS_CON_BENEFICIO = 3
+
+# Texto breve de cada lección (el contrato solo trae los títulos).
+CONTENIDO_LECCIONES = {
+    "CUR-001": [
+        "Anota todo lo que entra y todo lo que sale durante un mes. Así sabrás en qué se va tu dinero y dónde puedes recortar.",
+        "Una guía sencilla: 50 % del ingreso para necesidades, 30 % para gustos y 20 % para ahorro o pago de deudas.",
+        "Guarda poco a poco hasta cubrir de 3 a 6 meses de gastos básicos. Te protege ante imprevistos sin endeudarte.",
+    ],
+    "CUR-002": [
+        "La tasa de interés es el precio del dinero prestado. Compara siempre la tasa y el costo total antes de firmar.",
+        "Un plazo más largo baja la cuota, pero aumenta el interés total que pagas. Elige la cuota que puedas sostener.",
+        "Pagar a tiempo construye tu historial crediticio. Un buen historial te da acceso a mejores tasas en el futuro.",
+    ],
+    "CUR-003": [
+        "Las billeteras digitales permiten pagar y ahorrar desde el celular. Revisa los movimientos con frecuencia.",
+        "Nadie de una entidad seria te pedirá tu PIN o código por mensaje. Desconfía de los mensajes urgentes.",
+        "Usa contraseñas largas y distintas para cada servicio, y activa la verificación en dos pasos.",
+    ],
+}
+
+
+class ErrorDominio(Exception):
+    def __init__(self, http: int, codigo: str, mensaje: str):
+        super().__init__(mensaje)
+        self.http, self.codigo, self.mensaje = http, codigo, mensaje
+
+
+def cargar_catalogo() -> dict:
+    return cargar_json("datos-prueba/cursos.json")
+
+
+def buscar_curso(catalogo: dict, curso_id: str) -> dict:
+    for c in catalogo["cursos"]:
+        if c["curso_id"] == curso_id:
+            return c
+    raise ErrorDominio(404, "CURSO_NO_ENCONTRADO", f"no existe el curso {curso_id}")
+
+
+def verificar_leccion(curso: dict, n: int) -> None:
+    if not 1 <= n <= len(curso["lecciones"]):
+        raise ErrorDominio(404, "LECCION_NO_ENCONTRADA", f"el curso {curso['curso_id']} tiene lecciones de 1 a {len(curso['lecciones'])}")
+
+
+def curso_publico(curso: dict) -> dict:
+    """Curso sin las respuestas correctas (lo que ve el estudiante)."""
+    contenidos = CONTENIDO_LECCIONES.get(curso["curso_id"], [])
+    return {
+        "curso_id": curso["curso_id"],
+        "titulo": curso["titulo"],
+        "puntos_por_leccion": curso.get("puntos_por_leccion", PUNTOS_POR_LECCION),
+        "puntos_por_aprobar": curso.get("puntos_por_aprobar", PUNTOS_POR_APROBAR),
+        "lecciones": [{"numero": i + 1, "titulo": t, "contenido": contenidos[i] if i < len(contenidos) else ""}
+                      for i, t in enumerate(curso["lecciones"])],
+        "preguntas": [{"numero": i + 1, "texto": p["texto"], "opciones": list(p["opciones"])}
+                      for i, p in enumerate(curso["preguntas"])],
+    }
+
+
+def resumen_curso(curso: dict) -> dict:
+    return {"curso_id": curso["curso_id"], "titulo": curso["titulo"],
+            "lecciones": len(curso["lecciones"]), "preguntas": len(curso["preguntas"])}
+
+
+def puntos(lecciones_completadas: int, cursos_aprobados: int, extra: int = 0) -> int:
+    return lecciones_completadas * PUNTOS_POR_LECCION + cursos_aprobados * PUNTOS_POR_APROBAR + extra
+
+
+def nivel(puntos_totales: int) -> str:
+    for nombre, minimo in NIVELES:
+        if puntos_totales >= minimo:
+            return nombre
+    return "BRONCE"
+
+
+def calificar(curso: dict, respuestas: list[int], nota_minima: float) -> dict:
+    preguntas = curso["preguntas"]
+    if len(respuestas) != len(preguntas):
+        raise ErrorDominio(422, "RESPUESTAS_INVALIDAS", f"se esperaban {len(preguntas)} respuestas y llegaron {len(respuestas)}")
+    detalle = [r == p["correcta"] for r, p in zip(respuestas, preguntas)]
+    correctas = sum(detalle)
+    nota = correctas / len(preguntas)
+    return {"correctas": correctas, "nota": round(nota, 2), "aprobado": nota >= nota_minima, "detalle": detalle}
+
+
+def verificar_puede_rendir(lecciones_hechas: set[int], total_lecciones: int) -> None:
+    faltan = sorted(set(range(1, total_lecciones + 1)) - set(lecciones_hechas))
+    if faltan:
+        raise ErrorDominio(409, "LECCIONES_PENDIENTES", f"completa primero las lecciones {faltan}")
+
+
+def insignias(cursos_completados: int, dias_activos: int) -> list[str]:
+    r = []
+    if cursos_completados >= 1:
+        r.append("PRIMER_CURSO")
+    if cursos_completados >= 2:
+        r.append("CONSTANTE")
+    if cursos_completados >= 3:
+        r.append("EXPERTO_FINANCIERO")
+    if dias_activos >= 3:
+        r.append("RACHA_3_DIAS")
+    return r
+
+
+def bonificacion_tasa_pp(cursos_completados: int) -> float:
+    return round(min(cursos_completados, MAX_CURSOS_CON_BENEFICIO) * BONIFICACION_POR_CURSO, 2)
+
+
+_RE_DIA = re.compile(r"^(\d{4}-\d{2}-\d{2})")
+
+
+def dia_de(fecha: str) -> str:
+    """'2026-12-08' o '2026-12-08T23:30:00Z' -> '2026-12-08'."""
+    m = _RE_DIA.match(fecha or "")
+    if not m:
+        raise ErrorDominio(422, "DATOS_INVALIDOS", "fecha debe tener el formato YYYY-MM-DD")
+    return m.group(1)
+
+
+def enmascarar(documento: str) -> str:
+    return "*" * max(len(documento) - 4, 0) + documento[-4:]

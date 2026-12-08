@@ -8,7 +8,7 @@
 - [ ] T3 **(OBLIGATORIA)**
 - [ ] T4 **(OBLIGATORIA)**
 - [ ] T5
-- [ ] T6 **(sesión B, en paralelo desde las 19:15)**
+- [x] T6 **(sesión B, en paralelo desde las 19:15)**: educacion completo (catálogo, lecciones, quiz, puntos, niveles, insignias, ranking, /academia, CursoCompletado con outbox) `25 passed`
 
 ## Nivel avanzado
 - [ ] A1
