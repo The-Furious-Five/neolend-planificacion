@@ -1,0 +1,37 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=9mm and 10mm,
+  tabla/.style={rectangle split,rectangle split parts=2,draw=#1!70!black,rounded corners=2pt,
+     rectangle split part fill={#1,white},font=\scriptsize,align=left,text width=46mm,inner sep=3pt},
+  esc/.style={tabla=c4broker}, lec/.style={tabla=c4cont}, aux/.style={tabla=c4ext}]
+\node[esc] (ev) {\textcolor{white}{\textbf{eventos} (event store, solo inserción)}
+ \nodepart{two} \textbf{evento\_id} TEXT (PK)\\agregado\_id TEXT (SOL-\ldots)\\version INTEGER\\tipo TEXT, datos JSON\\correlacion\_id, causado\_por\\ocurrido\_en TEXT (ISO-8601 UTC)\\hash\_anterior, hash\_evento\\\textit{UNIQUE(agregado\_id, version)}\\\textit{triggers: sin UPDATE ni DELETE}};
+\node[esc,right=of ev] (out) {\textcolor{white}{\textbf{outbox}}
+ \nodepart{two} id INTEGER (PK)\\\textbf{evento\_id} TEXT UNIQUE\\sobre JSON (contrato de integración)\\publicado 0/1, intentos\\creado\_en, publicado\_en};
+\node[aux,below=of out] (snap) {\textcolor{white}{\textbf{snapshots} (avanzado)}
+ \nodepart{two} agregado\_id, version\\estado JSON (cada 5 eventos)};
+\node[aux,right=of out] (proc) {\textcolor{white}{\textbf{eventos\_procesados}}
+ \nodepart{two} \textbf{evento\_id} (PK)\\procesado\_en\\\textit{idempotencia de consumidores}};
+\node[lec,below=of ev] (rm) {\textcolor{white}{\textbf{rm\_solicitudes} (modelo de lectura)}
+ \nodepart{two} \textbf{solicitud\_id} (PK)\\documento, nombre, monto, plazo\\estado, decision, motivos\\puntaje, banda, tasa, cuota\\version, actualizado\_en};
+\node[lec,below=of snap] (rv) {\textcolor{white}{\textbf{rm\_revisiones} (cola del analista)}
+ \nodepart{two} \textbf{solicitud\_id} (PK)\\estado, prioridad, motivos\\evidencia JSON (SHAP, fuentes, fraude)\\analista, decidido\_en};
+\draw[rel] (ev) -- node[relt]{misma\\transacción} (out);
+\draw[rel] (ev) -- node[relt]{proyección\\(reconstruible)} (rm);
+\draw[rel] (ev.south east) ++(-3mm,0) |- node[relt,pos=0.75]{proyección} (rv.west);
+\draw[rel,dashed] (snap) -- (out.south);
+% Stream de ejemplo
+\begin{scope}[yshift=-92mm,node distance=3mm,
+   e/.style={rectangle,rounded corners=2pt,draw=c4broker!70!black,fill=c4broker!15,font=\tiny,align=center,text width=21mm,minimum height=11mm}]
+\node[etiqueta,anchor=west] (t) at (-24mm,8mm) {Stream del agregado SOL-ANA (cada evento guarda el hash del anterior)};
+\node[e] (e1) at (-14mm,0) {v1 SolicitudRecibida\\300 USD, 6 m};
+\node[e,right=of e1] (e2) {v2 Documento\-Procesado\\OCR 10000001};
+\node[e,right=of e2] (e3) {v3 FraudeEvaluado\\LIMPIO 0,0145};
+\node[e,right=of e3] (e4) {v4 ScoreCalculado\\792 A (firmado)};
+\node[e,right=of e4] (e5) {v5 DecisionCredito\-Tomada: APROBADA};
+\node[e,right=of e5] (e6) {v6 CreditoAprobado\\2 \%, cuota 53,56};
+\foreach \a/\b in {e1/e2,e2/e3,e3/e4,e4/e5,e5/e6} \draw[rel] (\a) -- (\b);
+\end{scope}
+\end{tikzpicture}
+\end{document}

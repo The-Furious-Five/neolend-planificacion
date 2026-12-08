@@ -9,5 +9,5 @@
 | El bus falla | eventos sin entregar | Cada servicio sigue funcionando (la publicación falla sin romper la petición); la integración se demuestra con `GET /v1/eventos` del bus |
 | Conflictos de git | `pull --rebase` con conflicto | Solo puedes tener conflicto en tus carpetas. En carpetas ajenas: `git checkout --theirs` |
 | El agente de IA se desvía o cambia contratos | diff fuera de tu carpeta | `git checkout -- <ruta ajena>` y recordarle al agente la sección 2 de `AGENTS.md` |
-| No da el tiempo para el documento | 21:00 sin ensamblar | P5 usa `docs/entregable/PLANTILLA_DOCUMENTO.md` tal cual (ya trae diagramas y ADRs) y solo pega carátula y capturas |
+| No da el tiempo para el documento | 21:00 sin ensamblar | El informe se genera solo (`python tools/generar_informe.py`): ya trae arquitectura, diagramas, ADR, tareas, dailys y capturas. Sin LaTeX: Overleaf (plan B) o `tools/armar_documento.py` (plan C), ver `docs/entregable/PLANTILLA_DOCUMENTO.md` |
 | Puertos ocupados | `doctor.py` lo indica | `python tools/run_all.py --puerto-base 9000` (desplaza todos los puertos) |

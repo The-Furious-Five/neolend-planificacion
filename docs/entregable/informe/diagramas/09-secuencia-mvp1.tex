@@ -1,0 +1,33 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\usepackage{pgf-umlsd}
+\renewcommand{\mess}[4][0]{\stepcounter{seqlevel}\path(#2)+(0,-\theseqlevel*\unitfactor-0.7*\unitfactor) node (mess from) {};\addtocounter{seqlevel}{#1}\path(#4)+(0,-\theseqlevel*\unitfactor-0.7*\unitfactor) node (mess to) {};\draw[->,>=angle 60] (mess from) -- (mess to) node[midway,above,font=\scriptsize,text width=36mm,align=center] {#3};}
+\begin{document}
+\footnotesize
+\begin{sequencediagram}\renewcommand{\unitfactor}{1.0}
+\newinst{app}{\shortstack{App móvil\\(ANA)}}
+\newinst[1.5]{sol}{solicitudes}
+\newinst[1.5]{fra}{fraude}
+\newinst[1.5]{sco}{scoring}
+\newinst[1.5]{ext}{\shortstack{Buró y fuentes\\(simulador)}}
+\newinst[1.5]{bus}{\shortstack{Bus de\\eventos}}
+\newinst[1.5]{aud}{auditoria}
+\mess{app}{POST /v1/solicitudes\\(foto del documento, 300 USD, 6 m)}{sol}
+\begin{call}{sol}{OCR + SolicitudRecibida,\\DocumentoProcesado (event store)}{sol}{}
+\end{call}
+\mess{sol}{202 EN\_EVALUACION}{app}
+\mess{sol}{SolicitudRecibida (outbox)}{bus}
+\begin{call}{sol}{POST /v1/verificaciones}{fra}{LIMPIO (0,0145)}
+\end{call}
+\begin{call}{sol}{POST /v1/evaluaciones}{sco}{792 A, SHAP, firma}
+\begin{call}{sco}{buró (CB + caché) y 3 fuentes en paralelo}{ext}{datos}
+\end{call}
+\end{call}
+\mess{sco}{ScoreCalculado (firmado)}{bus}
+\begin{call}{sol}{POL-2026-12: APROBADA,\\2 \%, cuota 53,56}{sol}{}
+\end{call}
+\mess{sol}{DecisionCreditoTomada + CreditoAprobado}{bus}
+\mess{bus}{todos los eventos → ledger encadenado y firmado}{aud}
+\mess{sol}{estado APROBADA en $\sim$2 s ($<$ 90 s)}{app}
+\end{sequencediagram}
+\end{document}

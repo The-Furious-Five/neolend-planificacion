@@ -1,0 +1,335 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,longtable,array,xcolor,float,amssymb,amsmath,tikz,hyperref}
+\definecolor{ucbblue}{HTML}{003B71}
+\definecolor{ucbyellow}{HTML}{FFC600}
+\newcommand{\asistente}[2]{\ifnum#1=1 {\large #2}\\[0.12cm]\fi}
+\hypersetup{colorlinks=true,linkcolor=ucbblue,urlcolor=ucbblue}
+\setlength{\parskip}{0.5em}\setlength{\parindent}{0pt}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2714}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{2716}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{03C6}{\ensuremath{\varphi}}
+\DeclareUnicodeCharacter{03A3}{\ensuremath{\Sigma}}
+\newcommand{\pendiente}[1]{\textit{Pendiente de confirmación: #1.}}
+\newcommand{\completar}[1]{\textcolor{red}{\textbf{[COMPLETAR: #1]}}}
+\newcommand{\figura}[3]{\begin{figure}[H]\centering\includegraphics[width=#3\linewidth,height=0.72\textheight,keepaspectratio]{diagramas/#1.pdf}\caption{#2}\end{figure}}
+\graphicspath{{../capturas/}{capturas/}{capturas_pdf/}{images/}}
+\input{datos}
+\IfFileExists{estado.tex}{\input{estado.tex}}{\newcommand{\dailys}{\pendiente{ejecutar tools/generar\_informe.py}}\newcommand{\resumenavance}{}\newcommand{\fechaestado}{---}}
+\IfFileExists{tareas.tex}{\input{tareas.tex}}{\newcommand{\tablatareas}{\pendiente{ejecutar tools/generar\_informe.py}}}
+\IfFileExists{bugs.tex}{\input{bugs.tex}}{\newcommand{\tablabugs}{\pendiente{ejecutar tools/generar\_informe.py}}}
+\IfFileExists{pruebas.tex}{\input{pruebas.tex}}{\newcommand{\resultadopruebas}{\pendiente{ejecutar tools/generar\_informe.py --pruebas}}}
+\IfFileExists{capturas.tex}{\input{capturas.tex}}{\newcommand{\capturas}{\pendiente{ejecutar tools/generar\_informe.py}}}
+\newcommand{\repourl}[1]{\href{https://github.com/The-Furious-Five/neolend-planificacion/#1}{\nolinkurl{https://github.com/The-Furious-Five/neolend-planificacion/#1}}}
+\begin{document}
+\begingroup\newgeometry{margin=0pt}\input{portada}\endgroup\restoregeometry
+\pagenumbering{roman}\tableofcontents\clearpage\pagenumbering{arabic}
+
+% =====================================================================
+\section{Fase de inicio}
+\subsection{Acta de constitución del proyecto}
+\subsubsection{Título del proyecto}
+NeoLend: plataforma de microcréditos con scoring alternativo, basada en microservicios orientados a eventos, CQRS + Event Sourcing y trazabilidad regulatoria con firma digital.
+\subsubsection{Fecha de emisión}
+\fechaentrega{} (hackatón final, 18:30--21:20).
+\subsubsection{Patrocinador}
+NeoLend Financial Corp. (empresa ficticia del kata), representada por el docente \docente.
+\subsubsection{Gerente del proyecto}
+\docente{} (Product Owner).
+\subsubsection{Descripción del proyecto}
+Plataforma FinTech de crédito digital para personas sin historial bancario. Evalúa el riesgo con datos alternativos (pagos de luz, agua y telefonía, billeteras móviles, recargas y comercio electrónico) además del buró de crédito, otorga microcréditos en minutos y gestiona la cartera en tiempo real. Atiende a más de 2 millones de solicitantes el primer año (con un crecimiento del 300\,\% anual), unos 1.200 analistas y gestores, unos 50 fondos inversionistas, comercios afiliados y la Superintendencia. Se construye como un monorepo de 8 microservicios Python/FastAPI, cada uno con su propia base de datos, más un bus de eventos y un simulador de los sistemas externos.
+\subsubsection{Objetivo general del proyecto}
+Diseñar e implementar una arquitectura de microservicios orientada a eventos que cubra los incisos I a VIII del kata, sus requisitos no funcionales y la trazabilidad auditada con firma digital para la Superintendencia (MVP 4), con un scoring independiente cuyo modelo se actualiza sin tiempo de inactividad.
+\subsubsection{Requisitos de alto nivel}
+\begin{longtable}{p{1.3cm}p{13.2cm}}\toprule N.º & Requisito \\\midrule\endhead
+I & Solicitud desde la app móvil en menos de 3 minutos, solo subiendo la foto del documento (y desde comercios afiliados). \\
+II & Scoring en tiempo real con buró, servicios públicos, billeteras y e-commerce, explicable con SHAP. \\
+III & Aprobación automática hasta USD 500 en menos de 90 s; los montos mayores se escalan con la evidencia precargada para el analista. \\
+IV & Desembolso a billeteras móviles, cuentas bancarias y corresponsales. \\
+V & Cobranza: recordatorios, acuerdos de pago, reestructuraciones y reporte al buró. \\
+VI & Portal de inversionistas en tiempo real: TIR, mora por segmento, flujo proyectado y exposición. \\
+VII & Detección de fraude en tiempo real: biometría del documento contra identidades robadas. \\
+VIII & Educación financiera gamificada que mejora el score y bonifica la tasa. \\
+RNF-1 & El 95\,\% de las solicitudes con scoring en menos de 60 s. \\
+RNF-2 & Cifrado AES-256, logs inmutables por 10 años y reportes automáticos al regulador. \\
+RNF-3 & Despliegue activo-activo en dos regiones geográficas. \\
+RNF-4 & IA explicable y no discriminatoria (auditoría de sesgo mensual). \\
+CTX-a & Buró SOAP en mainframe: 10 consultas/s y latencias de 8 a 15 s (circuit breaker). \\
+CTX-b & Trazabilidad completa y firmada de cada decisión para la Superintendencia (MVP 4). \\
+CTX-c & La biometría no puede salir del país (residencia de datos). \\
+Kata & Microservicios con base de datos por servicio; scoring independiente con blue/green del modelo; CQRS + Event Sourcing en créditos. \\\bottomrule
+\end{longtable}
+\subsubsection{Conformación del equipo}
+\begin{tabularx}{\linewidth}{lX}\toprule Rol & Nombre \\\midrule
+Product Owner & \docente \\
+Scrum Master & \rolScrumMaster \\
+Arquitecto de software & \rolArquitecto \\
+Documentador e integrador & \rolDocumentador \\
+Desarrolladores & \nomJhon{} (P1: solicitudes, app móvil, consola del analista); \nomNicole{} (P2: scoring y educación); \nomAlvaro{} (P3: desembolsos y cobranza); \nomFranco{} (P4: fraude y portal de inversionistas); \nomJuanjo{} (P5: auditoría, pruebas E2E e integración del entregable). Cada integrante trabaja con dos sesiones de agente de IA (Claude Code o Codex) en sus propias carpetas del monorepo. \\
+Planificación & Plan, contratos, decisiones de arquitectura, plataforma común (bus, simulador, librería) y pruebas de aceptación preparados antes de la hackatón con un agente de IA planificador; las decisiones que solo puede tomar una persona están aisladas en \texttt{DECISIONES\_HUMANAS.md}. \\\bottomrule
+\end{tabularx}
+\subsubsection{Riesgos iniciales identificados}
+\begin{enumerate}
+\item Integrar 10 componentes entre 5 personas en menos de 2 horas: se mitiga con contratos congelados (JSON Schema), adaptadores \textit{fake}, personas de prueba con resultados esperados y pruebas E2E escritas antes del código.
+\item Buró lento y limitado (10 consultas/s, 8--15 s): caché, rate limiter, bulkhead, timeout, circuit breaker y respaldo con datos degradados.
+\item Agentes de IA que se salen de su alcance o cambian contratos: reglas en \texttt{AGENTS.md}, carpetas por persona, CI y revisión del diff.
+\item Instalación fallida en alguna máquina: un solo entorno virtual sin dependencias pesadas, \texttt{tools/doctor.py} y GitHub Codespaces como respaldo.
+\item Falta de tiempo para el documento: este informe se genera automáticamente desde el repositorio (\texttt{tools/generar\_informe.py}).
+\item Sin acceso a sistemas reales (buró, bancos, regulador): todo se simula en \texttt{plataforma/simulador} y se declara.
+\end{enumerate}
+
+\subsection{Visión del proyecto}
+\subsubsection{Descripción del proyecto}
+NeoLend decide un microcrédito en segundos combinando el buró con fuentes alternativas, explica cada decisión con contribuciones SHAP, desembolsa por el canal que el cliente prefiera, acompaña el pago con recordatorios y educación financiera, muestra la cartera en vivo a los fondos y deja una traza inalterable y firmada para el regulador.
+\subsubsection{Necesidad del negocio}
+Millones de personas sin historial bancario son rechazadas por la banca tradicional. NeoLend necesita evaluarlas con datos alternativos, responder en menos de 90 segundos, escalar a más de 5.500 solicitudes diarias con picos, financiarse con fondos inversionistas que exigen transparencia y cumplir con una Superintendencia que audita cada decisión.
+\subsubsection{Identificación del problema}
+El buró es un mainframe con una API SOAP del año 2000 que admite 10 consultas por segundo y tarda de 8 a 15 s; depender de él de forma síncrona hace imposible el objetivo de 60 s. Además, el regulador exige reconstruir y verificar cada decisión (variables de entrada, pesos del modelo y decisión final), la biometría no puede salir del país y el modelo de riesgo debe poder cambiarse sin detener el servicio.
+\subsubsection{Formulación del problema}
+¿Cómo diseñar una plataforma que decida microcréditos en menos de 90 segundos con datos alternativos, sin depender de un buró lento, explicando cada decisión y dejando evidencia inalterable y verificable para la Superintendencia?
+\subsubsection{Objetivo general del proyecto}
+Entregar una plataforma de microservicios orientada a eventos, con base de datos por servicio, que cubra los MVP 1 a 4 del kata con pruebas automatizadas y evidencia de funcionamiento.
+\subsubsection{Objetivos específicos del proyecto}
+\begin{enumerate}
+\item Implementar la originación con CQRS + Event Sourcing y una saga que decide en menos de 90 s (I, III).
+\item Construir un pipeline de scoring con fuentes alternativas en paralelo, modelo explicable (SHAP), firma digital y blue/green sin downtime (II).
+\item Proteger la dependencia del buró con caché, rate limiter, bulkhead, timeout y circuit breaker (CTX-a, RNF-1).
+\item Desembolsar por tres rieles con respaldo e idempotencia y gestionar la cobranza completa (IV, V).
+\item Ofrecer el portal de inversionistas en tiempo real, la detección de fraude con biometría local y la educación gamificada (VI, VII, VIII).
+\item Registrar todo en un ledger encadenado, cifrado y firmado con trazas, reportes y auditoría de sesgo para la Superintendencia (MVP 4, RNF-2, RNF-4).
+\item Documentar C4, pipeline, Event Sourcing, circuit breaker, despliegue activo-activo y ADR.
+\end{enumerate}
+\subsubsection{Alcances del proyecto}
+Los 8 microservicios, el bus de eventos y el simulador de externos de la tabla de módulos; ejecución local completa con \texttt{python tools/run\_all.py}; app móvil web, POS, consolas del analista y del regulador, portal de inversionistas y academia; pruebas unitarias, de integración, de contrato, E2E por MVP (22) y de carga; CI en GitHub Actions; demo de réplica entre dos regiones.
+\subsubsection{Límites del proyecto}
+No se integran el buró, los bancos, las billeteras, la mensajería ni el regulador reales (se simulan). En el MVP se usa SQLite por servicio en lugar de PostgreSQL, un bus HTTP propio en lugar de Kafka y archivos de claves en lugar de HSM/KMS. El despliegue activo-activo se diseña y se demuestra con dos instancias locales; no se despliega en la nube. La app móvil es una web app adaptable (ADR-011).
+
+\subsection{Product backlog inicial}
+\begin{longtable}{p{1.2cm}p{10.6cm}p{2.6cm}}\toprule ID & Elemento & Requisito \\\midrule\endhead
+PB01 & Plataforma común: contratos, librería, bus de eventos, simulador, herramientas & base \\
+PB02 & Solicitud con OCR, Event Sourcing y saga de originación & I, III \\
+PB03 & App móvil web y POS de comercios afiliados & I \\
+PB04 & Pipeline de scoring con fuentes alternativas y SHAP & II \\
+PB05 & Protección del buró: caché, rate limiter, bulkhead, circuit breaker & CTX-a, RNF-1 \\
+PB06 & Blue/green del modelo de scoring & kata \\
+PB07 & Política de crédito y consola del analista con evidencia precargada & III \\
+PB08 & Desembolso multicanal con respaldo e idempotencia & IV \\
+PB09 & Cobranza: cronograma, recordatorios, acuerdos, reestructuras y reporte al buró & V \\
+PB10 & Portal de inversionistas en tiempo real & VI \\
+PB11 & Fraude con biometría local cifrada y reglas & VII, CTX-c \\
+PB12 & Educación gamificada con beneficio en score y tasa & VIII \\
+PB13 & Auditoría inmutable y firmada, trazas, reportes y sesgo & MVP4, RNF-2, RNF-4 \\
+PB14 & Despliegue activo-activo (diseño y demo de réplica) & RNF-3 \\
+PB15 & Pruebas E2E, carga, CI y documento entregable & kata \\\bottomrule
+\end{longtable}
+\subsection{Product backlog priorizado}
+Prioridad según la ponderación acumulativa del kata: MVP 1 (I, II, III; 60\,\%) $\rightarrow$ PB01--PB07; MVP 2 (IV, V; 70\,\%) $\rightarrow$ PB08, PB09; MVP 3 (VI, VII, VIII; 80\,\%) $\rightarrow$ PB10, PB11, PB12; MVP 4 (trazabilidad; 100\,\%) $\rightarrow$ PB13; transversal $\rightarrow$ PB14, PB15. Para no depender unos de otros, los cinco paquetes se construyen en paralelo desde el primer minuto contra contratos y adaptadores \textit{fake}.
+
+\subsection{Arquitectura de software del proyecto}
+\figura{01-c4-contexto}{C4 nivel 1: contexto del sistema.}{0.95}
+\figura{02-c4-contenedores}{C4 nivel 2: contenedores, una base de datos por servicio y bus de eventos.}{1.0}
+\subsubsection{Arquitectura por capas}
+\figura{11-capas}{Capas lógicas de la plataforma.}{0.95}
+\begin{enumerate}
+\item \textbf{Capa de presentación:} app móvil web, POS, consola del analista, portal de inversionistas, academia y consola del regulador (HTML + JS servidos por cada microservicio).
+\item \textbf{Capa de negocio:} un microservicio FastAPI por capacidad, con su dominio, adaptadores y API.
+\item \textbf{Capa de integración:} eventos con un sobre común validado con JSON Schema, outbox, consumidores idempotentes y bus (Kafka en producción).
+\item \textbf{Capa de datos:} una base por servicio: event store y modelos de lectura, ledger encadenado, plantillas biométricas cifradas.
+\end{enumerate}
+\subsubsection{Componentes (C4 nivel 3)}
+\figura{03-c4-comp-solicitudes}{C4 nivel 3: solicitudes (CQRS + Event Sourcing y saga).}{0.95}
+\figura{04-c4-comp-scoring}{C4 nivel 3: scoring (pipeline, protección del buró y blue/green).}{0.95}
+\figura{05-c4-comp-auditoria}{C4 nivel 3: auditoría para la Superintendencia.}{0.95}
+\subsubsection{Flujo del pipeline de scoring}
+\figura{06-pipeline-scoring}{Pipeline de scoring: fuentes en paralelo, variables, modelo, SHAP, firma y política.}{0.9}
+Las cuatro fuentes se consultan en paralelo con timeouts independientes; si alguna falla, la variable se imputa con su media y la evaluación se marca con \texttt{datos\_degradados}. El modelo de regresión logística usa 11 variables; la probabilidad de incumplimiento (PD) se convierte en puntaje con $\lfloor 850 - 550\,\mathrm{PD} + 0{,}5 \rfloor$ y en banda (A $\geq$ 700, B $\geq$ 620, C $\geq$ 540, D $<$ 540). La explicación SHAP es exacta para modelos lineales ($\varphi_i = w_i(x_i - \mu_i)$, y la base más la suma de las contribuciones reproduce el logit). El resultado se firma con Ed25519 y se publica como \texttt{ScoreCalculado}. La política \texttt{POL-2026-12} de \texttt{solicitudes} decide: aprobación automática hasta USD 500 con banda A o B y sin alertas; revisión humana para zona gris, montos mayores, datos degradados o sospecha de fraude; rechazo con banda D o fraude confirmado.
+
+\subsubsection{Diseño del esquema de Event Sourcing}
+\figura{07-event-sourcing}{Esquema del event store de solicitudes, outbox, modelos de lectura y stream de un agregado.}{1.0}
+El agregado \texttt{Solicitud} se guarda como una secuencia de eventos inmutables: triggers que impiden UPDATE y DELETE, concurrencia optimista con \texttt{UNIQUE(agregado\_id, version)} y una cadena de hashes por agregado. Los modelos de lectura se pueden borrar y reconstruir desde los eventos (\texttt{POST /v1/admin/proyecciones/reconstruir}). Los eventos de integración salen por el outbox en la misma transacción. Catálogo de eventos de integración:
+\begin{longtable}{p{4.3cm}p{2.4cm}p{7.6cm}}\toprule Evento & Productor & Consumidores \\\midrule\endhead
+SolicitudRecibida & solicitudes & auditoría \\
+FraudeEvaluado & fraude & auditoría (sin datos biométricos) \\
+ScoreCalculado & scoring & auditoría (variables, pesos, SHAP, versión y firma) \\
+DecisionCreditoTomada & solicitudes & auditoría \\
+CreditoAprobado & solicitudes & desembolsos, inversionistas, auditoría \\
+DesembolsoRealizado & desembolsos & cobranza, inversionistas, solicitudes, auditoría \\
+DesembolsoFallido & desembolsos & inversionistas, solicitudes, auditoría \\
+CronogramaGenerado & cobranza & inversionistas, auditoría \\
+PagoRegistrado & cobranza & inversionistas, auditoría \\
+CuotaVencida & cobranza & inversionistas, auditoría \\
+RecordatorioEnviado & cobranza & auditoría \\
+AcuerdoPagoCreado & cobranza & inversionistas, auditoría \\
+CreditoReestructurado & cobranza & inversionistas, auditoría \\
+ReporteBuroGenerado & cobranza & auditoría \\
+CursoCompletado & educacion & scoring, cobranza, solicitudes, auditoría \\
+BonificacionTasaAplicada & cobranza & auditoría \\
+ModeloActivado & scoring & auditoría \\\bottomrule
+\end{longtable}
+
+\subsubsection{Estrategia de circuit breaker para el buró}
+\figura{08-circuit-breaker}{Máquina de estados del circuit breaker y capas de protección del buró.}{1.0}
+El límite contractual de 10 consultas/s y la latencia de 8 a 15 s se manejan con siete capas. La caché por documento (24 h fresca, hasta 30 días como respaldo, con \textit{single-flight}) evita la mayoría de las llamadas porque el buró se actualiza mensualmente. El rate limiter (9 req/s) y el bulkhead (10 llamadas concurrentes) protegen al mainframe y al propio scoring. El circuit breaker abre con el 50\,\% de fallos en una ventana de 10 llamadas, con 5 fallos seguidos o con el 80\,\% de llamadas lentas; abierto responde al instante con la caché vencida o con imputación, y a los 30 s prueba con 3 llamadas. Con datos degradados solo se aprueba automáticamente con puntaje $\geq$ 680; si no, revisa un analista. El estado se publica en \texttt{GET /v1/dependencias}.
+
+\subsubsection{Secuencias principales}
+\figura{09-secuencia-mvp1}{MVP 1: solicitud aprobada automáticamente en menos de 90 s.}{1.0}
+\figura{12-secuencia-mvp2}{MVP 2: desembolso con respaldo y cobranza.}{1.0}
+\figura{13-secuencia-mvp4}{MVP 4: trazabilidad firmada para la Superintendencia.}{0.95}
+
+\subsubsection{Decisiones de arquitectura (ADR)}
+Cada ADR completo (contexto, decisión, alternativas, consecuencias y cómo se verifica) está en \href{https://github.com/The-Furious-Five/neolend-planificacion/tree/main/docs/arquitectura/adr}{\texttt{docs/arquitectura/adr}}.
+\begin{longtable}{p{0.9cm}p{8.4cm}p{5.0cm}}\toprule ADR & Decisión & Alternativa descartada \\\midrule\endhead
+001 & Microservicios orientados a eventos; saga orquestada en solicitudes y coreografía para el resto. & Monolito modular; cadena síncrona REST. \\
+002 & Monorepo con una carpeta desplegable por microservicio; todos en \texttt{main}. & Un repositorio por servicio desde el inicio. \\
+003 & Stack único: Python 3.10+, FastAPI, SQLite y un solo entorno virtual. & Stack políglota con Docker en cada máquina. \\
+004 & Una base de datos por servicio; los datos ajenos llegan por eventos o API. & Base compartida con esquemas. \\
+005 & CQRS + Event Sourcing en solicitudes, con cadena de hashes y proyecciones reconstruibles. & CRUD con tabla de auditoría. \\
+006 & Outbox, entrega al-menos-una-vez y consumidores idempotentes; Kafka en producción. & Exactly-once; Kafka local. \\
+007 & Blue/green del modelo: dos ranuras, smoke test, puntero atómico y rollback. & Reiniciar con el modelo nuevo. \\
+008 & Firma Ed25519 sobre JSON canónico, ledger encadenado y AES-256-GCM; HSM/KMS en producción. & RSA o blockchain pública. \\
+009 & Biometría con motor local y plantillas cifradas; nunca en eventos. & Reconocimiento facial en la nube extranjera. \\
+010 & Activo-activo en dos regiones del país con región hogar por solicitud. & Activo-pasivo; región en otro país. \\
+011 & App móvil como web app adaptable (mobile-first). & Flutter o React Native. \\
+012 & Buró protegido con caché, rate limiter, bulkhead, timeout y circuit breaker. & Solo reintentos. \\
+013 & Modelo explicable (regresión logística + SHAP exacto) y auditoría de sesgo 4/5. & Modelos de caja negra. \\
+014 & Contratos primero, simulador de externos y datos de prueba deterministas. & Acordar interfaces sobre la marcha. \\\bottomrule
+\end{longtable}
+
+\subsubsection{Diagrama de despliegue activo-activo}
+\figura{10-despliegue-activo-activo}{Despliegue activo-activo en dos regiones del país.}{1.0}
+Ambas regiones atienden tráfico: el DNS global enruta por latencia y retira una región en menos de 60 s. La región que recibe una solicitud es su dueña (campo \texttt{region} en cada evento) y los identificadores son globales, lo que evita escrituras en conflicto. Los eventos se replican en ambos sentidos con deduplicación por \texttt{evento\_id}; los modelos de lectura se construyen en las dos regiones. La biometría cifrada solo se replica entre regiones del país. Cada región soporta el 100\,\% del pico; RPO de segundos y RTO menor a 5 minutos. El blue/green del modelo se aplica región por región. En el MVP la réplica se demuestra con dos instancias de \texttt{run\_all.py} (\texttt{-{}-region} y \texttt{-{}-bus-par}).
+
+\subsubsection{Cómo se cumplen los requisitos no funcionales}
+\textbf{RNF-1 (p95 $<$ 60 s):} fuentes en paralelo con timeouts, caché del buró y circuit breaker; se mide con \texttt{tools/load\_test.py} (p95 obtenido: \cargapnoventaycinco). \textbf{RNF-2:} AES-256-GCM para los payloads, ledger solo-inserción encadenado y firmado (WORM por 10 años en producción) y reporte mensual firmado enviado al regulador. \textbf{RNF-3:} diseño activo-activo y demo de réplica entre regiones. \textbf{RNF-4:} SHAP exacto en cada decisión y reporte de sesgo con la regla de los cuatro quintos por género, rango de edad y zona. \textbf{Blue/green:} cambio atómico del modelo con evaluaciones en curso sin errores. \textbf{Residencia:} la biometría se procesa y guarda cifrada en \texttt{fraude} y no viaja en eventos.
+
+\subsection{Módulos del proyecto}
+\begin{longtable}{p{3.0cm}p{7.6cm}p{1.1cm}p{2.6cm}}\toprule Módulo & Responsabilidad & Dueño & Base \\\midrule\endhead
+solicitudes & Saga de originación, CQRS + ES, política, app móvil, POS y consola del analista (I, III) & P1 & event store \\
+scoring & Pipeline, modelo explicable, firma, blue/green, protección del buró (II) & P2 & evaluaciones, caché \\
+educacion & Cursos, gamificación y beneficios (VIII) & P2 & progreso \\
+desembolsos & Rieles de pago, respaldo, idempotencia, conciliación (IV) & P3 & desembolsos \\
+cobranza & Cronogramas, pagos, recordatorios, acuerdos, reestructuras, buró (V) & P3 & préstamos, pagos \\
+fraude & Biometría local cifrada, reglas, redes de fraude (VII) & P4 & plantillas cifradas \\
+inversionistas & Proyección de cartera, TIR, PAR30, flujo, SSE y portal (VI) & P4 & modelo de lectura \\
+auditoria & Ledger, firmas, trazas, reportes, sesgo, consola del regulador (MVP 4) & P5 & ledger \\
+bus (plataforma) & Entrega ordenada, reintentos, DLQ, réplica entre regiones & plan & registro de eventos \\
+simulador (plataforma) & Buró SOAP, fuentes, OCR, rieles, mensajería, regulador & plan & estado simulado \\
+contracts, libs, tools & Contratos JSON Schema, librería común, herramientas y E2E & plan, P5 & --- \\\bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Fase de planificación}
+\subsection{Planificación de sprint}
+\subsubsection{Selección de elementos de product backlog}
+Sprint 1 (19:15--19:50): tareas obligatorias de PB02--PB13 en los cinco paquetes a la vez (núcleo de cada servicio con sus pruebas). Sprint 2 (19:50--20:25): tareas restantes y nivel avanzado de cada paquete (snapshots, SSE, canary, conciliación, grafo de fraude, anclaje de Merkle, entre otras). Sprint 3 (20:25--20:50): integración, pruebas E2E por MVP y pruebas manuales cruzadas. Cierre (20:50--21:10): demo, capturas, informe y entrega (PB14, PB15).
+\subsubsection{Establecimiento del objetivo del sprint}
+Sprint 1: cada servicio pasa sus pruebas unitarias y de integración en modo \textit{fake} (checkpoint CP1, 19:50). Sprint 2: todo integrado en modo \textit{http} con el nivel avanzado y las E2E de MVP 1 y 2 en verde (CP2, 20:25). Sprint 3: las 22 pruebas E2E y las pruebas manuales sin bugs P0 (CP3, 20:50).
+\subsubsection{Estimación de capacidad del equipo}
+Cinco integrantes, cada uno con dos sesiones de agente de IA en paralelo (diez flujos de trabajo). La capacidad se expresa en tareas del plan: 36 tareas base (T) y 35 de nivel avanzado (A), 71 en total. Cada tarea termina solo con sus pruebas en verde.
+\begin{center}\begin{tabular}{llrr}\toprule Integrante & Paquete & Tareas T & Tareas A \\\midrule
+\nomJhon & P1 & 7 & 7 \\ \nomNicole & P2 & 6 & 7 \\ \nomAlvaro & P3 & 8 & 7 \\ \nomFranco & P4 & 7 & 7 \\ \nomJuanjo & P5 & 8 & 7 \\\bottomrule\end{tabular}\end{center}
+\subsection{Desarrollo del plan de iteraciones/sprints}
+\subsubsection{Definición de tareas y subtareas}
+Tareas de cada integrante según \texttt{docs/equipo/<NOMBRE>.md} y su estado según el tablero \texttt{docs/estado/<NOMBRE>.md} (corte: \fechaestado).
+
+\tablatareas
+\subsubsection{Creación del tablero de seguimiento del proyecto}
+Utilizamos GitHub como tablero: el monorepo \href{https://github.com/The-Furious-Five/neolend-planificacion}{\texttt{neolend-planificacion}} contiene el plan, los contratos y el código; cada integrante marca su avance en \texttt{docs/estado/<NOMBRE>.md} en cada checkpoint; los bugs de las pruebas manuales se registran en \texttt{docs/coordinacion/bugs/} y los cambios de contrato en \texttt{docs/coordinacion/cambios/}. Cada push ejecuta el CI (contratos y pruebas de todos los componentes).
+\subsection{Creación del cronograma de lanzamiento}
+\begin{enumerate}
+\item \textbf{Preparación (18:30--19:15):} plan, contratos, plataforma común y pruebas de aceptación publicados; instalación con \texttt{tools/doctor.py}.
+\item \textbf{Finalización del sprint 1 (CP1):} 19:50.
+\item \textbf{Finalización del sprint 2 (CP2):} 20:25.
+\item \textbf{Finalización del sprint 3 y congelamiento (CP3):} 20:50.
+\item \textbf{Capturas, informe y entrega en el LMS:} 20:50--21:10.
+\end{enumerate}
+\subsection{Normas del equipo}
+\begin{enumerate}
+\item \textbf{Comunicación:} los contratos de \texttt{contracts/} mandan; se cambian solo con el proceso de \texttt{docs/coordinacion/cambios/}. Las decisiones que solo puede tomar una persona están en \texttt{DECISIONES\_HUMANAS.md}.
+\item \textbf{Agentes de IA:} todos leen \texttt{AGENTS.md} (alcance por carpetas, sin dependencias nuevas, pruebas obligatorias, formato de errores e IDs).
+\item \textbf{Reuniones:} checkpoints CP1, CP2 y CP3; P5 corre las pruebas de todos cada 20 minutos y avisa lo que esté en rojo.
+\item \textbf{Resolución de conflictos:} cada persona toca solo sus carpetas; ante un conflicto en una carpeta ajena se conserva la versión remota.
+\item \textbf{Seguimiento:} commit \texttt{[P\#] T\#: ...} después de cada tarea en verde, \texttt{git pull --rebase} y push; CI en verde.
+\end{enumerate}
+
+% =====================================================================
+\section{Fase de ejecución}
+\subsection{Informe sprint planning}
+\begin{enumerate}
+\item \textbf{Preparación:} se publicaron el plan, 17 contratos de eventos y las APIs, la librería común, el bus, el simulador, los esqueletos de los 8 servicios, 22 pruebas E2E y el CI; el trabajo se repartió al azar en 5 paquetes independientes.
+\item \textbf{Sprint 1:} núcleo de cada servicio con pruebas, en paralelo y sin esperas gracias a los adaptadores \textit{fake}.
+\item \textbf{Sprint 2:} integración real por el bus, nivel avanzado y E2E por MVP.
+\item \textbf{Sprint 3 y cierre:} pruebas manuales cruzadas, corrección de bugs, demo y evidencias.
+\end{enumerate}
+\subsection{Informe dailys}
+Registro generado automáticamente desde los commits reales del repositorio, agrupados por sprint (corte: \fechaestado).
+
+\resumenavance
+
+\dailys
+\subsection{Resultados de las pruebas}
+\resultadopruebas
+\subsection{Pruebas manuales y bugs}
+Cada integrante probó a mano su paquete y el de un compañero (rotación de \texttt{docs/plan/07\_PRUEBAS\_MANUALES.md}). Bugs registrados en \texttt{docs/coordinacion/bugs/}:
+
+\tablabugs
+
+% =====================================================================
+\section{Fase de cierre}
+\subsection{Estado final por MVP}
+\begin{center}\begin{tabular}{p{7.4cm}lp{4.4cm}}\toprule MVP & Peso & Estado \\\midrule
+MVP 1: solicitud, scoring y aprobación automática & 60\,\% & \estadoMVPuno \\
+MVP 2: desembolso y cobranza & 70\,\% & \estadoMVPdos \\
+MVP 3: inversionistas, fraude y educación & 80\,\% & \estadoMVPtres \\
+MVP 4: trazabilidad para la Superintendencia & 100\,\% & \estadoMVPcuatro \\\bottomrule\end{tabular}\end{center}
+\subsection{Conclusiones}
+La arquitectura de microservicios orientada a eventos permite que el scoring, la originación, el desembolso, la cobranza, el fraude, el portal y la auditoría evolucionen y escalen por separado, cada uno con su base de datos. Definir los contratos antes de programar permitió que cinco personas, cada una con agentes de IA, construyeran en paralelo sin bloquearse. El Event Sourcing y el ledger encadenado y firmado convierten la trazabilidad regulatoria en una propiedad del sistema: cada decisión se puede reconstruir y verificar sin confiar en NeoLend. La protección del buró (caché, rate limiter, bulkhead, circuit breaker y respaldo) es lo que hace posible responder en menos de 60 segundos con un mainframe de 10 consultas por segundo, y el modelo explicable con blue/green permite cambiar el riesgo sin detener el servicio ni perder explicabilidad. \leccionpropia
+
+\textbf{Trabajo futuro:} Kafka con MirrorMaker 2, PostgreSQL por servicio, HSM/KMS, Kubernetes en dos regiones del país, monitoreo de drift del modelo y app nativa o PWA.
+
+\begin{thebibliography}{12}
+\bibitem{kata} W. Miranda. \textit{Kata arquitectónico: NeoLend Financial Corp.} Hackatón final, UCB, 2026.
+\bibitem{repo} The Furious Five. \textit{NeoLend: plan, contratos y código}. \url{https://github.com/The-Furious-Five/neolend-planificacion}.
+\bibitem{c4} S. Brown. \textit{The C4 model for visualising software architecture}. \url{https://c4model.com}.
+\bibitem{nygard} M. Nygard. \textit{Documenting Architecture Decisions}, 2011.
+\bibitem{releaseit} M. Nygard. \textit{Release It! Design and Deploy Production-Ready Software}, 2.ª ed., Pragmatic Bookshelf, 2018.
+\bibitem{fowler} M. Fowler. \textit{Event Sourcing} y \textit{CQRS}. \url{https://martinfowler.com}.
+\bibitem{richardson} C. Richardson. \textit{Microservices Patterns}. Manning, 2018.
+\bibitem{shap} S. Lundberg, S.-I. Lee. \textit{A Unified Approach to Interpreting Model Predictions}. NeurIPS, 2017.
+\bibitem{ed25519} S. Josefsson, I. Liusvaara. \textit{RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)}. IETF, 2017.
+\bibitem{gcm} M. Dworkin. \textit{NIST SP 800-38D: Galois/Counter Mode (GCM)}. NIST, 2007.
+\bibitem{fourfifths} U.S. EEOC. \textit{Uniform Guidelines on Employee Selection Procedures (regla de los cuatro quintos)}, 1978.
+\end{thebibliography}
+\appendix
+\section{Anexos}
+\subsection{Repositorios}
+Repositorio del grupo (monorepo; cada carpeta de servicio se despliega por separado, ADR-002): \repourl{}.
+\begin{longtable}{p{3.6cm}p{10.8cm}}\toprule Componente & Enlace \\\midrule\endhead
+solicitudes & \repourl{tree/main/services/solicitudes} \\
+scoring & \repourl{tree/main/services/scoring} \\
+fraude & \repourl{tree/main/services/fraude} \\
+desembolsos & \repourl{tree/main/services/desembolsos} \\
+cobranza & \repourl{tree/main/services/cobranza} \\
+inversionistas & \repourl{tree/main/services/inversionistas} \\
+educacion & \repourl{tree/main/services/educacion} \\
+auditoria & \repourl{tree/main/services/auditoria} \\
+bus & \repourl{tree/main/plataforma/bus} \\
+simulador & \repourl{tree/main/plataforma/simulador} \\
+contratos & \repourl{tree/main/contracts} \\
+pruebas E2E & \repourl{tree/main/tests/e2e} \\
+arquitectura y ADR & \repourl{tree/main/docs/arquitectura} \\
+CI & \repourl{actions} \\\bottomrule
+\end{longtable}
+\subsection{Capturas de pantalla de funcionamiento}
+\capturas
+\IfFileExists{images/foto_equipo.jpg}{\subsection{Foto del equipo}\begin{figure}[H]\centering\includegraphics[width=0.8\linewidth]{images/foto_equipo.jpg}\caption{Equipo The Furious Five durante la hackatón (\fechaentrega).}\end{figure}}{}
+\end{document}

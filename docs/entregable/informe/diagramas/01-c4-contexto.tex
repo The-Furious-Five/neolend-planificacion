@@ -1,0 +1,23 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=16mm and 12mm]
+\node[sistema,text width=46mm] (sis) {\textbf{Plataforma NeoLend}\\[2pt]\scriptsize Microcréditos con scoring alternativo: solicitud, scoring explicable, fraude, desembolso, cobranza, portal de inversionistas, educación y auditoría regulatoria};
+\node[persona,above left=18mm and 20mm of sis] (sol) {\textbf{Solicitante}\\\scriptsize $>$ 2 M/año, sin historial bancario (app móvil)};
+\node[persona,above=18mm of sis] (com) {\textbf{Comercio afiliado}\\\scriptsize solicita en el punto de venta};
+\node[persona,above right=18mm and 20mm of sis] (ana) {\textbf{Analista / gestor}\\\scriptsize $\sim$1.200 (revisión y cobranza)};
+\node[persona,left=24mm of sis] (inv) {\textbf{Fondo inversionista}\\\scriptsize $\sim$50 fondos (portal)};
+\node[persona,right=24mm of sis] (sup) {\textbf{Superintendencia}\\\scriptsize regulador financiero};
+\node[externo,below left=18mm and 20mm of sis] (buro) {\textbf{Buró de crédito}\\\scriptsize mainframe IBM Z, SOAP, 10 req/s, 8--15 s};
+\node[externo,below=18mm of sis] (alt) {\textbf{Fuentes alternativas}\\\scriptsize luz, agua, telefonía, billeteras, e-commerce};
+\node[externo,below right=18mm and 20mm of sis] (pag) {\textbf{Rieles de pago y mensajería}\\\scriptsize billeteras, bancos, corresponsales; WhatsApp, SMS, email};
+\draw[rel] (sol) -- node[relt]{sube su documento,\\ve la decisión} (sis);
+\draw[rel] (com) -- node[relt]{solicita por\\el cliente (POS)} (sis);
+\draw[rel] (ana) -- node[relt]{revisa con SHAP,\\gestiona mora} (sis);
+\draw[rel] (inv) -- node[relt]{TIR, mora,\\flujo, exposición} (sis);
+\draw[rel] (sup) -- node[relt]{trazas firmadas,\\reportes} (sis);
+\draw[rel] (sis) -- node[relt]{consulta y reporte\\(con circuit breaker)} (buro);
+\draw[rel] (sis) -- node[relt]{datos de pago\\y consumo} (alt);
+\draw[rel,<->] (sis) -- node[relt]{desembolsos,\\recordatorios} (pag);
+\end{tikzpicture}
+\end{document}

@@ -1,7 +1,7 @@
 # Evidencias (capturas de pantalla) para el documento
 
 **Reglas**
-- Cada captura se guarda en `docs/entregable/capturas/` con el **nombre exacto** de la columna "Archivo" (PNG o JPG). Ejemplo: `docs/entregable/capturas/E-1.2.png`.
+- Cada captura se guarda en `docs/entregable/capturas/` con el **ID** de la columna "Archivo" al inicio del nombre: `E-1.2.png` o `E-1.2_descripcion.png`. Formato: **PNG o JPG de una captura de pantalla real** (navegador o terminal). También se aceptan PDF y SVG (el SVG se convierte solo si la máquina tiene `rsvg-convert`), pero el docente pide capturas de pantalla: prioriza PNG.
 - Se toma con todo levantado: `python tools/run_all.py` (en una terminal aparte), después de `git pull`.
 - En la captura debe verse **lo indicado en "Qué se debe ver"** (si no se ve, no cuenta como evidencia).
 - Hora límite: **20:58** (ver `docs/plan/01_CRONOGRAMA.md`). Después: `git add docs/entregable/capturas/E-*.png && git commit -m "evidencias <NOMBRE>" && git pull --rebase && git push`.

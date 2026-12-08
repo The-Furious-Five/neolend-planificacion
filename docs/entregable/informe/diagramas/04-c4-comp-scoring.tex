@@ -1,0 +1,24 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\begin{document}
+\begin{tikzpicture}[node distance=8mm and 8mm]
+\node[comp] (api) {\textbf{API REST}\\\scriptsize /v1/evaluaciones, /v1/modelos, /v1/dependencias, /v1/claves-publicas};
+\node[comp,right=of api] (orq) {\textbf{Orquestador del pipeline}\\\scriptsize fuentes en paralelo, presupuesto de tiempo};
+\node[comp,right=of orq] (var) {\textbf{Calculador de variables}\\\scriptsize 11 variables, imputación por media};
+\node[comp,below=of orq] (cache) {\textbf{Caché del buró}\\\scriptsize 24 h fresca, 30 días \textit{stale}, single-flight};
+\node[comp,below=of cache] (rl) {\textbf{Rate limiter + bulkhead}\\\scriptsize 9 req/s, 10 concurrentes};
+\node[comp,below=of rl] (cb) {\textbf{Circuit breaker}\\\scriptsize ventana 10, 30 s abierto, timeout 20 s};
+\node[comp,left=of cb] (soap) {\textbf{Adaptador SOAP}\\\scriptsize XML del buró → datos};
+\node[comp,left=of rl] (alt) {\textbf{Adaptadores alternativos}\\\scriptsize servicios, billetera, e-commerce};
+\node[comp,below=of var] (reg) {\textbf{Registro de modelos}\\\scriptsize ranuras BLUE/GREEN, smoke test, puntero atómico};
+\node[comp,below=of reg] (mod) {\textbf{Modelo + SHAP}\\\scriptsize regresión logística, PD → puntaje, $\varphi_i = w_i(x_i-\mu_i)$};
+\node[comp,below=of mod] (fir) {\textbf{Firmador Ed25519}\\\scriptsize JSON canónico → SHA-256 → firma};
+\node[base,below=of soap] (db) {scoring.db\\evaluaciones · caché};
+\node[externo,below=27mm of cb] (buro) {\textbf{Buró SOAP}\\\scriptsize 10 req/s, 8--15 s};
+\node[broker,below=10mm of fir] (bus) {\textbf{Bus}: ScoreCalculado, ModeloActivado};
+\begin{scope}[on background layer]\node[limite,fit=(api)(orq)(var)(cache)(rl)(cb)(soap)(alt)(reg)(mod)(fir)(db),label={[etiqueta,anchor=south west]north west:Contenedor: scoring (FastAPI)}] {};\end{scope}
+\draw[rel] (api) -- (orq); \draw[rel] (orq) -- (var); \draw[rel] (orq) -- (cache); \draw[rel] (cache) -- (rl); \draw[rel] (rl) -- (cb);
+\draw[rel] (cb) -- (soap); \draw[rel] (soap) |- (buro); \draw[rel] (orq.south west) ++(2mm,0) |- (alt); \draw[rel] (var) -- (reg); \draw[rel] (reg) -- (mod);
+\draw[rel] (mod) -- (fir); \draw[rel] (fir) -- (bus); \draw[rel] (cache) -| (db);
+\end{tikzpicture}
+\end{document}

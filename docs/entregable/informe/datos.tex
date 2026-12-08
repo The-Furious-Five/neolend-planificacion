@@ -1,0 +1,39 @@
+% =====================================================================================
+%  ÚNICO ARCHIVO DEL INFORME QUE SE EDITA A MANO (H3 y H8 de DECISIONES_HUMANAS.md).
+%  Todo lo demás lo genera "python tools/generar_informe.py".
+%  Lo que siga en rojo con [COMPLETAR ...] en el PDF todavía falta llenar.
+% =====================================================================================
+\providecommand{\completar}[1]{\textcolor{red}{\textbf{[COMPLETAR: #1]}}}
+
+% --- Carátula ---
+\newcommand{\docente}{Walter Ignacio Miranda Salazar}   % confirmar que es el mismo docente del informe anterior
+\newcommand{\materia}{Arquitectura de software}
+\newcommand{\evaluacion}{Kata arquitectónico, hackatón final (examen final)}
+\newcommand{\fechaentrega}{8 de diciembre de 2026}
+
+% --- Integrantes (nombre completo) ---
+\newcommand{\nomJhon}{Jhon Roberto Huayhua Tola}
+\newcommand{\nomNicole}{Camila Nicole Rodas Miranda}
+\newcommand{\nomAlvaro}{Alvaro Ariel Torrez Calle}
+\newcommand{\nomFranco}{Franco Jhoel Parra Aguilar}
+\newcommand{\nomJuanjo}{\completar{nombre completo de Juanjo}}
+
+% --- Asistencia a la hackatón: 1 = asistió (sale en la carátula), 0 = no asistió (H2/H10) ---
+\newcommand{\asisteJhon}{1}
+\newcommand{\asisteNicole}{1}
+\newcommand{\asisteAlvaro}{1}
+\newcommand{\asisteFranco}{1}
+\newcommand{\asisteJuanjo}{1}
+
+% --- Roles del equipo (los mismos del informe anterior; cambiar si hace falta) ---
+\newcommand{\rolScrumMaster}{\nomNicole}
+\newcommand{\rolArquitecto}{\nomAlvaro}
+\newcommand{\rolDocumentador}{\nomJuanjo}
+
+% --- Estado final por MVP (H8: revisión honesta, a las 20:58). Valores: Completo / Parcial / No logrado ---
+\newcommand{\estadoMVPuno}{\completar{estado del MVP 1}}
+\newcommand{\estadoMVPdos}{\completar{estado del MVP 2}}
+\newcommand{\estadoMVPtres}{\completar{estado del MVP 3}}
+\newcommand{\estadoMVPcuatro}{\completar{estado del MVP 4}}
+\newcommand{\cargapnoventaycinco}{\completar{p95 de tools/load\_test.py en segundos}}
+\newcommand{\leccionpropia}{\completar{una lección aprendida propia del equipo (1 o 2 oraciones)}}

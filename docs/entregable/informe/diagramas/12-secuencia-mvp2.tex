@@ -1,0 +1,29 @@
+\documentclass[border=6pt]{standalone}
+\input{estilo}
+\usepackage{pgf-umlsd}
+\renewcommand{\mess}[4][0]{\stepcounter{seqlevel}\path(#2)+(0,-\theseqlevel*\unitfactor-0.7*\unitfactor) node (mess from) {};\addtocounter{seqlevel}{#1}\path(#4)+(0,-\theseqlevel*\unitfactor-0.7*\unitfactor) node (mess to) {};\draw[->,>=angle 60] (mess from) -- (mess to) node[midway,above,font=\scriptsize,text width=36mm,align=center] {#3};}
+\begin{document}
+\footnotesize
+\begin{sequencediagram}\renewcommand{\unitfactor}{1.0}
+\newinst{bus}{\shortstack{Bus de\\eventos}}
+\newinst[1.6]{des}{desembolsos}
+\newinst[1.6]{rie}{\shortstack{Rieles de pago\\(simulador)}}
+\newinst[1.6]{cob}{cobranza}
+\newinst[1.6]{msj}{\shortstack{WhatsApp, SMS,\\email}}
+\newinst[1.6]{inv}{inversionistas}
+\mess{bus}{CreditoAprobado}{des}
+\begin{call}{des}{transferencia (idempotency\_key = credito\_id)}{rie}{OK o 502}
+\end{call}
+\begin{call}{des}{si falla 3 veces: orden de retiro en corresponsal}{rie}{código de 6 dígitos}
+\end{call}
+\mess{des}{DesembolsoRealizado}{bus}
+\mess{bus}{DesembolsoRealizado}{cob}
+\begin{call}{cob}{cronograma francés (6 × 53,56)}{cob}{}
+\end{call}
+\mess{cob}{CronogramaGenerado}{bus}
+\begin{call}{cob}{evaluar cartera (fecha de corte): $-3$, 0, $+1$, $+7$ días}{msj}{enviado}
+\end{call}
+\mess{cob}{RecordatorioEnviado, CuotaVencida, PagoRegistrado}{bus}
+\mess{bus}{eventos de cartera → TIR, PAR30, flujo (SSE)}{inv}
+\end{sequencediagram}
+\end{document}

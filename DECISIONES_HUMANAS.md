@@ -19,8 +19,8 @@
 
 ## Datos que solo ustedes conocen (antes de las 20:45)
 
-- [ ] **H3. Datos de la carátula** (completar `docs/entregable/caratula.md`):
-  universidad, carrera, materia, docente, paralelo o grupo, **nombres completos de los asistentes** y fecha (08/12/2026).
+- [ ] **H3. Datos de la carátula** (completar **`docs/entregable/informe/datos.tex`**, el único archivo del informe que se edita a mano):
+  confirmar el docente, **nombre completo de Juanjo** y **asistencia** de cada uno (`\asisteX{1}` o `{0}`). La carátula usa el mismo diseño UCB del informe anterior.
   Respuesta: ______
 
 ## Preguntas para el docente (hacerlas por Teams al inicio; solo si hay duda)
@@ -31,13 +31,13 @@
   Respuesta: ______
 - [ ] **H5. ¿Una app web adaptable a móvil vale como "app móvil"?** Lo asumimos así (ADR-011). Si dice que no, se mantiene igual y en el documento se aclara que es un prototipo de la app; no se reescribe nada.
   Respuesta: ______
-- [ ] **H6. ¿Formato del entregable: Word o PDF?** Por defecto se entrega **PDF** exportado del documento (ver `docs/entregable/PLANTILLA_DOCUMENTO.md`).
+- [ ] **H6. Formato del entregable.** Decidido: **PDF generado en LaTeX con la misma estructura del informe anterior** (`python tools/generar_informe.py`, ver `docs/entregable/PLANTILLA_DOCUMENTO.md`). Solo hay que confirmar **antes de las 20:30** que alguien tenga `pdflatex` (si no: Overleaf, plan B de esa guía).
   Respuesta: ______
 
 ## Acciones que no se pueden automatizar
 
 - [ ] **H7. Tomar las capturas** de `docs/entregable/EVIDENCIAS.md`. Cada persona toma las de su paquete y las guarda en `docs/entregable/capturas/` con el nombre indicado. Hora límite: 21:00.
-- [ ] **H8. Revisión final honesta (21:00 a 21:05).** Solo se declara "logrado" un MVP cuyas pruebas E2E pasan **y** que tiene captura. Si un MVP quedó parcial, se declara parcial. Esto lo verifica P5 con `python tools/test_all.py --e2e`, y la decisión de cómo redactarlo es humana.
+- [ ] **H8. Revisión final honesta (21:00 a 21:05).** Solo se declara "logrado" un MVP cuyas pruebas E2E pasan **y** que tiene captura. Si un MVP quedó parcial, se declara parcial. Esto lo verifica P5 con `python tools/generar_informe.py --pruebas --e2e` (pone los resultados en el informe), y la decisión de cómo declararlo es humana: se escribe en `\estadoMVPuno` … `\estadoMVPcuatro` de `datos.tex`.
 - [ ] **H9. Subir el documento al LMS antes de las 21:10.** Responsable: **Juanjo**; si no puede, **Jhon**. Incluir los enlaces al repo de GitHub.
 - [ ] **H10. Lista de asistencia.** Estar conectados a Teams **antes de las 18:30** (el docente llama lista).
 

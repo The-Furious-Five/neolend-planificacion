@@ -1,0 +1,25 @@
+% Portada con el estilo UCB del informe anterior. La usan informe.tex y caratula.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ucbblue] (current page.north west) rectangle ([xshift=2.75cm]current page.south west);
+  \fill[ucbyellow] ([xshift=2.75cm]current page.north west) rectangle ([xshift=2.93cm]current page.south west);
+  \fill[ucbyellow] ([xshift=-2.9cm]current page.north east) rectangle ([xshift=-2.78cm,yshift=-9.0cm]current page.north east);
+  \fill[ucbyellow] ([xshift=-2.9cm,yshift=-13.1cm]current page.north east) rectangle ([xshift=-2.78cm,yshift=-18.2cm]current page.north east);
+  \fill[ucbyellow] ([xshift=-2.9cm,yshift=-23.3cm]current page.north east) rectangle ([xshift=-2.78cm]current page.south east);
+  \node[anchor=north,inner sep=0pt] at ([xshift=1.55cm,yshift=-1.65cm]current page.north) {\includegraphics[width=8.0cm]{images/logo_ucb.png}};
+  \node[anchor=north east,align=right,text=ucbblue] at ([xshift=-2.0cm,yshift=-9.25cm]current page.north east)
+    {{\fontsize{26}{30}\selectfont\bfseries NeoLend}\\[0.15cm]{\normalsize Microcréditos con scoring alternativo y trazabilidad regulatoria}\\[0.2cm]
+     {\fontsize{17}{21}\selectfont \materia}\\[0.15cm]{\small \evaluacion}\\[0.2cm]
+     {\large Docente: \docente}};
+  \node[anchor=north east,align=right,text=ucbblue] at ([xshift=-2.0cm,yshift=-18.45cm]current page.north east)
+    {{\large\bfseries Equipo The Furious Five}\\[0.35cm]
+     \asistente{\asisteFranco}{\nomFranco}
+     \asistente{\asisteAlvaro}{\nomAlvaro}
+     \asistente{\asisteJhon}{\nomJhon}
+     \asistente{\asisteNicole}{\nomNicole}
+     \asistente{\asisteJuanjo}{\nomJuanjo}};
+  \node[anchor=south west,text=ucbblue] at ([xshift=3.35cm,yshift=1.4cm]current page.south west)
+    {\large \fechaentrega};
+\end{tikzpicture}
+\null
+\end{titlepage}
