@@ -1,0 +1,67 @@
+/* NeoLend · estilos compartidos (app móvil, consola del analista y caja del comercio). Sin dependencias externas. */
+:root {
+  --tinta: #10231c;
+  --fondo: #eef2ee;
+  --superficie: #ffffff;
+  --superficie-2: #f6f8f5;
+  --borde: #d8dfd9;
+  --texto: #18261f;
+  --suave: #566960;
+  --marca: #0b6e4f;
+  --marca-fuerte: #08553d;
+  --marca-tenue: #dff1e8;
+  --ok: #0e7d55;
+  --ok-tenue: #e2f4ea;
+  --revision: #9a5b00;
+  --revision-tenue: #fff3d9;
+  --rechazo: #b23a2a;
+  --rechazo-tenue: #fde9e5;
+  --riesgo: #cf3f45;
+  --reduce: #1f9461;
+  --sombra: 0 1px 2px rgba(16, 35, 28, .06), 0 8px 24px rgba(16, 35, 28, .08);
+  --radio: 14px;
+  --fuente: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--fuente); color: var(--texto); background: var(--fondo); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.oculto { display: none !important; }
+.suave { color: var(--suave); }
+.pequeno { font-size: .82rem; }
+a { color: var(--marca); }
+
+/* Controles */
+label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: .35rem; }
+input, select, textarea {
+  width: 100%; font: inherit; color: var(--texto); background: var(--superficie); border: 1.5px solid var(--borde);
+  border-radius: 10px; padding: .7rem .8rem; min-height: 46px; transition: border-color .15s, box-shadow .15s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 3px var(--marca-tenue); }
+input[aria-invalid="true"] { border-color: var(--rechazo); }
+.campo { margin-bottom: 1rem; }
+.error-campo { color: var(--rechazo); font-size: .82rem; margin-top: .3rem; min-height: 1em; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; font: inherit; font-weight: 700;
+  border: 0; border-radius: 12px; padding: .8rem 1.1rem; min-height: 48px; cursor: pointer; transition: background .15s, transform .05s;
+}
+.boton:active { transform: translateY(1px); }
+.boton:disabled { opacity: .55; cursor: not-allowed; }
+.boton-primario { background: var(--marca); color: #fff; }
+.boton-primario:hover:not(:disabled) { background: var(--marca-fuerte); }
+.boton-secundario { background: var(--superficie); color: var(--marca); border: 1.5px solid var(--marca); }
+.boton-aprobar { background: var(--ok); color: #fff; }
+.boton-rechazar { background: var(--superficie); color: var(--rechazo); border: 1.5px solid var(--rechazo); }
+.boton-bloque { width: 100%; }
+
+/* Tarjetas y etiquetas */
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); }
+.chip { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .01em; padding: .2rem .55rem; border-radius: 999px; background: var(--superficie-2); border: 1px solid var(--borde); color: var(--suave); }
+.chip-ok { background: var(--ok-tenue); border-color: #b5e2c9; color: var(--ok); }
+.chip-revision { background: var(--revision-tenue); border-color: #f0d49a; color: var(--revision); }
+.chip-rechazo { background: var(--rechazo-tenue); border-color: #f3c3ba; color: var(--rechazo); }
+.aviso { border-radius: 12px; padding: .8rem 1rem; font-size: .92rem; }
+.aviso-error { background: var(--rechazo-tenue); color: var(--rechazo); border: 1px solid #f3c3ba; }
+.aviso-info { background: var(--marca-tenue); color: var(--marca-fuerte); border: 1px solid #b9e0cd; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--tinta); color: #fff; padding: .75rem 1.1rem; border-radius: 12px; box-shadow: var(--sombra); z-index: 50; font-weight: 600; max-width: 90vw; }

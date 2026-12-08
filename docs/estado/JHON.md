@@ -9,7 +9,7 @@
 - [x] T3 **(OBLIGATORIA)** adaptadores OCR/fraude/scoring (fake/http), `saga.py`, `POST/GET /v1/solicitudes`, outbox → bus
 - [x] T4 **(OBLIGATORIA)** revisión manual: cola por prioridad, paquete de evidencia con SHAP, asignar y decidir (MANUAL + `CreditoAprobado`)
 - [x] T5 `POST /v1/admin/proyecciones/reconstruir`, `GET /v1/eventos-store/verificar`, `GET /v1/solicitudes/{id}/eventos`, consumidor idempotente
-- [ ] T6 **(OBLIGATORIA para capturas)**
+- [x] T6 **(OBLIGATORIA para capturas)** `/app` (cronómetro, pasos en vivo por SSE, documento de prueba), `/analista` (barras SHAP, fuentes, fraude, documento) y `/pos`
 - [ ] T7
 
 ## Nivel avanzado

@@ -90,17 +90,22 @@ def eventos_de_solicitud(solicitud_id: str, srv: ServicioSolicitudes = Depends(s
 
 
 @router.get("/v1/solicitudes/{solicitud_id}/stream", tags=["solicitudes"],
-            summary="Server-Sent Events: un evento `estado` por cada cambio de estado (A3)")
+            summary="Server-Sent Events (A3): `estado` por cada cambio de estado y `progreso` por cada evento de dominio")
 async def stream_solicitud(solicitud_id: str, request: Request):
     q: Consultas = request.app.state.consultas
+    store = request.app.state.store
     if await run_in_threadpool(q.solicitud, solicitud_id) is None:
         raise _no_encontrada(solicitud_id)
 
     async def eventos():
-        ultimo_estado, inicio = None, time.monotonic()
+        ultimo_estado, ultima_version, inicio = None, None, time.monotonic()
         ultimo_latido = inicio
         while True:
             actual = await run_in_threadpool(q.solicitud, solicitud_id)
+            if actual["version"] != ultima_version:
+                ultima_version = actual["version"]
+                tipos = [e["tipo"] for e in await run_in_threadpool(store.eventos_de, solicitud_id)]
+                yield f"event: progreso\ndata: {json.dumps({'version': ultima_version, 'eventos': tipos})}\n\n"
             if actual["estado"] != ultimo_estado:
                 ultimo_estado = actual["estado"]
                 ultimo_latido = time.monotonic()
@@ -181,7 +186,9 @@ def reconstruir_proyecciones(srv: ServicioSolicitudes = Depends(servicio)):
 @router.post("/v1/admin/outbox/publicar", tags=["admin"], summary="Fuerza la publicación de lo pendiente del outbox")
 def publicar_outbox(request: Request):
     publicador = request.app.state.publicador
-    return {"publicados": publicador.publicar_pendientes(), **publicador.estado()}
+    publicados = publicador.publicar_pendientes()
+    estado = publicador.estado()
+    return {"publicados": publicados, "pendientes": estado["pendientes"], "total": estado["total"]}
 
 
 @router.post("/v1/admin/sagas/reanudar", tags=["admin"], summary="Retoma las sagas interrumpidas (A4)")

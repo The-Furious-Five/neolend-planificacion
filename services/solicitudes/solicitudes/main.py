@@ -107,6 +107,7 @@ def create_app(config: Config | None = None, bus=None, adaptadores: Adaptadores 
         app.add_api_route(ruta, lambda archivo=archivo: FileResponse(DIR_STATIC / archivo, media_type="text/html"),
                           methods=["GET"], include_in_schema=False)
     app.add_api_route("/", lambda: RedirectResponse("/app"), methods=["GET"], include_in_schema=False)
+    app.mount("/static", StaticFiles(directory=DIR_STATIC), name="static")
     app.mount("/datos-prueba/documentos", StaticFiles(directory=dir_contratos() / "datos-prueba" / "documentos"),
               name="documentos-prueba")
     return app
