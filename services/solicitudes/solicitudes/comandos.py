@@ -70,7 +70,11 @@ class Comandos:
     # ------------------------------------------------------------------------- unidad de trabajo
     def ejecutar(self, solicitud_id: str, decisor: Decisor, usuario: str, causacion_id: str | None = None,
                  sobres: Sobres | None = None, extra: Extra | None = None) -> d.Solicitud:
+        """Eventos + outbox (+ `extra`) en UNA transacción. Con `publicar_inmediato`, el outbox se publica y DESPUÉS
+        se actualiza el modelo de lectura: quien ve el nuevo estado por la API ya encuentra sus eventos en el bus.
+        Sin `publicar_inmediato`, la proyección va en la misma transacción."""
         ahora = ahora_iso()
+        proyectar_despues = self.config.publicar_inmediato
         with self.db.transaccion() as con:
             estado = self.store.cargar(solicitud_id) or d.Solicitud()
             nuevos = decisor(estado, con, ahora)
@@ -81,15 +85,27 @@ class Comandos:
                          "region": self.config.region}
             self.store.agregar_eventos(con, solicitud_id, estado.version, eventos, metadatos, estado_resultante=nuevo)
             encolar(con, sobres(nuevo) if sobres else [])
-            proyecciones.proyectar(con, nuevo)
             if extra:
                 extra(con, nuevo)
-        self.publicar_si_corresponde()
+            if not proyectar_despues:
+                proyecciones.proyectar(con, nuevo)
+        if proyectar_despues:
+            self.publicador.publicar_pendientes()
+            with self.db.transaccion() as con:
+                proyecciones.proyectar(con, nuevo)
         return nuevo
 
-    def publicar_si_corresponde(self) -> None:
-        if self.config.publicar_inmediato:
-            self.publicador.publicar_pendientes()
+    def ponerse_al_dia(self) -> int:
+        """Proyecta los agregados cuyo modelo de lectura quedó atrás (p. ej. si el proceso cayó entre el commit y
+        la proyección). Devuelve cuántos agregados se actualizaron."""
+        atrasados = self.db.consultar(
+            "SELECT e.agregado_id FROM (SELECT agregado_id, MAX(version) AS v FROM eventos GROUP BY agregado_id) e "
+            "LEFT JOIN rm_solicitudes s ON s.solicitud_id = e.agregado_id WHERE s.version IS NULL OR s.version < e.v")
+        for fila in atrasados:
+            estado = self.store.cargar(fila["agregado_id"])
+            with self.db.transaccion() as con:
+                proyecciones.proyectar(con, estado)
+        return len(atrasados)
 
     # ---------------------------------------------------------------------------------- creación
     def crear(self, solicitud_id: str, datos_recibida: dict, documento: dict, usuario: str,
@@ -108,8 +124,7 @@ class Comandos:
             ahora = ahora_iso()
             con.execute("INSERT INTO sagas (solicitud_id, paso, estado, intentos, ultimo_error, iniciada_en, actualizada_en)"
                         " VALUES (?, ?, ?, 0, NULL, ?, ?)", (solicitud_id, SAGA_PASO_INICIAL, SAGA_EN_CURSO, ahora, ahora))
-            fila = con.execute("SELECT * FROM rm_solicitudes WHERE solicitud_id = ?", (solicitud_id,)).fetchone()
-            respuesta.update(proyecciones.respuesta_solicitud(fila))
+            respuesta.update(proyecciones.vista_solicitud(nuevo))
             if idempotencia:
                 con.execute("INSERT INTO idempotencia (clave, huella, solicitud_id, codigo_http, respuesta, creada_en)"
                             " VALUES (?, ?, ?, 202, ?, ?)", (*idempotencia, solicitud_id, json_canonico(respuesta).decode(), ahora))

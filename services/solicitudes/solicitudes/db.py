@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS rm_solicitudes (solicitud_id TEXT PRIMARY KEY, docume
 CREATE INDEX IF NOT EXISTS ix_rm_solicitudes_doc ON rm_solicitudes (documento_numero, recibida_en);
 CREATE INDEX IF NOT EXISTS ix_rm_solicitudes_estado ON rm_solicitudes (estado);
 CREATE TABLE IF NOT EXISTS rm_revisiones (solicitud_id TEXT PRIMARY KEY, estado TEXT, prioridad REAL, motivos TEXT,
-  evidencia TEXT, analista_id TEXT, creada_en TEXT, resuelta_en TEXT, vence_sla_en TEXT);
+  evidencia TEXT, analista_id TEXT, creada_en TEXT, resuelta_en TEXT, vence_sla_en TEXT, version INTEGER);
 CREATE TABLE IF NOT EXISTS beneficios_educacion (documento_numero TEXT PRIMARY KEY, cursos_completados INTEGER, actualizado_en TEXT);
 
 -- A1: snapshots del agregado
@@ -59,6 +59,16 @@ CREATE TABLE IF NOT EXISTS sagas (solicitud_id TEXT PRIMARY KEY, paso TEXT NOT N
 """
 
 TABLAS_PROYECCION = ("rm_solicitudes", "rm_revisiones")
+# Columnas agregadas a la SPEC (A5/A6 y proyección monótona): se crean también en bases de datos anteriores
+COLUMNAS_EXTRA = {"rm_solicitudes": {"comercio_id": "TEXT"}, "rm_revisiones": {"vence_sla_en": "TEXT", "version": "INTEGER"}}
+
+
+def _migrar(con: sqlite3.Connection) -> None:
+    for tabla, columnas in COLUMNAS_EXTRA.items():
+        existentes = {fila[1] for fila in con.execute(f"PRAGMA table_info({tabla})")}
+        for nombre, tipo in columnas.items():
+            if nombre not in existentes:
+                con.execute(f"ALTER TABLE {tabla} ADD COLUMN {nombre} {tipo}")
 
 
 def conectar(db_path: str) -> sqlite3.Connection:
@@ -79,6 +89,7 @@ class BaseDatos:
         self._lock = threading.RLock()
         with self._lock:
             self.con.executescript(ESQUEMA)
+            _migrar(self.con)
 
     @contextmanager
     def transaccion(self) -> Iterator[sqlite3.Connection]:

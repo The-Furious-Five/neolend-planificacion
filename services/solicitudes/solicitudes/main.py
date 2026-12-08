@@ -68,6 +68,8 @@ def create_app(config: Config | None = None, bus=None, adaptadores: Adaptadores 
     consultas = Consultas(db)
     saga = OrquestadorSaga(config, db, store, comandos, adaptadores, leer_imagen=documentos.leer_base64)
     servicio = ServicioSolicitudes(config, db, store, comandos, consultas, saga, adaptadores, documentos)
+    if (atrasados := comandos.ponerse_al_dia()):
+        log.warning("modelo de lectura puesto al día para %s agregado(s)", atrasados)
 
     @asynccontextmanager
     async def ciclo_de_vida(_: FastAPI):
