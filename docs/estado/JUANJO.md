@@ -27,7 +27,7 @@
 
 ## Resultado de pruebas (pega la última línea)
 - CP1 (19:50): `[OK] auditoria 30 passed`
-- CP2 (20:25): `[OK] lib 29 passed · bus 8 passed · simulador 7 passed · auditoria 30 passed`
+- CP2 (20:25): `RESUMEN: TODO EN VERDE` — lib 29, bus 8, simulador 7, desembolsos 50, cobranza 51 y auditoria 30
 - CP3 (20:45): `tests/e2e/test_mvp4_auditoria.py .. 2 passed` (E2E de P5 contra bus+simulador+auditoría reales)
 
 ## Evidencias generadas
@@ -40,11 +40,12 @@
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
 - E2E de MVP 1–3 y load test real (E-5.1) **bloqueados**: al cierre de P5, `solicitudes`, `scoring`,
-  `fraude`, `desembolsos`, `cobranza`, `inversionistas` y `educacion` siguen como esqueletos.
+  `fraude`, `inversionistas` y `educacion` siguen como esqueletos. `desembolsos` y `cobranza` (P3)
+  ya están implementados con 101 pruebas en verde, pero su E2E depende del pipeline de `solicitudes`.
   Se implementó un E2E propio del MVP 4 (`tests/e2e/test_mvp4_auditoria.py`) que no depende de ellos.
-- `docs/arquitectura/` no existe en el repositorio (el README lo referencia). Para no invadir rutas
-  de otros paquetes, los diagramas C4/ADRs se incluyen en `docs/entregable/PLANTILLA_DOCUMENTO.md`
-  y en el documento final. Si el planificador restaura `docs/arquitectura/`, allí se copian tal cual.
+- `docs/arquitectura/` llegó en el commit `0c8c343` (C4, pipeline, Event Sourcing, circuit breaker,
+  activo-activo y 14 ADRs). El documento final resume esos diagramas y enlaza la fuente; no se
+  duplican los ADRs completos para no desincronizarlos.
 - En `MODO_EXTERNOS=fake`, el acuse del regulador es sintético (`SUP-ACK-…`); con `http` llama al
   simulador (`POST /v1/regulador/reportes`).
 - La verificación de la firma de `ScoreCalculado` usa la clave pública de

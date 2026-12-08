@@ -21,18 +21,20 @@ sin downtime y un **libro mayor de auditoría inmutable** para la Superintendenc
 
 | MVP | Incisos | Peso | Estado en este entregable | Evidencias |
 |---|---|---|---|---|
-| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **Pendiente** (servicios `solicitudes`/`scoring` en esqueleto al cierre de P5) | E-1.1 … E-1.8 |
-| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **Pendiente** | E-2.1 … E-2.6 |
-| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **Pendiente** | E-3.1 … E-3.6 |
+| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **Pendiente** (`solicitudes`, `scoring` y `fraude` en esqueleto al cierre de P5) | E-1.1 … E-1.8 |
+| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **Parcial**: `desembolsos` y `cobranza` implementados y con 101 pruebas en verde; falta el E2E porque depende del pipeline de `solicitudes` | E-2.1 … E-2.6 |
+| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **Pendiente** (`fraude`, `inversionistas` y `educacion` en esqueleto) | E-3.1 … E-3.6 |
 | MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado y probado** | E-4.1 … E-4.5 |
 | Transversal | Carga, E2E y CI | — | **Parcial** (load test bloqueado por MVP 1) | E-5.1 … E-5.3 |
 
-**Declaración honesta (H8):** al momento de ensamblar este documento solo el paquete P5
-(`services/auditoria`) está implementado y con pruebas en verde; los servicios de los paquetes
-P1–P4 continúan como esqueletos en este repositorio, por lo que sus E2E no pueden ejecutarse.
-El MVP 4 se declara **logrado** porque tiene pruebas automáticas, E2E propio contra el bus real
-y capturas generadas con la salida real del sistema. Los MVPs 1–3 se declaran **pendientes**,
-no parciales: no existe aún implementación que probar.
+**Declaración honesta (H8):** al momento de ensamblar este documento el paquete P5
+(`services/auditoria`) está implementado y con pruebas en verde, y el paquete P3
+(`desembolsos` y `cobranza`) tiene 101 pruebas en verde. Los servicios `solicitudes`, `scoring`,
+`fraude`, `inversionistas` y `educacion` continúan como esqueletos en este repositorio, por lo que
+los E2E de los MVPs 1–3 no pueden ejecutarse todavía. El MVP 4 se declara **logrado** porque tiene
+pruebas automáticas, E2E propio contra el bus real y capturas generadas con la salida real del
+sistema. Los MVPs 1 y 3 se declaran **pendientes**; el MVP 2 se declara **parcial** (servicios
+probados, E2E bloqueado por la falta de `solicitudes`).
 
 ## 2. Contexto y requisitos
 
@@ -264,15 +266,20 @@ python tools/test_all.py --e2e      # E2E de los 4 MVP con el sistema levantado
 python tools/test_all.py --e2e --mvp 4
 ```
 
-Resultado de la última corrida de P5:
+Resultado de la última corrida completa (todos los paquetes disponibles):
 
 ```text
-[OK] lib             29 passed
-[OK] bus              8 passed
-[OK] simulador        7 passed
+[OK] lib             29 passed     [OK] bus              8 passed
+[OK] simulador        7 passed     [OK] solicitudes      1 passed (esqueleto)
+[OK] scoring          1 passed     [OK] fraude           1 passed (esqueleto)
+[OK] desembolsos     50 passed     [OK] cobranza        51 passed
+[OK] inversionistas   1 passed     [OK] educacion        1 passed
 [OK] auditoria       30 passed
 tests/e2e/test_mvp4_auditoria.py ..   (2 passed)
 ```
+
+`RESUMEN: TODO EN VERDE`. Los E2E de MVP 1–3 no se ejecutan aún porque sus servicios están en
+esqueleto (ver §9).
 
 ### 7.2 Avanzadas
 
@@ -313,14 +320,15 @@ dueños cuando sus servicios estén implementados (H7). El listado completo est�
 | MVP | Pruebas E2E | Capturas | Declaración |
 |---|---|---|---|
 | MVP 1 | No ejecutables: `solicitudes`/`scoring` en esqueleto | E-1.x pendientes | **Pendiente** |
-| MVP 2 | No ejecutables: `desembolsos`/`cobranza` en esqueleto | E-2.x pendientes | **Pendiente** |
+| MVP 2 | Servicios con 101 pruebas en verde; E2E bloqueado por `solicitudes` | E-2.x pendientes | **Parcial** |
 | MVP 3 | No ejecutables: `fraude`/`inversionistas`/`educacion` en esqueleto | E-3.x pendientes | **Pendiente** |
 | MVP 4 | `test_mvp4_auditoria.py`: 2 passed + 30 pruebas de servicio | E-4.1 … E-4.5 listas | **Logrado** |
 | Transversal | Load test bloqueado por MVP 1 | E-5.2 (pruebas P5) lista; E-5.1/E-5.3 pendientes | **Parcial** |
 
 Justificación: no se declara logrado ningún MVP sin prueba E2E en verde y captura. El MVP 4 es
-el único que cumple ambas condiciones al cierre de este documento. La entrega del documento no
-se retrasa por los demás paquetes (Plan B de P5).
+el único que cumple ambas condiciones al cierre de este documento; el MVP 2 tiene los servicios
+probados, pero su aceptación de punta a punta depende de que exista el servicio de solicitudes.
+La entrega del documento no se retrasa por los demás paquetes (Plan B de P5).
 
 ## 10. Conclusiones y trabajo futuro
 
@@ -332,14 +340,21 @@ se retrasa por los demás paquetes (Plan B de P5).
 - Con más tiempo: HSM/KMS por región, Postgres/Aurora por servicio, bus gestionado
   (Kafka/SNS-SQS), observabilidad completa y pruebas de carga sostenidas.
 
-## Anexo A — Contratos y datos de prueba
+## Anexo A — Arquitectura detallada
+
+Los diagramas completos y las 14 ADRs están en `docs/arquitectura/`:
+`01_C4.md`, `04_PIPELINE_SCORING.md`, `05_EVENT_SOURCING.md`,
+`06_CIRCUIT_BREAKER_BURO.md`, `07_DESPLIEGUE_ACTIVO_ACTIVO.md`, `08_SECUENCIAS.md` y `adr/`.
+Este documento resume lo esencial para la lectura del entregable.
+
+## Anexo B — Contratos y datos de prueba
 
 - Eventos: `contracts/eventos/` (JSON Schema) y ejemplos en `contracts/eventos/ejemplos/`.
 - APIs: `contracts/apis/schemas/` (incluye `auditoria.traza.respuesta.json`).
 - Firma y cifrado: `contracts/firma/ESPECIFICACION_FIRMA.md`.
 - Personas y resultados esperados: `contracts/datos-prueba/`.
 
-## Anexo B — Cómo levantar el sistema
+## Anexo C — Cómo levantar el sistema
 
 ```bash
 python -m venv .venv

@@ -241,14 +241,21 @@ Cada captura debe verse legible y corresponder a la ejecución real del sistema.
 - Producción: HSM/KMS por región, Postgres o Aurora por servicio, bus gestionado (Kafka/SNS-SQS),
   observabilidad con métricas y trazas, y pruebas de carga sostenidas.
 
-## Anexo A — Contratos y datos de prueba
+## Anexo A — Arquitectura detallada
+
+Los diagramas completos y las 14 ADRs están en `docs/arquitectura/`:
+`01_C4.md`, `04_PIPELINE_SCORING.md`, `05_EVENT_SOURCING.md`,
+`06_CIRCUIT_BREAKER_BURO.md`, `07_DESPLIEGUE_ACTIVO_ACTIVO.md`, `08_SECUENCIAS.md` y `adr/`.
+Esta plantilla resume lo esencial para la lectura del entregable.
+
+## Anexo B — Contratos y datos de prueba
 
 - Eventos: `contracts/eventos/` (JSON Schema) y ejemplos en `contracts/eventos/ejemplos/`.
 - APIs: `contracts/apis/schemas/`.
 - Firma y cifrado: `contracts/firma/ESPECIFICACION_FIRMA.md`.
 - Personas y resultados esperados: `contracts/datos-prueba/`.
 
-## Anexo B — Cómo levantar el sistema
+## Anexo C — Cómo levantar el sistema
 
 ```bash
 python -m venv .venv
