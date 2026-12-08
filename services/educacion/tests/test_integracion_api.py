@@ -39,7 +39,8 @@ def test_documento_invalido_422(cliente):
 def test_leccion_suma_10_una_sola_vez(cliente):
     r1 = cliente.post("/v1/cursos/CUR-001/lecciones/1/completar", json={"documento_numero": FABIO}).json()
     r2 = cliente.post("/v1/cursos/CUR-001/lecciones/1/completar", json={"documento_numero": FABIO}).json()
-    assert r1 == r2 == {"puntos_totales": 10, "nivel": "BRONCE", "lecciones_completadas": [1]}
+    for r in (r1, r2):
+        assert {k: r[k] for k in ("puntos_totales", "nivel", "lecciones_completadas")} == {"puntos_totales": 10, "nivel": "BRONCE", "lecciones_completadas": [1]}
 
 
 def test_evaluacion_sin_lecciones_409(cliente, bus):
@@ -56,7 +57,8 @@ def test_fabio_completa_cur001_publica_un_curso_completado(cliente, bus):
     r = cliente.post("/v1/cursos/CUR-001/evaluacion", json={"documento_numero": FABIO, "respuestas": [2, 1, 0]})
     assert r.status_code == 200, r.text
     j = r.json()
-    assert j["aprobado"] is True and j["nota"] == 1.0 and j["puntos_totales"] == 80
+    # 3 lecciones (30) + aprobar (50) = 80 de la SPEC, + 30 del reto semanal de A7 (las 3 lecciones caen en la misma semana)
+    assert j["aprobado"] is True and j["nota"] == 1.0 and j["puntos_totales"] == 80 + 30
     assert j["nivel"] == "BRONCE" and j["insignias"] == ["PRIMER_CURSO"] and j["evento_publicado"] is True
     eventos = bus.de_tipo("CursoCompletado")
     assert len(eventos) == 1
@@ -67,7 +69,7 @@ def test_fabio_completa_cur001_publica_un_curso_completado(cliente, bus):
     assert eventos[0]["correlacion_id"] == FABIO and eventos[0]["fuente"] == "educacion"
     # repetir el curso: no publica otro ni vuelve a dar los 50 puntos
     r2 = cliente.post("/v1/cursos/CUR-001/evaluacion", json={"documento_numero": FABIO, "respuestas": [2, 1, 0]}).json()
-    assert r2["aprobado"] is True and r2["evento_publicado"] is False and r2["puntos_totales"] == 80
+    assert r2["aprobado"] is True and r2["evento_publicado"] is False and r2["puntos_totales"] == 80 + 30
     assert len(bus.de_tipo("CursoCompletado")) == 1
 
 
@@ -77,7 +79,7 @@ def test_tres_cursos_oro_no_y_bonificacion(cliente, bus):
         completar_lecciones(cliente, FABIO, curso, fecha=f"2026-12-0{i + 1}")
         assert cliente.post(f"/v1/cursos/{curso}/evaluacion", json={"documento_numero": FABIO, "respuestas": resp}).json()["aprobado"]
     p = cliente.get(f"/v1/estudiantes/{FABIO}/progreso").json()
-    assert p["puntos_totales"] == 240 and p["nivel"] == "PLATA"
+    assert p["puntos_totales"] == 240 + 30 and p["nivel"] == "PLATA"  # 3 × 80 + un reto semanal (A7): 1 a 3 de dic. son la misma semana
     assert p["cursos_completados"] == ["CUR-001", "CUR-002", "CUR-003"]
     assert p["bonificacion_tasa_pp"] == 0.3
     assert p["insignias"] == ["PRIMER_CURSO", "CONSTANTE", "EXPERTO_FINANCIERO", "RACHA_3_DIAS"]
@@ -91,13 +93,13 @@ def test_progreso_de_estudiante_sin_actividad(cliente):
 
 def test_ranking_ordena_por_puntos(cliente):
     completar_lecciones(cliente, FABIO)
-    cliente.post("/v1/cursos/CUR-001/evaluacion", json={"documento_numero": FABIO, "respuestas": [2, 1, 0]})  # 80
+    cliente.post("/v1/cursos/CUR-001/evaluacion", json={"documento_numero": FABIO, "respuestas": [2, 1, 0]})  # 80 + 30 reto (A7)
     cliente.post("/v1/cursos/CUR-002/lecciones/1/completar", json={"documento_numero": "10000001"})  # 10
-    completar_lecciones(cliente, "10000002", "CUR-003")  # 30
+    completar_lecciones(cliente, "10000002", "CUR-003")  # 30 + 30 reto (A7)
     r = cliente.get("/v1/ranking", params={"limite": 10})
     assert r.status_code == 200
     filas = r.json()["ranking"]
-    assert [f["puntos_totales"] for f in filas] == [80, 30, 10]
+    assert [f["puntos_totales"] for f in filas] == [110, 60, 10]
     assert [f["posicion"] for f in filas] == [1, 2, 3]
     assert filas[0]["documento"].endswith("0006")
     assert len(cliente.get("/v1/ranking", params={"limite": 2}).json()["ranking"]) == 2

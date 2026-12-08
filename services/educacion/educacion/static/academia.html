@@ -45,6 +45,7 @@
 </header>
 <main>
   <section>
+    <div class="tarjeta" id="recomendado" hidden><h2>Recomendado para ti</h2><div id="recos"></div></div>
     <div class="tarjeta" id="catalogo"><h2>Cursos</h2><div id="lista">Cargando…</div></div>
     <div class="tarjeta" id="curso" hidden></div>
   </section>
@@ -59,11 +60,22 @@
       <p>Descuento en tu tasa: <strong id="bono">0,0</strong> puntos porcentuales</p>
       <div id="insignias"></div>
     </div>
-    <div class="tarjeta"><h2>Ranking</h2><table><thead><tr><th>#</th><th>Estudiante</th><th>Puntos</th><th>Nivel</th></tr></thead><tbody id="ranking"></tbody></table></div>
+    <div class="tarjeta">
+      <h2>Reto de la semana</h2>
+      <p>Completa 2 lecciones esta semana y gana <strong>+30 puntos</strong>.</p>
+      <div class="barra"><div id="barra-reto"></div></div>
+      <div class="suave" id="reto-texto">Completa una lección para empezar.</div>
+    </div>
+    <div class="tarjeta"><h2>Ranking</h2>
+      <label class="suave">Zona: <select id="zona"><option value="">Todas</option><option value="URBANA">Urbana</option><option value="PERIURBANA">Periurbana</option><option value="RURAL">Rural</option></select></label>
+      <div class="suave" id="zonas" style="margin:6px 0"></div><table><thead><tr><th>#</th><th>Estudiante</th><th>Puntos</th><th>Nivel</th></tr></thead><tbody id="ranking"></tbody></table></div>
   </aside>
 </main>
 <script>
 const NOMBRE_INSIGNIA = { PRIMER_CURSO: "🥉 Primer curso", CONSTANTE: "🥈 Constante", EXPERTO_FINANCIERO: "🥇 Experto financiero", RACHA_3_DIAS: "🔥 Racha de 3 días" };
+const VARIABLE = { buro_moras_12m: "moras en el buró", buro_puntaje_norm: "puntaje del buró", sin_historial_buro: "sin historial en el buró",
+  carga_cuota_ingreso: "cuota alta frente a tu ingreso", servicios_puntualidad: "puntualidad en servicios básicos", servicios_antiguedad_anios: "antigüedad en servicios básicos",
+  billetera_ingreso_k: "ingreso en billetera", billetera_recargas: "recargas móviles", ecommerce_compras: "compras en línea", ecommerce_devoluciones: "devoluciones en compras en línea" };
 const NIVELES = [["BRONCE", 0], ["PLATA", 150], ["ORO", 300]];
 let doc = "", progreso = null, cursoActual = null;
 const $ = (id) => document.getElementById(id);
@@ -98,8 +110,27 @@ async function cargarProgreso() {
     : '<span class="suave">Aún no tienes insignias. ¡Aprueba tu primer curso!</span>';
 }
 
+function pintarReto(reto) {
+  if (!reto) return;
+  $("barra-reto").style.width = Math.min(100, (reto.lecciones / reto.meta) * 100) + "%";
+  $("reto-texto").textContent = reto.cumplido
+    ? `¡Reto cumplido en la semana ${reto.semana}! Ganaste ${reto.puntos} puntos.`
+    : `Llevas ${reto.lecciones} de ${reto.meta} lecciones esta semana.`;
+}
+
+async function cargarRecomendaciones() {
+  const r = await api(`/v1/estudiantes/${doc}/recomendaciones`);
+  $("recomendado").hidden = !r.factores_riesgo.length || !r.recomendaciones.length;
+  $("recos").innerHTML = r.recomendaciones.map((c) => `<div class="curso"><div><strong>${esc(c.titulo)}</strong>
+    <div class="suave">Te ayuda a mejorar: ${c.motivos.map((m) => esc(VARIABLE[m] || m)).join(", ")}</div></div>
+    <button class="sec" data-curso="${esc(c.curso_id)}">Ver curso</button></div>`).join("");
+  $("recos").querySelectorAll("button").forEach((b) => b.onclick = () => abrirCurso(b.dataset.curso));
+}
+
 async function cargarRanking() {
-  const r = await api("/v1/ranking?limite=10");
+  const zona = $("zona").value;
+  const [r, z] = await Promise.all([api("/v1/ranking?limite=10" + (zona ? "&zona=" + zona : "")), api("/v1/ranking/zonas")]);
+  $("zonas").textContent = "Zonas: " + z.zonas.map((x) => `${x.zona.toLowerCase()} ${x.puntos_totales} pts`).join(" · ");
   $("ranking").innerHTML = r.ranking.map((f) => `<tr><td>${f.posicion}</td><td>${esc(f.documento)}</td><td>${f.puntos_totales}</td><td>${esc(f.nivel)}</td></tr>`).join("")
     || '<tr><td colspan="4" class="suave">Sé la primera persona en el ranking.</td></tr>';
 }
@@ -150,8 +181,9 @@ function pintarCurso(resultado) {
 
 async function completarLeccion(n) {
   try {
-    await api(`/v1/cursos/${cursoActual.curso_id}/lecciones/${n}/completar`, { method: "POST", body: JSON.stringify({ documento_numero: doc }) });
+    const r = await api(`/v1/cursos/${cursoActual.curso_id}/lecciones/${n}/completar`, { method: "POST", body: JSON.stringify({ documento_numero: doc }) });
     await refrescar();
+    pintarReto(r.reto_semanal);
     pintarCurso();
   } catch (e) { alertaEnPagina(e.message); }
 }
@@ -177,7 +209,7 @@ function alertaEnPagina(texto) {
 
 async function refrescar() {
   await cargarProgreso();
-  await Promise.all([cargarCatalogo(), cargarRanking()]);
+  await Promise.all([cargarCatalogo(), cargarRanking(), cargarRecomendaciones()]);
 }
 
 async function entrar() {
@@ -189,6 +221,7 @@ async function entrar() {
 }
 
 $("entrar").onclick = entrar;
+$("zona").onchange = cargarRanking;
 $("doc").addEventListener("keydown", (e) => { if (e.key === "Enter") entrar(); });
 entrar();
 </script>

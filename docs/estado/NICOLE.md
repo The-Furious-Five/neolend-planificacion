@@ -17,7 +17,7 @@
 - [ ] A4
 - [ ] A5
 - [ ] A6
-- [ ] A7
+- [x] A7: educacion consume `ScoreCalculado` → `GET /v1/estudiantes/{doc}/recomendaciones` (BRUNO → CUR-002, CUR-001), reto semanal (2 lecciones en la semana ISO = +30, una vez), `GET /v1/ranking?zona=` y `GET /v1/ranking/zonas` `37 passed`
 
 ## Pruebas manuales
 - [ ] Mi lista de la sección 8 (hora: __:__)
@@ -29,4 +29,4 @@
 - CP3 (20:45):
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
-- (ninguno)
+- educacion (A7): el reto semanal suma +30 a quien complete 2 lecciones en la misma semana, así que el total al terminar un curso en un día es 110 (80 de la SPEC + 30 del reto). Ajusté los valores esperados de 4 pruebas de T6 (sumando el reto de forma explícita); no se borró ni saltó ninguna. El evento `CursoCompletado` sigue con `puntos_obtenidos = 80`. La zona del ranking sale de `neolend_common.personas` (mismos datos que el simulador).
