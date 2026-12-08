@@ -6,7 +6,7 @@
 - [x] T1 **(OBLIGATORIA)**: modelo de referencia vs resultados_esperados (8×v1/v2×0/1 curso) + propiedad SHAP + adaptadores fake (74 passed)
 - [x] T2 **(OBLIGATORIA)**: resiliencia.py (CB con reloj inyectable, RateLimiter 9/s, caché 24 h/30 d con single-flight, bulkhead, timeout) + parser/cliente SOAP (97 passed)
 - [x] T3 **(OBLIGATORIA)**: POST /v1/evaluaciones (fuentes en paralelo, firma Ed25519, SQLite, ScoreCalculado), GET /v1/evaluaciones/{id}, /v1/claves-publicas, /v1/dependencias. ANA 792 A, GABRIELA 643 degradada, contrato OK (120 passed)
-- [ ] T4 **(OBLIGATORIA)**
+- [x] T4 **(OBLIGATORIA)**: blue/green (registro_modelos.py con smoke test de 8 personas, /v1/modelos, /desplegar, /activar, /rollback, ModeloActivado). 20 evaluaciones concurrentes durante el cambio: 0 errores (132 passed)
 - [ ] T5
 - [x] T6 **(sesión B, en paralelo desde las 19:15)**: educacion completo (catálogo, lecciones, quiz, puntos, niveles, insignias, ranking, /academia, CursoCompletado con outbox) `25 passed`
 

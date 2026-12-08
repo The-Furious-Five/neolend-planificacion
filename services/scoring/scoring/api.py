@@ -1,8 +1,14 @@
 """Routers HTTP del scoring (SPEC §1, §2, §5)."""
+import re
+
 from fastapi import APIRouter, Body, Request
 from fastapi.responses import JSONResponse
 
 from neolend_common.contratos import ContratoInvalido
+
+from .registro_modelos import COLORES, ErrorSmokeTest, RanuraVacia
+
+RE_VERSION = re.compile(r"^v\d+$")
 
 router = APIRouter()
 
@@ -40,3 +46,45 @@ def claves_publicas(request: Request):
 @router.get("/v1/dependencias")
 def dependencias(request: Request):
     return _svc(request).dependencias()
+
+
+# ---------------------------------------------------------------- blue/green (SPEC §3)
+@router.get("/v1/modelos")
+def modelos(request: Request):
+    return _svc(request).registro.resumen()
+
+
+@router.post("/v1/modelos/desplegar")
+def desplegar(request: Request, cuerpo: dict = Body(...)):
+    version = str(cuerpo.get("version", ""))
+    if not RE_VERSION.match(version):
+        return error(422, "VERSION_INVALIDA", "version debe tener la forma v<n>")
+    svc = _svc(request)
+    try:
+        smoke = svc.registro.desplegar(version)
+    except FileNotFoundError:
+        return error(404, "MODELO_NO_ENCONTRADO", f"no existe modelo_{version}.json")
+    except ErrorSmokeTest as e:
+        return error(422, "SMOKE_TEST_FALLIDO", str(e))
+    return {**svc.registro.resumen(), "smoke_test": smoke}
+
+
+@router.post("/v1/modelos/activar")
+def activar(request: Request, cuerpo: dict = Body(...)):
+    color = cuerpo.get("color")
+    if color not in COLORES:
+        return error(422, "COLOR_INVALIDO", "color debe ser BLUE o GREEN")
+    try:
+        return _svc(request).activar_modelo(color, str(cuerpo.get("activado_por") or "desconocido"),
+                                            str(cuerpo.get("motivo") or "Despliegue blue/green"))
+    except RanuraVacia:
+        return error(409, "RANURA_VACIA", f"la ranura {color} no tiene modelo cargado")
+
+
+@router.post("/v1/modelos/rollback")
+def rollback(request: Request, cuerpo: dict | None = Body(None)):
+    cuerpo = cuerpo or {}
+    try:
+        return _svc(request).rollback(str(cuerpo.get("activado_por") or "sistema"))
+    except RanuraVacia:
+        return error(409, "RANURA_VACIA", "no hay otra ranura cargada para hacer rollback")

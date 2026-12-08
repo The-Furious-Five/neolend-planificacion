@@ -32,7 +32,7 @@ class ServicioScoring:
         self.cache = CacheBuro(db)
         self.rate_limiter = RateLimiter(tasa_por_s=config.buro_tokens_por_s, rafaga=int(config.buro_tokens_por_s))
         self.protector = ProtectorBuro(self.buro, self.cache, self.cb, self.rate_limiter, timeout_s=config.timeout_buro_s)
-        self.registro = RegistroModelos(config.modelo_inicial)
+        self.registro = RegistroModelos(config.modelo_inicial, config.dir_modelos)
 
     # ------------------------------------------------------------ fuentes
     async def _fuente_rest(self, nombre: str, coro):
@@ -115,6 +115,26 @@ class ServicioScoring:
 
     def _publicar_score(self, e: dict) -> None:
         self.publicar("ScoreCalculado", e, e["solicitud_id"])
+
+    # ------------------------------------------------------------ blue/green
+    def activar_modelo(self, color: str, activado_por: str, motivo: str) -> dict:
+        anterior = self.registro.activar(color)
+        self._publicar_activacion(color, anterior, activado_por, motivo)
+        return self.registro.resumen()
+
+    def rollback(self, activado_por: str = "sistema", motivo: str = "ROLLBACK") -> dict:
+        anterior = self.registro.tomar()[1]["version"]
+        color = self.registro.rollback()
+        self._publicar_activacion(color, anterior, activado_por, motivo)
+        return self.registro.resumen()
+
+    def _publicar_activacion(self, color: str, anterior: str | None, activado_por: str, motivo: str) -> None:
+        modelo = self.registro.ranuras[color]
+        log.warning("modelo activado: %s (%s) por %s, motivo %s", modelo["version"], color, activado_por, motivo)
+        self.publicar("ModeloActivado", {
+            "modelo_version": modelo["version"], "color": color, "version_anterior": anterior, "motivo": motivo,
+            "activado_por": activado_por, "hash_modelo_sha256": modelo["hash_sha256"], "activado_en": ahora_iso(),
+        }, f"MODELO-{modelo['version']}")
 
     def dependencias(self) -> dict:
         return {

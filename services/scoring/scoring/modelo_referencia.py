@@ -25,8 +25,8 @@ def _clamp(x, lo, hi):
     return max(lo, min(hi, x))
 
 
-def cargar_modelo(version: str) -> dict:
-    with open(DIR_MODELOS / f"modelo_{version}.json", encoding="utf-8") as f:
+def cargar_modelo(version: str, dir_modelos=None) -> dict:
+    with open(Path(dir_modelos or DIR_MODELOS) / f"modelo_{version}.json", encoding="utf-8") as f:
         m = json.load(f)
     m["hash_sha256"] = sha256_hex({k: v for k, v in m.items() if k != "hash_sha256"})
     return m

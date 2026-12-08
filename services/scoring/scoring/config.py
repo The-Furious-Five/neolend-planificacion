@@ -33,6 +33,7 @@ class Config:
     timeout_fuentes_s: float = field(default_factory=lambda: float(_env("TIMEOUT_FUENTES_S", "5")))
     buro_tokens_por_s: float = field(default_factory=lambda: float(_env("BURO_TOKENS_POR_S", "9")))
     modelo_inicial: str = field(default_factory=lambda: _env("MODELO_INICIAL", "v1"))
+    dir_modelos: str = field(default_factory=lambda: _env("DIR_MODELOS", str(RAIZ_SERVICIO / "scoring" / "modelos")))
 
     @property
     def clave_id(self) -> str:
