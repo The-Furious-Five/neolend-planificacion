@@ -7,7 +7,7 @@
 - [x] T1 **(OBLIGATORIA)** dominio: agregado `Solicitud`, `decidir()` POL-2026-12, `tasa_para()`, cadena de hashes
 - [x] T2 **(OBLIGATORIA)** `db.py` + `event_store.py` (append-only con triggers, concurrencia optimista, cadena de hashes) + `outbox.py`
 - [x] T3 **(OBLIGATORIA)** adaptadores OCR/fraude/scoring (fake/http), `saga.py`, `POST/GET /v1/solicitudes`, outbox → bus
-- [ ] T4 **(OBLIGATORIA)**
+- [x] T4 **(OBLIGATORIA)** revisión manual: cola por prioridad, paquete de evidencia con SHAP, asignar y decidir (MANUAL + `CreditoAprobado`)
 - [ ] T5
 - [ ] T6 **(OBLIGATORIA para capturas)**
 - [ ] T7
@@ -18,7 +18,7 @@
 - [ ] A3
 - [ ] A4
 - [ ] A5
-- [ ] A6
+- [x] A6 analistas round-robin (`ana.risk`, `beto.risk`, `caro.risk`), SLA 4 h (`vence_sla_en`), prioridad = monto × (1 − puntaje/850), `GET /v1/revisiones/metricas`
 - [ ] A7
 
 ## Pruebas manuales
