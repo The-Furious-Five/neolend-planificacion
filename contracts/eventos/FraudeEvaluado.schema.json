@@ -44,7 +44,8 @@
           "BIOMETRIA_COINCIDE_IDENTIDAD_ROBADA",
           "BIOMETRIA_SIMILAR_IDENTIDAD_ROBADA",
           "VELOCIDAD_SOLICITUDES",
-          "DOCUMENTO_ILEGIBLE"
+          "DOCUMENTO_ILEGIBLE",
+          "RED_DE_FRAUDE"
         ]
       }
     },

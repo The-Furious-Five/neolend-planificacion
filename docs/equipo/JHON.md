@@ -63,8 +63,9 @@ Comando de pruebas: `python tools/test_all.py --solo <servicio>` · Todo: `pytho
 ## 3. Checkpoints (actualiza `docs/estado/JHON.md`)
 - **19:50 CP1**: dominio y unitarias en verde.
 - **20:25 CP2**: API, eventos e integración en verde.
-- **20:45 CP3**: E2E de tu MVP en verde → **congelamiento** (solo correcciones).
-- **21:00**: tus capturas en `docs/entregable/capturas/`.
+- **20:25–20:50**: pruebas manuales (sección 8 y ronda cruzada de `docs/plan/07_PRUEBAS_MANUALES.md`).
+- **20:50 CP3**: E2E de tu MVP en verde → **congelamiento** (solo correcciones de P0).
+- **20:58**: tus capturas en `docs/entregable/capturas/`.
 
 ## 4. Evidencias que te tocan (ver `docs/entregable/EVIDENCIAS.md`)
 E-1.1 app (formulario), E-1.2 app (aprobado en menos de 90 s con cronómetro), E-1.3 consola del analista con SHAP, E-1.4 eventos del agregado (`/v1/solicitudes/{id}/eventos`), E-1.5 reconstrucción de proyecciones
@@ -74,3 +75,34 @@ Si a las 20:15 T3 no está en verde: deja la saga síncrona, con adaptadores fak
 
 ## 6. Si terminas antes
 Avisa en el chat y ayuda en este orden: P1 Jhon (MVP 1) → P5 Juanjo (MVP 4) → el que esté más atrasado según `docs/estado/`.
+
+## 7. Nivel avanzado (OBLIGATORIO en cuanto terminen las tareas T: el kata exige complejidad media o alta)
+Con Claude Code o Codex las tareas T se terminan rápido, así que **el objetivo real del paquete incluye estas tareas A**.
+Orden: A1 → A2 → … Cada una con sus pruebas automáticas, commit y push. Pídele a tu agente: *"git pull; implementa la siguiente tarea A pendiente de docs/equipo/JHON.md con sus pruebas"*.
+Si una tarea A choca con el contrato (`contracts/`), **no cambies el contrato**: implementa la parte interna y anótalo en tu archivo de estado.
+
+| # | Tarea avanzada | Pruebas automáticas que la cierran |
+|---|---|---|
+| A1 | **Snapshots** del agregado cada 5 eventos (tabla `snapshots`); `cargar()` parte del último snapshot y aplica solo los eventos posteriores | reconstruir con y sin snapshot da el mismo estado (parametrizar con 12 eventos) |
+| A2 | **Idempotencia de la API**: cabecera `Idempotency-Key` en `POST /v1/solicitudes` (misma clave → misma respuesta, sin crear un agregado nuevo; tabla `idempotencia`) + **anti-duplicado**: mismo documento con solicitud en curso en los últimos 10 min → 409 `SOLICITUD_EN_CURSO` | doble POST con la misma clave → 1 solo agregado; distinto documento → OK |
+| A3 | **SSE** `GET /v1/solicitudes/{id}/stream` (un evento por cambio de estado); la app usa `EventSource` en lugar de consultar cada segundo | TestClient en streaming recibe `EN_EVALUACION` y luego `APROBADA` |
+| A4 | **Saga explícita** como máquina de estados (`PASO_FRAUDE → PASO_SCORING → PASO_DECISION`), guardada en la tabla `sagas` con `intentos` y `ultimo_error`; `POST /v1/admin/sagas/reanudar` retoma las sagas interrumpidas (si el proceso se cayó a mitad); timeout total de 85 s → si se excede, `EN_REVISION` con motivo `SCORING_NO_DISPONIBLE` (cumple el SLA de 90 s) | simular una caída tras el paso de fraude y reanudar → termina bien; scoring lento (fake con sleep) → revisión antes de 90 s |
+| A5 | **Comercios afiliados (punto de venta)**: `POST /v1/comercios/{comercio_id}/solicitudes` (el desembolso va a la cuenta del comercio: `canal_desembolso = {"tipo": "BANCO", "proveedor": "COMERCIO-<id>", "cuenta": <cuenta del comercio>}`); catálogo de 3 comercios en `config.py`; página `/pos` (caja del comercio: monto de la compra + documento del cliente → decisión inmediata) | ANA compra 250 en COM-001 → `CreditoAprobado` con `comercio_id` y canal al comercio |
+| A6 | **Gestión de analistas**: asignación round-robin entre `ANALISTAS = ["ana.risk", "beto.risk", "caro.risk"]`, SLA de 4 h (`vence_sla_en`), prioridad = monto × (1 − puntaje/850); `GET /v1/revisiones/metricas` (pendientes, vencidas, tiempo medio) | la asignación rota; la prioridad ordena bien |
+| A7 | **Trazabilidad técnica**: cabecera `X-Correlacion-Id` (= solicitud_id) propagada a fraude y scoring; logs en JSON por línea (`{"ts", "nivel", "servicio", "correlacion_id", "msg"}`) | la cabecera llega al fake (se captura en la prueba) |
+
+## 8. Pruebas manuales (las hace una PERSONA, no el agente)
+La IA no detecta bien los problemas de experiencia de uso, de textos, de números "raros" ni de flujos entre pantallas. Haz esta lista **tú mismo** entre las 20:25 y las 20:45, con todo levantado (`python tools/run_all.py`).
+Por cada fallo, crea `docs/coordinacion/bugs/<HHMM>-JHON-<servicio>.md` con la plantilla de `docs/plan/07_PRUEBAS_MANUALES.md` y avisa por chat al dueño.
+
+1. `python tools/run_all.py` y abrir **http://localhost:8001/app** en Chrome con DevTools en modo móvil (iPhone 12/13). No debe haber scroll horizontal y los botones deben poder tocarse con el dedo.
+2. Elegir el documento de prueba **ANA**, 300 USD, 6 meses, billetera → **Solicitar**. Verificar: el cronómetro avanza, se ven los pasos, el resultado sale en **menos de 90 s** y muestra "Aprobado", la tasa (2 % mensual) y la cuota **USD 53,56**, con un formato de dinero claro.
+3. **BRUNO**: el mensaje de rechazo es respetuoso, en español y **sin jerga interna** (no debe decir "PUNTAJE_INSUFICIENTE" tal cual).
+4. **CARLA** (1500 USD): la app dice "En revisión" con un mensaje claro. Abrir **http://localhost:8001/analista** → CARLA aparece en la cola → abrir el detalle: las **barras SHAP** tienen sentido (rojo = aumenta el riesgo, verde = lo reduce) y se ven las fuentes de datos y su estado. Aprobar → volver a la app (o recargar el estado) → ahora dice "Aprobado".
+5. **DIEGO**: el mensaje al usuario **NO** debe revelar "identidad robada" (buena práctica antifraude); debe decir algo neutral como "no podemos continuar con tu solicitud".
+6. Subir una imagen cualquiera sin número de documento → la app no se rompe (no aparece un error 500 en pantalla) y la solicitud va a revisión.
+7. Monto 49 y monto 5001 → mensaje de validación entendible **antes** de enviar.
+8. Doble clic rápido en "Solicitar" → solo se crea **una** solicitud (revisar la cola o `GET /v1/solicitudes`).
+9. Recargar la página a mitad del proceso → se puede ver el estado de la solicitud (el id se guarda en `localStorage` o en la URL).
+10. `POST /v1/admin/proyecciones/reconstruir` desde **http://localhost:8001/docs** → la app y la consola siguen mostrando lo mismo.
+11. Acentos y ñ correctos en todos los textos (por ejemplo, "Número", "Solicitud enviada").

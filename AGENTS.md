@@ -1,6 +1,6 @@
 # AGENTS.md: reglas obligatorias para TODO agente de IA de este repositorio
 
-Eres un agente de IA que trabaja para **una sola persona** del equipo, en **un solo paquete de trabajo (P1 a P5)**.
+Eres un agente de IA (Claude Code, Codex u otro) que trabaja para **una sola persona** del equipo, en **un solo paquete de trabajo (P1 a P5)**.
 Hay otras 4 personas con sus agentes trabajando **al mismo tiempo** en el mismo repositorio.
 El tiempo es muy corto (hackathon de unas 2 horas). Prioriza **funcionar y estar probado** antes que la elegancia.
 
@@ -97,7 +97,7 @@ git push origin main
 - Si `pull --rebase` da conflicto en un archivo que no es tuyo, quédate con la versión remota (`git checkout --theirs <archivo>`) y avisa en tu archivo de estado.
 
 ## 7. Estado y checkpoints
-- En 19:50 (CP1), 20:25 (CP2) y 20:45 (CP3), actualiza `docs/estado/<NOMBRE>.md` marcando las tareas `[x]` y pegando el resumen de pruebas (por ejemplo, `12 passed`).
+- En 19:50 (CP1), 20:25 (CP2) y 20:50 (CP3), actualiza `docs/estado/<NOMBRE>.md` marcando las tareas `[x]` y pegando el resumen de pruebas (por ejemplo, `12 passed`).
 - Si estás bloqueado más de 10 minutos, escribe el bloqueo en tu archivo de estado y aplica el **Plan B** de tu archivo personal.
 
 ## 8. Definición de hecho (DoD) de cada servicio
@@ -106,4 +106,6 @@ git push origin main
 - [ ] Publica y consume exactamente los eventos del contrato.
 - [ ] Arranca con `python tools/run_all.py` sin errores.
 - [ ] Las pruebas E2E de tu MVP en `tests/e2e/` pasan (en CP3).
+- [ ] Tareas de nivel avanzado (A) hechas o anotadas como pendientes en tu archivo de estado.
+- [ ] Tu lista de pruebas manuales (sección 8 de tu archivo) revisada por una persona.
 - [ ] Hay capturas de evidencia en `docs/entregable/capturas/` con los nombres de `docs/entregable/EVIDENCIAS.md`.

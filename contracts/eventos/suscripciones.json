@@ -15,6 +15,12 @@
         "CursoCompletado"
       ]
     },
+    "educacion": {
+      "url": "http://localhost:8007",
+      "tipos": [
+        "ScoreCalculado"
+      ]
+    },
     "desembolsos": {
       "url": "http://localhost:8004",
       "tipos": [

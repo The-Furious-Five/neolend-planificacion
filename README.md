@@ -21,7 +21,7 @@ python tools/doctor.py             # todo debe salir en verde
 
 Luego:
 1. Abre **tu archivo personal** en `docs/equipo/<TU_NOMBRE>.md`.
-2. Copia el **prompt para tu agente IA** que hay en ese archivo y pégalo en tu herramienta (Claude Code, Cursor, Copilot, etc.).
+2. Abre **dos sesiones de agente** (Claude Code o Codex; ambos leen `AGENTS.md`) y pega en cada una su prompt (sesión A y sesión B) de tu archivo.
 3. El agente ya sabe qué hacer: lee `AGENTS.md`, tu archivo, la `SPEC.md` de tus servicios y los `contracts/`.
 
 > Si una decisión **requiere a un humano**, está **solo** en [`DECISIONES_HUMANAS.md`](DECISIONES_HUMANAS.md). Todo lo demás ya está decidido.
@@ -49,25 +49,24 @@ Detalle en [`docs/plan/02_ASIGNACION.md`](docs/plan/02_ASIGNACION.md).
 3. MVP 2 y MVP 3 valen 10 % cada uno.
 4. Un MVP **no cuenta** si no tiene pruebas en verde y una evidencia (captura) en el documento.
 
-## 3. Cronograma (resumen)
+## 3. Cronograma (resumen; detalle en `docs/plan/01_CRONOGRAMA.md`)
 
 | Hora | Hito | Prueba que lo demuestra |
 |---|---|---|
-| 19:05 | Arranque: clonado, entorno virtual, `doctor.py` en verde | `python tools/doctor.py` |
-| 19:50 | **CP1**: dominio y pruebas unitarias en verde | `python tools/test_all.py --solo <servicio>` |
-| 20:25 | **CP2**: endpoints, eventos y pruebas de integración en verde | `python tools/test_all.py` |
-| 20:45 | **CP3 / congelamiento**: E2E de cada MVP | `python tools/test_all.py --e2e` |
-| 21:00 | Evidencias y secciones del documento listas | `docs/entregable/EVIDENCIAS.md` completo |
-| 21:08 | Documento final subido al LMS (lo hace una persona) | — |
-
-Detalle en [`docs/plan/01_CRONOGRAMA.md`](docs/plan/01_CRONOGRAMA.md).
+| 19:15 | Arranque: entorno listo y 2 sesiones de agente por persona | `python tools/doctor.py` |
+| 19:50 | **CP1**: la mayoría de las tareas T en verde | `python tools/test_all.py --solo <servicio>` |
+| 20:25 | **CP2**: todas las T en verde + tareas A en curso; E2E del MVP 1 en verde | `python tools/test_all.py` y `--e2e --mvp 1` |
+| 20:25–20:50 | **Pruebas manuales humanas**: propias y cruzadas | `docs/plan/07_PRUEBAS_MANUALES.md` |
+| 20:50 | **CP3 / congelamiento**: E2E de todos los MVP | `python tools/test_all.py --e2e` |
+| 20:58 | Capturas listas (guion de demo) | `docs/entregable/EVIDENCIAS.md` |
+| 21:08 | Documento subido al LMS | — |
 
 ## 4. Mapa del repositorio
 
 ```
 AGENTS.md                 ← reglas para TODOS los agentes de IA (léelo primero)
 DECISIONES_HUMANAS.md     ← lo ÚNICO que debe decidir/hacer una persona
-docs/plan/                ← resumen del kata, cronograma, asignación, git, pruebas, riesgos
+docs/plan/                ← resumen del kata, cronograma, asignación, pruebas automáticas y MANUALES, riesgos
 docs/equipo/              ← instrucciones personales + prompt para el agente de cada persona
 docs/estado/              ← cada persona actualiza SOLO su archivo de estado
 docs/arquitectura/        ← C4, pipeline de scoring, Event Sourcing, circuit breaker, despliegue activo-activo, ADRs

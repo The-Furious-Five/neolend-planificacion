@@ -63,8 +63,9 @@ Comando de pruebas: `python tools/test_all.py --solo <servicio>` · Todo: `pytho
 ## 3. Checkpoints (actualiza `docs/estado/FRANCO.md`)
 - **19:50 CP1**: dominio y unitarias en verde.
 - **20:25 CP2**: API, eventos e integración en verde.
-- **20:45 CP3**: E2E de tu MVP en verde → **congelamiento** (solo correcciones).
-- **21:00**: tus capturas en `docs/entregable/capturas/`.
+- **20:25–20:50**: pruebas manuales (sección 8 y ronda cruzada de `docs/plan/07_PRUEBAS_MANUALES.md`).
+- **20:50 CP3**: E2E de tu MVP en verde → **congelamiento** (solo correcciones de P0).
+- **20:58**: tus capturas en `docs/entregable/capturas/`.
 
 ## 4. Evidencias que te tocan (ver `docs/entregable/EVIDENCIAS.md`)
 E-3.1 DIEGO bloqueado por fraude, E-3.2 HUGO sospechoso → revisión, E-3.3 portal con KPIs, E-3.4 portal actualizándose en vivo tras un pago o desembolso
@@ -74,3 +75,31 @@ Si a las 20:20 el portal no está: `GET /v1/metricas` con TIR y PAR30 es el mín
 
 ## 6. Si terminas antes
 Avisa en el chat y ayuda en este orden: P1 Jhon (MVP 1) → P5 Juanjo (MVP 4) → el que esté más atrasado según `docs/estado/`.
+
+## 7. Nivel avanzado (OBLIGATORIO en cuanto terminen las tareas T: el kata exige complejidad media o alta)
+Con Claude Code o Codex las tareas T se terminan rápido, así que **el objetivo real del paquete incluye estas tareas A**.
+Orden: A1 → A2 → … Cada una con sus pruebas automáticas, commit y push. Pídele a tu agente: *"git pull; implementa la siguiente tarea A pendiente de docs/equipo/FRANCO.md con sus pruebas"*.
+Si una tarea A choca con el contrato (`contracts/`), **no cambies el contrato**: implementa la parte interna y anótalo en tu archivo de estado.
+
+| # | Tarea avanzada | Pruebas automáticas que la cierran |
+|---|---|---|
+| A1 | **Detección de redes de fraude (grafo)**: grafo documento ↔ teléfono ↔ dispositivo construido con las verificaciones; si un teléfono o dispositivo conecta ≥ 3 documentos distintos → regla `RED_DE_FRAUDE` (ya está en el contrato) → SOSPECHOSO; `GET /v1/redes/{documento}` devuelve la componente conexa (nodos y aristas) | 3 documentos con el mismo teléfono → la tercera verificación activa la regla |
+| A2 | **Índice vectorial** para escalar la base de identidades robadas: opción `FRAUDE_SINTETICAS=10000` que genera 10.000 plantillas sintéticas al iniciar; índice por cubetas (LSH con 8 hiperplanos aleatorios con semilla fija) y comparación exacta solo dentro de la cubeta y sus vecinas; **p95 < 50 ms** | mismo resultado que la búsqueda lineal para las 8 personas; medición de p95 |
+| A3 | **Explicación del riesgo de fraude** para el analista: `GET /v1/verificaciones/{id}/explicacion` → reglas, similitud, identidad robada más cercana (solo su documento enmascarado y la fuente, nunca la plantilla) | sin plantilla en la respuesta |
+| A4 | Inversionistas: **análisis de cosechas (vintages)**: por mes de desembolso, % de capital en PAR30 en cada mes posterior → `GET /v1/cosechas` | cohortes correctas con datos sintéticos |
+| A5 | Inversionistas: **pruebas de estrés** `POST /v1/escenarios {"multiplicador_pd": 1.5, "lgd": 0.7}` → pérdida esperada, TIR ajustada y flujo bajo el escenario (sin modificar el estado real) | con multiplicador 1, igual a la base |
+| A6 | Inversionistas: **límites por fondo** (máximo 25 % de la cartera del fondo en banda C y máximo 5 % en un solo deudor); si un crédito rompe un límite → siguiente fondo elegible; `GET /v1/fondos/{id}` muestra la utilización de los límites | asignación respeta límites |
+| A7 | Inversionistas: **historia de métricas** (snapshot en cada evento, tabla `historia_metricas`) + gráfico de línea de cartera y PAR30 en `/portal` (`<canvas>` sin librerías) | la historia crece con los eventos |
+
+## 8. Pruebas manuales (las hace una PERSONA, no el agente)
+La IA no detecta bien los problemas de experiencia de uso, de textos, de números "raros" ni de flujos entre pantallas. Haz esta lista **tú mismo** entre las 20:25 y las 20:45, con todo levantado (`python tools/run_all.py`).
+Por cada fallo, crea `docs/coordinacion/bugs/<HHMM>-FRANCO-<servicio>.md` con la plantilla de `docs/plan/07_PRUEBAS_MANUALES.md` y avisa por chat al dueño.
+
+1. `python tools/run_all.py`. En la app solicitar como **DIEGO** → rechazado. Abrir **http://localhost:8003/docs** → `GET /v1/verificaciones/{id}` → `FRAUDE` con las reglas correctas. **Revisar con ojo humano** que en ninguna respuesta aparezca la plantilla biométrica (buscar "plantilla" con Ctrl+F en el JSON).
+2. **HUGO** → la app dice "en revisión" y la consola del analista muestra `FRAUDE_SOSPECHOSO` con similitud 0,88.
+3. Hacer 3 solicitudes con el mismo teléfono y documentos distintos (ANA, ELENA y uno inventado como 12345678) → la tercera queda SOSPECHOSA por velocidad o red. ¿Tiene sentido para un humano?
+4. Abrir **http://localhost:8006/portal** en una pestaña y, en otra, aprobar créditos (ANA y ELENA desde la app; CARLA desde el analista) → el portal **se actualiza solo** (sin recargar) en pocos segundos.
+5. Verificar con una calculadora: para un crédito de 300 a 2 % en 6 cuotas, la TIR anual mostrada es ≈ 26,8 %. La cartera vigente coincide con la suma de los créditos desembolsados.
+6. Hacer que P3 corra `evaluar-cartera` con una fecha +40 días → en el portal sube el **PAR30** del segmento correcto (banda y zona de ese cliente).
+7. Cambiar el selector de fondo → las cifras cambian y suman el total.
+8. Revisar la legibilidad del portal: unidades (USD, %), decimales, títulos claros y que no haya `NaN` ni `undefined`.
