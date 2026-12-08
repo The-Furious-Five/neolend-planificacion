@@ -9,7 +9,11 @@ const NL = (() => {
   /** 0.02 -> "2,0 % mensual" */
   const tasa = (t) => (t === null || t === undefined ? "—" : `${fmt1.format(t * 100)} % mensual`);
   const segundos = (s) => (s === null || s === undefined ? "—" : `${fmt1.format(s)} s`);
-  const decimal = (n, d = 2) => (n === null || n === undefined ? "—" : new Intl.NumberFormat("es-BO", { maximumFractionDigits: d }).format(n));
+  const decimal = (n, d = 2) => {
+    if (n === null || n === undefined) return "—";
+    const r = Number(Number(n).toFixed(d));  // evita "-0" cuando el valor redondeado es cero
+    return new Intl.NumberFormat("es-BO", { maximumFractionDigits: d }).format(r === 0 ? 0 : r);
+  };
 
   const escapar = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

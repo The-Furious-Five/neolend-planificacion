@@ -17,6 +17,10 @@ def test_paginas_html(cliente, ruta, textos):
 def test_recursos_estaticos_y_documentos_de_prueba(cliente):
     assert cliente.get("/static/estilos.css").status_code == 200
     assert "NL" in cliente.get("/static/comun.js").text
+    favicon = cliente.get("/static/favicon.svg")
+    assert favicon.status_code == 200 and favicon.headers["content-type"].startswith("image/svg+xml")
+    for pagina in ("/app", "/analista", "/pos"):
+        assert 'rel="icon" href="/static/favicon.svg"' in cliente.get(pagina).text
     svg = cliente.get("/datos-prueba/documentos/ANA-10000001.svg")
     assert svg.status_code == 200 and b"10000001" in svg.content
     personas = cliente.get("/v1/datos-prueba/personas").json()
