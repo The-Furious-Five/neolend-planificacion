@@ -27,3 +27,6 @@ class Config:
     # Opciones del servicio (agregar aquí las de tu SPEC, siempre con valor por defecto)
     procesamiento_sincrono: bool = field(default_factory=lambda: _env("PROCESAMIENTO_SINCRONO", "false") == "true")
     publicar_inmediato: bool = True
+    # A3: hilo que reintenta publicar el outbox (si el bus estuvo caído). En pruebas se apaga.
+    publicador_outbox: bool = field(default_factory=lambda: _env("PUBLICADOR_OUTBOX", "true") == "true")
+    intervalo_outbox_s: float = field(default_factory=lambda: float(_env("INTERVALO_OUTBOX_S", "2")))

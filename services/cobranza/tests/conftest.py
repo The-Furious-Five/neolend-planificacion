@@ -14,7 +14,7 @@ def bus():
 @pytest.fixture
 def config(tmp_path):
     return Config(db_path=str(tmp_path / "test.db"), dir_datos=str(tmp_path), modo_externos="fake",
-                  bus_url="", procesamiento_sincrono=True)
+                  bus_url="", procesamiento_sincrono=True, publicador_outbox=False)
 
 
 @pytest.fixture
