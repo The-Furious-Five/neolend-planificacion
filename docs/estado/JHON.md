@@ -1,7 +1,8 @@
 # Estado de Jhon (P1)
 
 > Solo Jhon (o su agente) edita este archivo. Actualízalo en cada checkpoint.
-> **Paquete P1 desarrollado por Franco** (intercambio acordado con Jhon), en la rama `feature/franco-p1`.
+> **Intercambio de paquetes:** **Franco desarrolla P1** (este paquete) y **Jhon desarrolla P4** (el de Franco), por acuerdo entre ambos.
+> Por eso este archivo lo actualiza Franco, en la rama `feature/franco-p1`. Detalle: `docs/coordinacion/cambios/1949-FRANCO-intercambio-de-paquetes.md`.
 
 - [x] Preparación (doctor en verde, primer push)
 - [x] T1 **(OBLIGATORIA)** dominio: agregado `Solicitud`, `decidir()` POL-2026-12, `tasa_para()`, cadena de hashes
