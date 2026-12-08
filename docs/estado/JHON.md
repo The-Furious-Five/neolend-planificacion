@@ -24,11 +24,13 @@
 
 ## Pruebas manuales
 - [ ] Mi lista de la sección 8 (hora: __:__)
+  - Pre-verificación automática del agente (19:54, `main` + esta rama, Chrome real y headless a 390 px): los 11 puntos dan lo esperado. **No reemplaza la prueba humana**: la hace Franco.
 - [ ] Prueba cruzada recibida y bugs resueltos
 
 ## Resultado de pruebas (pega la última línea)
 - CP1 (19:50): `solicitudes 68 passed`
-- CP2 (20:25): `solicitudes 179 passed` (adelantado a las 19:45)
+- CP2 (20:25): `solicitudes 192 passed` (adelantado a las 19:54)
+- E2E (19:54, `main` + esta rama): pasan todas las de P1 (BRUNO, ELENA, CARLA con analista, GABRIELA, HUGO, decisión manual trazada en auditoría). Fallan solo las que necesitan `scoring`, `fraude` o `inversionistas`, que en `main` aún son esqueletos (404): `ScoreCalculado`, `FraudeEvaluado`, contrato de scoring, cartera.
 - CP3 (20:45):
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
@@ -38,4 +40,5 @@
 - **A2 "en curso"** = `RECIBIDA` o `EN_EVALUACION` (decisión de Franco, para no romper E2E que repiten personas). `ANTIDUPLICADO_VENTANA_S=0` lo desactiva (útil para el load test de P5).
 - **Aprobar sin evaluación** (`SCORING_NO_DISPONIBLE`): se reintenta scoring al aprobar; si sigue caído → 409 `EVALUACION_NO_DISPONIBLE`.
 - **Modelo de lectura**: `rm_revisiones.prioridad` es REAL (fórmula A6) y se agregaron `rm_revisiones.vence_sla_en` y `rm_solicitudes.comercio_id`.
+- **Consistencia lectura/bus**: con publicación inmediata, el modelo de lectura se actualiza *después* de publicar el outbox (quien ve `APROBADA` por la API ya encuentra `CreditoAprobado` en el bus; lo exigen las E2E). La proyección es monótona por `version` y se pone al día al arrancar.
 - **Lector tolerante**: si fraude/scoring responden fuera de contrato se registra una advertencia y se usa lo esencial (resultado / puntaje, banda y PD); si falta lo esencial → "no disponible" → revisión.
