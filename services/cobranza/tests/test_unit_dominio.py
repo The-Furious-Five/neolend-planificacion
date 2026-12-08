@@ -99,4 +99,4 @@ def test_archivo_buro_ancho_fijo():
 
 def test_mensaje_en_espanol():
     m = d.mensaje("PREVENTIVO_3_DIAS", None, 53.56, "2027-01-07", -3)
-    assert "53.56 USD" in m and "07/01/2027" in m
+    assert "USD 53,56" in m and "07/01/2027" in m

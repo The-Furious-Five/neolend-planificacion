@@ -102,7 +102,9 @@ def vista_prestamo(con, p, fecha: date) -> dict:
     for c in con.execute("SELECT * FROM cuotas WHERE credito_id = ? AND estado != 'REEMPLAZADA' ORDER BY numero", (p["credito_id"],)):
         x = {**cuota_evento(c), "estado": c["estado"], "pagado_usd": round(c["pagado_capital"] + c["pagado_interes"], 2),
              "pendiente_usd": pendiente(c) if c["estado"] == "PENDIENTE" else 0.0,
-             "moratorio_usd": mora_pendiente(c, fecha) if c["estado"] == "PENDIENTE" else 0.0, "pagada_en": c["pagada_en"]}
+             "moratorio_usd": mora_pendiente(c, fecha) if c["estado"] == "PENDIENTE" else 0.0, "pagada_en": c["pagada_en"],
+             "pagada": c["estado"] == "PAGADA",
+             "dias_mora": max(0, (fecha - date.fromisoformat(c["vence_en"])).days) if c["estado"] == "PENDIENTE" else 0}
         cuotas.append(x)
     pend = [c for c in cuotas if c["estado"] == "PENDIENTE"]
     acuerdos = [{**dict(a), "pagos": json.loads(a["pagos"])} for a in con.execute("SELECT * FROM acuerdos WHERE credito_id = ?", (p["credito_id"],))]
@@ -165,7 +167,7 @@ def promesa_cumplida(con, pr) -> bool:
     return pagado >= pr["monto_usd"] - 0.005
 
 
-@router.post("/v1/pagos", status_code=201)
+@router.post("/v1/pagos")
 def registrar_pago(body: PagoIn, request: Request):
     st = request.app.state
     con = st.db
@@ -317,7 +319,7 @@ class PromesaIn(BaseModel):
     monto: float = Field(gt=0)
 
 
-@router.post("/v1/promesas-pago", status_code=201)
+@router.post("/v1/promesas-pago")
 def crear_promesa(body: PromesaIn, request: Request):
     st = request.app.state
     con = st.db
@@ -374,7 +376,7 @@ class AcuerdoIn(BaseModel):
     fecha_corte: date | None = None  # para "viajar en el tiempo"; por defecto hoy
 
 
-@router.post("/v1/acuerdos-pago", status_code=201)
+@router.post("/v1/acuerdos-pago")
 def crear_acuerdo(body: AcuerdoIn, request: Request):
     st = request.app.state
     con = st.db
@@ -411,7 +413,7 @@ def cuotas_sin_pagos(con, credito_id: str) -> list:
     return [c for c in pendientes(con, credito_id) if c["pagado_capital"] == 0 and c["pagado_interes"] == 0 and c["pagado_mora"] == 0]
 
 
-@router.post("/v1/reestructuraciones", status_code=201)
+@router.post("/v1/reestructuraciones")
 def reestructurar(body: ReestructuracionIn, request: Request):
     st = request.app.state
     con = st.db
@@ -468,7 +470,7 @@ def registros_buro(con, periodo: str) -> list[dict]:
     return regs
 
 
-@router.post("/v1/reportes/buro", status_code=201)
+@router.post("/v1/reportes/buro")
 def reporte_buro(body: ReporteIn, request: Request):
     st = request.app.state
     con = st.db
@@ -489,7 +491,7 @@ def reporte_buro(body: ReporteIn, request: Request):
                         (datos["reporte_id"], body.periodo, json.dumps(registros), datos["hash_sha256"], archivo, hash_pos, acuse, datos["generado_en"]))
             encolar(con, st.config, "ReporteBuroGenerado", datos, datos["reporte_id"])
         tras_commit(st)
-        return {**datos, "registros": registros, "hash_posicional_sha256": hash_pos, "archivo_posicional": str(ruta)}
+        return {**datos, "registros": registros, "hash_posicional_sha256": hash_pos}
 
 
 @router.get("/v1/reportes/buro/{reporte_id}")

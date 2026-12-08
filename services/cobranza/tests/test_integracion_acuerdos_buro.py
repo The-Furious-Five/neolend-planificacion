@@ -1,7 +1,6 @@
 """T7 (acuerdos y reestructuración), T8 (buró y bonificación), A7 (archivo posicional) y A3 (outbox)."""
 import hashlib
 import uuid
-from pathlib import Path
 
 from neolend_common.eventos import ejemplo
 
@@ -12,7 +11,7 @@ def test_acuerdo_divide_el_vencido(cliente, bus):
     cid = crear_prestamo(cliente)
     body = {"credito_id": cid, "numero_cuotas": 3, "primera_fecha": "2027-02-15", "fecha_corte": "2027-02-10"}
     r = cliente.post("/v1/acuerdos-pago", json=body)
-    assert r.status_code == 201, r.text
+    assert r.status_code == 200, r.text
     a = r.json()
     assert a["monto_total_usd"] == 107.12  # cuotas 1 y 2 vencidas
     assert [x["monto_usd"] for x in a["pagos"]] == [35.71, 35.71, 35.70]
@@ -42,7 +41,7 @@ def test_reestructuracion(cliente, bus):
     pagar(cliente, cid, 53.56)
     body = {"credito_id": cid, "plazo_nuevo": 9, "motivo": "PERDIDA_DE_INGRESOS", "fecha": "2027-01-10"}
     r = cliente.post("/v1/reestructuraciones", json=body)
-    assert r.status_code == 201, r.text
+    assert r.status_code == 200, r.text
     p = r.json()
     [re] = bus.de_tipo("CreditoReestructurado")
     assert re["datos"]["saldo_reestructurado_usd"] == 252.44 and re["datos"]["plazo_anterior"] == 6 and re["datos"]["plazo_nuevo"] == 9
@@ -59,7 +58,7 @@ def test_reestructuracion(cliente, bus):
 def test_reestructuracion_con_tasa_nueva(cliente, bus):
     cid = crear_prestamo(cliente)
     r = cliente.post("/v1/reestructuraciones", json={"credito_id": cid, "plazo_nuevo": 12, "tasa_nueva": 0.015, "motivo": "X", "fecha": "2026-12-08"})
-    assert r.status_code == 201
+    assert r.status_code == 200
     crono = bus.de_tipo("CronogramaGenerado")[-1]["datos"]
     assert crono["tasa_mensual"] == 0.015 and crono["monto_usd"] == 300.0
     assert cliente.post("/v1/reestructuraciones", json={"credito_id": "CRE-000000000000", "plazo_nuevo": 3, "motivo": "X"}).status_code == 404
@@ -110,7 +109,7 @@ def test_reporte_buro(cliente, bus, tmp_path):
     moroso = crear_prestamo(cliente)
     pagar(cliente, al_dia, 53.56, fecha="2027-01-07")
     r = cliente.post("/v1/reportes/buro", json={"periodo": "2027-01"})
-    assert r.status_code == 201, r.text
+    assert r.status_code == 200, r.text
     rep = r.json()
     assert len(rep["hash_sha256"]) == 64 and int(rep["hash_sha256"], 16) >= 0
     assert rep["total_creditos"] == 2 and rep["en_mora"] == 1 and rep["acuse_buro"].startswith("BURO-ACK-")
@@ -138,7 +137,8 @@ def test_reporte_posicional_ancho_fijo_y_hash(cliente):
     evaluar(cliente, "2027-07-06")  # castigo
     rep = cliente.post("/v1/reportes/buro", json={"periodo": "2027-07"}).json()
     assert rep["registros"][0]["estado"] == "CASTIGADO"
-    contenido = Path(rep["archivo_posicional"]).read_bytes()
+    assert "archivo_posicional" not in rep  # no exponer rutas del servidor
+    contenido = cliente.get(f"/v1/reportes/buro/{rep['reporte_id']}/posicional").content
     assert hashlib.sha256(contenido).hexdigest() == rep["hash_posicional_sha256"]
     lineas = contenido.decode("ascii").splitlines()
     assert len(lineas) == 3 and all(len(x) == 55 for x in lineas)

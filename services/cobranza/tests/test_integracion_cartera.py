@@ -16,7 +16,7 @@ def test_viaje_en_el_tiempo(cliente, bus):
     assert _plantillas(bus) == [("PREVENTIVO_3_DIAS", "WHATSAPP"), ("VENCE_HOY", "SMS"), ("MORA_TEMPRANA", "WHATSAPP"), ("MORA_TEMPRANA", "EMAIL")]
     notis = cliente.app.state.externos.notificaciones
     assert len(notis) == 4 and notis[0]["destino"] == "+59170000001" and notis[3]["destino"] == "ana@example.com"
-    assert "53.56 USD" in notis[0]["mensaje"] and "07/01/2027" in notis[0]["mensaje"]
+    assert "USD 53,56" in notis[0]["mensaje"] and "07/01/2027" in notis[0]["mensaje"]
     assert cliente.get(f"/v1/prestamos/{cid}").json()["estado"] == "EN_MORA"
     assert len(cliente.get("/v1/recordatorios", params={"credito_id": cid}).json()) == 4
     assert [p["credito_id"] for p in cliente.get("/v1/prestamos", params={"estado": "EN_MORA"}).json()] == [cid]
@@ -82,7 +82,7 @@ def test_resultados_por_estrategia(cliente):
 def test_promesa_incumplida_envia_whatsapp(cliente, bus):
     cid = crear_prestamo(cliente, credito_con_estrategia("CHAMPION"))
     r = cliente.post("/v1/promesas-pago", json={"credito_id": cid, "fecha": "2027-01-20", "monto": 53.56})
-    assert r.status_code == 201 and r.json()["estado"] == "PENDIENTE"
+    assert r.status_code == 200 and r.json()["estado"] == "PENDIENTE"
     evaluar(cliente, "2027-01-20")  # aún no venció la promesa
     assert cliente.get("/v1/promesas-pago", params={"credito_id": cid}).json()[0]["estado"] == "PENDIENTE"
     bus.limpiar()

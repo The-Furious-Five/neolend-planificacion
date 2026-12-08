@@ -129,7 +129,7 @@ def archivo_buro(periodo: str, registros: list[dict]) -> str:
 
 def mensaje(plantilla: str, tono: str | None, monto: float, vence_en: str, dias: int) -> str:
     fecha = date.fromisoformat(vence_en).strftime("%d/%m/%Y")
-    m = f"{monto:.2f} USD"
+    m = f"USD {monto:.2f}".replace(".", ",")
     textos = {
         "PREVENTIVO_5_DIAS": f"Hola. Tu cuota de NeoLend de {m} vence el {fecha}. Te recomendamos pagarla a tiempo.",
         "PREVENTIVO_3_DIAS": f"Hola. Te recordamos que tu cuota de NeoLend de {m} vence el {fecha}.",
@@ -142,7 +142,7 @@ def mensaje(plantilla: str, tono: str | None, monto: float, vence_en: str, dias:
     }
     texto = textos[plantilla]
     if tono == "AMABLE":
-        texto += " ¡Gracias por tu confianza!"
+        texto += " ¡Gracias por tu confianza!" if plantilla in ("PREVENTIVO_5_DIAS", "PREVENTIVO_3_DIAS", "VENCE_HOY") else " Estamos para ayudarte."
     elif tono == "FIRME":
         texto += " Es importante que cumplas con tu compromiso."
     return texto

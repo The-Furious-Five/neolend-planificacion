@@ -49,7 +49,7 @@ def test_solicitudes_caido_responde_503(cliente):
 def test_pagar_cuota_1(cliente, bus):
     cid = crear_prestamo(cliente)
     r = pagar(cliente, cid, 53.56)
-    assert r.status_code == 201, r.text
+    assert r.status_code == 200, r.text
     b = r.json()
     assert b["cuotas_cubiertas"] == [1] and b["saldo_pendiente_usd"] == 252.44 and b["dias_mora_al_pagar"] == 0
     assert b["credito_cancelado"] is False
@@ -57,6 +57,16 @@ def test_pagar_cuota_1(cliente, bus):
     assert ev["datos"]["pago_id"] == b["pago_id"]
     p = cliente.get(f"/v1/prestamos/{cid}").json()
     assert p["cuotas"][0]["estado"] == "PAGADA" and p["cuotas"][1]["estado"] == "PENDIENTE"
+    assert p["cuotas"][0]["pagada"] is True and p["cuotas"][1]["pagada"] is False
+
+
+def test_prestamo_expone_campos_de_la_spec(cliente):
+    cid = crear_prestamo(cliente)
+    p = cliente.get(f"/v1/prestamos/{cid}?fecha=2027-01-17").json()
+    c = p["cuotas"][0]
+    for k in ("numero", "vence_en", "capital", "interes", "cuota", "saldo_despues", "pagada", "dias_mora"):
+        assert k in c
+    assert c["dias_mora"] == 10 and p["cuotas"][1]["dias_mora"] == 0
 
 
 def test_excedente_abona_la_siguiente(cliente):
