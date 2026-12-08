@@ -82,3 +82,11 @@ def test_replicacion_marca_pendiente_solo_eventos_locales(armar):
     c.post("/v1/eventos", json={**ejemplo("DesembolsoRealizado")}, headers={"X-Replicado": "1"})
     est = c.get("/v1/estadisticas").json()
     assert est["replicacion"] == [{"estado": "PENDIENTE", "n": 1}]
+
+
+def test_404_consumidor_no_implementado_se_reintenta(armar):
+    c, app, _ = armar(codigo=404)
+    c.post("/v1/eventos", json=ejemplo("CreditoAprobado"))
+    with pytest.raises(httpx.HTTPError):
+        app.state.repartidor.entregar_una("desembolsos")
+    assert c.get("/v1/entregas", params={"estado": "PENDIENTE", "suscriptor": "desembolsos"}).json()

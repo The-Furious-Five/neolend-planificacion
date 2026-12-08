@@ -44,7 +44,7 @@ Ejemplos válidos de cada uno: `eventos/ejemplos/<Tipo>.json` (en Python: `neole
 
 ## 3. Entrega de eventos (bus, `plataforma/bus`, puerto 8000)
 - Publicar: `POST http://localhost:8000/v1/eventos` con el sobre. Responde `201 {"secuencia": n}` (o `200` si el `evento_id` ya existía) y `400` si no cumple el contrato.
-- El bus entrega a `POST <url_suscriptor>/v1/eventos/entrantes`, **en orden** y por suscriptor. Ante 5xx o error de red reintenta con espera creciente (máximo 10 s) **para siempre**; ante 4xx lo manda a la DLQ.
+- El bus entrega a `POST <url_suscriptor>/v1/eventos/entrantes`, **en orden** y por suscriptor. Ante 5xx, 404/405/501 (consumidor aún no implementado) o error de red reintenta con espera creciente (máximo 10 s) **para siempre**; ante otros 4xx (400 o 422: contrato) lo manda a la DLQ.
 - Consultas: `GET /v1/eventos?desde=0&tipo=X&correlacion_id=Y&limite=100`, `GET /v1/entregas?estado=FALLIDA`, `POST /v1/entregas/reintentar`.
 - Suscripciones: `eventos/suscripciones.json`.
 

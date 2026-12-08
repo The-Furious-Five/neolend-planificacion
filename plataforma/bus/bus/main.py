@@ -138,6 +138,9 @@ class Repartidor:
             r = self.http.post(self.s[nombre]["url"], content=fila["sobre"], headers={"Content-Type": "application/json"}, timeout=10)
             if 200 <= r.status_code < 300:
                 self.a.marcar(fila["secuencia"], nombre, "ENTREGADA", None); return True
+            if r.status_code in (404, 405, 501):
+                # El consumidor todavía no existe (servicio en desarrollo): se reintenta, no va a DLQ.
+                raise httpx.HTTPError(f"HTTP {r.status_code}: consumidor no implementado aún")
             if 400 <= r.status_code < 500:
                 self.a.marcar(fila["secuencia"], nombre, "FALLIDA", f"HTTP {r.status_code}: {r.text[:300]}"); return True
             raise httpx.HTTPError(f"HTTP {r.status_code}")
