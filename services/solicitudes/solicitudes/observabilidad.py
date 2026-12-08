@@ -29,12 +29,24 @@ class FormateadorJSON(logging.Formatter):
         return json.dumps(linea, ensure_ascii=False)
 
 
+class _ManejadorStderr(logging.StreamHandler):
+    """Escribe en el `sys.stderr` vigente al momento de emitir (no en el que existía al configurar)."""
+
+    @property
+    def stream(self):
+        return sys.stderr
+
+    @stream.setter
+    def stream(self, _valor) -> None:
+        pass
+
+
 def configurar_logs(servicio: str, nivel: int = logging.INFO) -> None:
     """Agrega (una sola vez) un handler JSON al logger `neolend` (cubre también el bus de neolend_common)."""
     logger = logging.getLogger("neolend")
     logger.setLevel(nivel)
     if not any(getattr(h, "_neolend_json", False) for h in logger.handlers):
-        handler = logging.StreamHandler(sys.stderr)
+        handler = _ManejadorStderr()
         handler.setFormatter(FormateadorJSON(servicio))
         handler._neolend_json = True  # type: ignore[attr-defined]
         logger.addHandler(handler)

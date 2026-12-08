@@ -41,14 +41,15 @@ def _esperados() -> dict:
 # =================================================================================================
 # Normalización (lector tolerante) -> formato interno que guardan los eventos de dominio
 # =================================================================================================
-def normalizar_fraude(resp: object) -> dict | None:
+def normalizar_fraude(resp: object, validar_contrato: bool = True) -> dict | None:
     if not isinstance(resp, dict) or resp.get("resultado") not in RESULTADOS_FRAUDE:
         log.warning("respuesta de fraude inutilizable: %r", str(resp)[:300])
         return None
-    try:
-        validar("fraude.verificacion.respuesta", resp)
-    except ContratoInvalido as e:
-        log.warning("respuesta de fraude fuera de contrato (se usa lo esencial): %s", e)
+    if validar_contrato:
+        try:
+            validar("fraude.verificacion.respuesta", resp)
+        except ContratoInvalido as e:
+            log.warning("respuesta de fraude fuera de contrato (se usa lo esencial): %s", e)
     vid = resp.get("verificacion_id")
     return {
         "verificacion_id": vid if isinstance(vid, str) and _RE_VER.match(vid) else None,
@@ -61,7 +62,7 @@ def normalizar_fraude(resp: object) -> dict | None:
     }
 
 
-def normalizar_evaluacion(resp: object) -> dict | None:
+def normalizar_evaluacion(resp: object, validar_contrato: bool = True) -> dict | None:
     if not isinstance(resp, dict):
         return None
     puntaje, banda, pd = resp.get("puntaje"), resp.get("banda"), resp.get("probabilidad_incumplimiento")
@@ -70,10 +71,11 @@ def normalizar_evaluacion(resp: object) -> dict | None:
     if not esencial_ok:
         log.warning("respuesta de scoring inutilizable (puntaje/banda/PD): %r", str(resp)[:300])
         return None
-    try:
-        validar("scoring.evaluacion.respuesta", resp)
-    except ContratoInvalido as e:
-        log.warning("respuesta de scoring fuera de contrato (se usa lo esencial): %s", e)
+    if validar_contrato:
+        try:
+            validar("scoring.evaluacion.respuesta", resp)
+        except ContratoInvalido as e:
+            log.warning("respuesta de scoring fuera de contrato (se usa lo esencial): %s", e)
     eid = resp.get("evaluacion_id")
     modelo = resp.get("modelo") if isinstance(resp.get("modelo"), dict) else {}
     return {
@@ -153,7 +155,7 @@ class FraudeFake(_Registrador):
             "fraude", {"resultado": "LIMPIO", "similitud_maxima": 0.0, "puntaje_riesgo": 0.0, "reglas_activadas": []})
         return normalizar_fraude({"verificacion_id": nuevo_id("VER"), "solicitud_id": peticion["solicitud_id"],
                                   "documento_numero": peticion["documento_numero"], **esperado,
-                                  "evaluado_en": ahora_iso(), "duracion_ms": 0})
+                                  "evaluado_en": ahora_iso(), "duracion_ms": 0}, validar_contrato=False)
 
 
 def _shap_sintetico() -> list[dict]:
@@ -173,7 +175,7 @@ class ScoringFake(_Registrador):
         fuentes = [{"fuente": f, "estado": "NO_DISPONIBLE" if (degradado and f == "BURO") else "OK", "latencia_ms": 0,
                     "hash_datos": None} for f in ("BURO", "SERVICIOS_PUBLICOS", "BILLETERAS", "ECOMMERCE")]
         return normalizar_evaluacion({**esperado, "evaluacion_id": nuevo_id("EVA"), "modelo_version": "v1",
-                                      "fuentes": fuentes, "calculado_en": ahora_iso()})
+                                      "fuentes": fuentes, "calculado_en": ahora_iso()}, validar_contrato=False)
 
 
 # =================================================================================================
