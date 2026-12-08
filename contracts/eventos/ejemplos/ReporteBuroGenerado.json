@@ -1,0 +1,19 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000013",
+  "tipo": "ReporteBuroGenerado",
+  "version": 1,
+  "fuente": "cobranza",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "MODELO-v0",
+  "agregado_id": "MODELO-v0",
+  "region": "region-a",
+  "datos": {
+    "reporte_id": "REP-0a1b2c3d4e5f",
+    "periodo": "2026-12",
+    "total_creditos": 12,
+    "en_mora": 2,
+    "hash_sha256": "fd984bad363e9a30021460091726467b65bb1e88c31752d93c68ade87e4946e4",
+    "acuse_buro": "BURO-ACK-123",
+    "generado_en": "2026-12-08T23:30:00.000Z"
+  }
+}

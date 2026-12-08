@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "CreditoReestructurado.schema.json",
+  "title": "CreditoReestructurado (datos)",
+  "x-fuente": "cobranza",
+  "type": "object",
+  "properties": {
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "plazo_anterior": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "plazo_nuevo": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tasa_anterior": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tasa_nueva": {
+      "type": "number",
+      "minimum": 0
+    },
+    "saldo_reestructurado_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "motivo": {
+      "type": "string"
+    },
+    "reestructurado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "credito_id",
+    "plazo_anterior",
+    "plazo_nuevo",
+    "tasa_anterior",
+    "tasa_nueva",
+    "saldo_reestructurado_usd",
+    "motivo",
+    "reestructurado_en"
+  ],
+  "additionalProperties": false
+}

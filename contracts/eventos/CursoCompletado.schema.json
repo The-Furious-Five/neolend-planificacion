@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "CursoCompletado.schema.json",
+  "title": "CursoCompletado (datos)",
+  "x-fuente": "educacion",
+  "type": "object",
+  "properties": {
+    "documento_numero": {
+      "type": "string",
+      "pattern": "^\\d{6,12}$"
+    },
+    "curso_id": {
+      "type": "string",
+      "pattern": "^CUR-\\d{3}$"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "puntos_obtenidos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nivel_alcanzado": {
+      "type": "string",
+      "enum": [
+        "BRONCE",
+        "PLATA",
+        "ORO"
+      ]
+    },
+    "cursos_completados_total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bonificacion_tasa_pp": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.3
+    },
+    "completado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "documento_numero",
+    "curso_id",
+    "titulo",
+    "puntos_obtenidos",
+    "nivel_alcanzado",
+    "cursos_completados_total",
+    "bonificacion_tasa_pp",
+    "completado_en"
+  ],
+  "additionalProperties": false
+}

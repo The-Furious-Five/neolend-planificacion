@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "inversionistas.metricas.respuesta.json",
+  "type": "object",
+  "properties": {
+    "actualizado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "cartera_vigente_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "creditos_activos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "creditos_desembolsados": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tir_proyectada_anual": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tir_ajustada_mora_anual": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "morosidad": {
+      "type": "object",
+      "properties": {
+        "par30_global": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "por_segmento": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "par30_global",
+        "por_segmento"
+      ],
+      "additionalProperties": false
+    },
+    "flujo_caja_proyectado": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mes": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "monto_usd": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "mes",
+          "monto_usd"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "exposicion": {
+      "type": "object",
+      "properties": {
+        "por_banda": {
+          "type": "object"
+        },
+        "perdida_esperada_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "concentracion_top10": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "por_banda",
+        "perdida_esperada_usd",
+        "concentracion_top10"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "actualizado_en",
+    "cartera_vigente_usd",
+    "creditos_activos",
+    "creditos_desembolsados",
+    "tir_proyectada_anual",
+    "tir_ajustada_mora_anual",
+    "morosidad",
+    "flujo_caja_proyectado",
+    "exposicion"
+  ],
+  "additionalProperties": true
+}

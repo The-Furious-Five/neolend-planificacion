@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scoring.evaluacion.solicitud.json",
+  "type": "object",
+  "properties": {
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "documento_numero": {
+      "type": "string",
+      "pattern": "^\\d{6,12}$"
+    },
+    "monto_usd": {
+      "type": "number",
+      "minimum": 50,
+      "maximum": 5000
+    },
+    "plazo_meses": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+    }
+  },
+  "required": [
+    "solicitud_id",
+    "documento_numero",
+    "monto_usd",
+    "plazo_meses"
+  ],
+  "additionalProperties": false
+}

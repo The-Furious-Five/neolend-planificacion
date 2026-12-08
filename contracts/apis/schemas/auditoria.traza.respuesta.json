@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "auditoria.traza.respuesta.json",
+  "type": "object",
+  "properties": {
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "registros": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "minItems": 1
+    },
+    "dictamen": {
+      "type": "object",
+      "properties": {
+        "variables_entrada": {
+          "type": "object"
+        },
+        "pesos_modelo": {
+          "type": "object"
+        },
+        "modelo_version": {
+          "type": "string"
+        },
+        "decision_final": {
+          "type": "string"
+        },
+        "firma_scoring_valida": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "variables_entrada",
+        "pesos_modelo",
+        "modelo_version",
+        "decision_final",
+        "firma_scoring_valida"
+      ],
+      "additionalProperties": true
+    },
+    "cadena_valida": {
+      "type": "boolean"
+    },
+    "firma_paquete": {
+      "type": "object",
+      "properties": {
+        "algoritmo": {
+          "type": "string",
+          "enum": [
+            "Ed25519"
+          ]
+        },
+        "clave_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "firma_b64": {
+          "type": "string",
+          "minLength": 10
+        }
+      },
+      "required": [
+        "algoritmo",
+        "clave_id",
+        "hash_sha256",
+        "firma_b64"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "solicitud_id",
+    "registros",
+    "dictamen",
+    "cadena_valida",
+    "firma_paquete"
+  ],
+  "additionalProperties": true
+}

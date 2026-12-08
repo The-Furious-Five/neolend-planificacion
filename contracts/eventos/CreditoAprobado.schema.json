@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "CreditoAprobado.schema.json",
+  "title": "CreditoAprobado (datos)",
+  "x-fuente": "solicitudes",
+  "type": "object",
+  "properties": {
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "solicitante": {
+      "type": "object",
+      "properties": {
+        "documento_numero": {
+          "type": "string",
+          "pattern": "^\\d{6,12}$"
+        },
+        "nombre_completo": {
+          "type": "string"
+        },
+        "telefono": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "segmento": {
+          "type": "object",
+          "properties": {
+            "genero": {
+              "type": "string",
+              "enum": [
+                "F",
+                "M",
+                "X"
+              ]
+            },
+            "rango_edad": {
+              "type": "string",
+              "enum": [
+                "18-25",
+                "26-35",
+                "36-50",
+                "51+"
+              ]
+            },
+            "zona": {
+              "type": "string",
+              "enum": [
+                "URBANA",
+                "PERIURBANA",
+                "RURAL"
+              ]
+            }
+          },
+          "required": [
+            "genero",
+            "rango_edad",
+            "zona"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "documento_numero",
+        "nombre_completo",
+        "telefono",
+        "email",
+        "segmento"
+      ],
+      "additionalProperties": false
+    },
+    "monto_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "plazo_meses": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+    },
+    "tasa_mensual": {
+      "type": "number",
+      "minimum": 0.015,
+      "maximum": 0.1
+    },
+    "cuota_mensual": {
+      "type": "number",
+      "minimum": 0
+    },
+    "banda": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "puntaje": {
+      "type": "integer",
+      "minimum": 300,
+      "maximum": 850
+    },
+    "probabilidad_incumplimiento": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "canal_desembolso": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "BILLETERA",
+            "BANCO",
+            "CORRESPONSAL"
+          ]
+        },
+        "proveedor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cuenta": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "tipo",
+        "proveedor",
+        "cuenta"
+      ],
+      "additionalProperties": false
+    },
+    "tipo_aprobacion": {
+      "type": "string",
+      "enum": [
+        "AUTOMATICA",
+        "MANUAL"
+      ]
+    },
+    "aprobado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "credito_id",
+    "solicitud_id",
+    "solicitante",
+    "monto_usd",
+    "plazo_meses",
+    "tasa_mensual",
+    "cuota_mensual",
+    "banda",
+    "puntaje",
+    "probabilidad_incumplimiento",
+    "canal_desembolso",
+    "tipo_aprobacion",
+    "aprobado_en"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "PagoRegistrado.schema.json",
+  "title": "PagoRegistrado (datos)",
+  "x-fuente": "cobranza",
+  "type": "object",
+  "properties": {
+    "pago_id": {
+      "type": "string",
+      "pattern": "^PAG-[0-9a-f]{12}$"
+    },
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "monto_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "cuotas_cubiertas": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "saldo_pendiente_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "dias_mora_al_pagar": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "canal_pago": {
+      "type": "string",
+      "enum": [
+        "BILLETERA",
+        "BANCO",
+        "CORRESPONSAL",
+        "COMERCIO"
+      ]
+    },
+    "credito_cancelado": {
+      "type": "boolean"
+    },
+    "registrado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "pago_id",
+    "credito_id",
+    "monto_usd",
+    "cuotas_cubiertas",
+    "saldo_pendiente_usd",
+    "dias_mora_al_pagar",
+    "canal_pago",
+    "credito_cancelado",
+    "registrado_en"
+  ],
+  "additionalProperties": false
+}

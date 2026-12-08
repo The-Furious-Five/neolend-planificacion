@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "CuotaVencida.schema.json",
+  "title": "CuotaVencida (datos)",
+  "x-fuente": "cobranza",
+  "type": "object",
+  "properties": {
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "documento_numero": {
+      "type": "string",
+      "pattern": "^\\d{6,12}$"
+    },
+    "cuota_numero": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "monto_vencido_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "dias_mora": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tramo_mora": {
+      "type": "string",
+      "enum": [
+        "1-30",
+        "31-60",
+        "61-90",
+        "90+"
+      ]
+    },
+    "fecha_corte": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "detectada_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "credito_id",
+    "documento_numero",
+    "cuota_numero",
+    "monto_vencido_usd",
+    "dias_mora",
+    "tramo_mora",
+    "fecha_corte",
+    "detectada_en"
+  ],
+  "additionalProperties": false
+}

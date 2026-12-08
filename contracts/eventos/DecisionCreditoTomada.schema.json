@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "DecisionCreditoTomada.schema.json",
+  "title": "DecisionCreditoTomada (datos)",
+  "x-fuente": "solicitudes",
+  "type": "object",
+  "properties": {
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "APROBADA",
+        "RECHAZADA",
+        "EN_REVISION"
+      ]
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "AUTOMATICA",
+        "MANUAL"
+      ]
+    },
+    "motivos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "APROBACION_AUTOMATICA",
+          "FRAUDE_IDENTIDAD",
+          "FRAUDE_SOSPECHOSO",
+          "FRAUDE_NO_DISPONIBLE",
+          "SCORING_NO_DISPONIBLE",
+          "MONTO_SUPERA_LIMITE_AUTOMATICO",
+          "PUNTAJE_INSUFICIENTE",
+          "ZONA_GRIS",
+          "DATOS_DEGRADADOS",
+          "DECISION_ANALISTA"
+        ]
+      },
+      "minItems": 1
+    },
+    "evaluacion_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^EVA-[0-9a-f]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "verificacion_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^VER-[0-9a-f]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "puntaje": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 850
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "banda": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "monto_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "plazo_meses": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24
+    },
+    "tasa_mensual": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "analista_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "politica_version": {
+      "type": "string",
+      "enum": [
+        "POL-2026-12"
+      ]
+    },
+    "decidida_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "segundos_desde_recepcion": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "solicitud_id",
+    "decision",
+    "tipo",
+    "motivos",
+    "evaluacion_id",
+    "verificacion_id",
+    "puntaje",
+    "banda",
+    "monto_usd",
+    "plazo_meses",
+    "tasa_mensual",
+    "analista_id",
+    "politica_version",
+    "decidida_en",
+    "segundos_desde_recepcion"
+  ],
+  "additionalProperties": false
+}

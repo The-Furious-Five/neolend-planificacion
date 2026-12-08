@@ -1,0 +1,387 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ScoreCalculado.schema.json",
+  "title": "ScoreCalculado (datos)",
+  "x-fuente": "scoring",
+  "type": "object",
+  "properties": {
+    "evaluacion_id": {
+      "type": "string",
+      "pattern": "^EVA-[0-9a-f]{12}$"
+    },
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "documento_numero": {
+      "type": "string",
+      "pattern": "^\\d{6,12}$"
+    },
+    "modelo": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^v\\d+$"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "BLUE",
+            "GREEN"
+          ]
+        },
+        "hash_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "intercepto": {
+          "type": "number"
+        },
+        "pesos": {
+          "type": "object",
+          "properties": {
+            "buro_puntaje_norm": {
+              "type": "number"
+            },
+            "sin_historial_buro": {
+              "type": "number"
+            },
+            "buro_moras_12m": {
+              "type": "number"
+            },
+            "servicios_puntualidad": {
+              "type": "number"
+            },
+            "servicios_antiguedad_anios": {
+              "type": "number"
+            },
+            "billetera_ingreso_k": {
+              "type": "number"
+            },
+            "billetera_recargas": {
+              "type": "number"
+            },
+            "ecommerce_compras": {
+              "type": "number"
+            },
+            "ecommerce_devoluciones": {
+              "type": "number"
+            },
+            "carga_cuota_ingreso": {
+              "type": "number"
+            },
+            "cursos_educacion": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "buro_puntaje_norm",
+            "sin_historial_buro",
+            "buro_moras_12m",
+            "servicios_puntualidad",
+            "servicios_antiguedad_anios",
+            "billetera_ingreso_k",
+            "billetera_recargas",
+            "ecommerce_compras",
+            "ecommerce_devoluciones",
+            "carga_cuota_ingreso",
+            "cursos_educacion"
+          ],
+          "additionalProperties": false
+        },
+        "medias_referencia": {
+          "type": "object",
+          "properties": {
+            "buro_puntaje_norm": {
+              "type": "number"
+            },
+            "sin_historial_buro": {
+              "type": "number"
+            },
+            "buro_moras_12m": {
+              "type": "number"
+            },
+            "servicios_puntualidad": {
+              "type": "number"
+            },
+            "servicios_antiguedad_anios": {
+              "type": "number"
+            },
+            "billetera_ingreso_k": {
+              "type": "number"
+            },
+            "billetera_recargas": {
+              "type": "number"
+            },
+            "ecommerce_compras": {
+              "type": "number"
+            },
+            "ecommerce_devoluciones": {
+              "type": "number"
+            },
+            "carga_cuota_ingreso": {
+              "type": "number"
+            },
+            "cursos_educacion": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "buro_puntaje_norm",
+            "sin_historial_buro",
+            "buro_moras_12m",
+            "servicios_puntualidad",
+            "servicios_antiguedad_anios",
+            "billetera_ingreso_k",
+            "billetera_recargas",
+            "ecommerce_compras",
+            "ecommerce_devoluciones",
+            "carga_cuota_ingreso",
+            "cursos_educacion"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "version",
+        "color",
+        "hash_sha256",
+        "intercepto",
+        "pesos",
+        "medias_referencia"
+      ],
+      "additionalProperties": false
+    },
+    "variables_entrada": {
+      "type": "object",
+      "properties": {
+        "buro_puntaje_norm": {
+          "type": "number"
+        },
+        "sin_historial_buro": {
+          "type": "number"
+        },
+        "buro_moras_12m": {
+          "type": "number"
+        },
+        "servicios_puntualidad": {
+          "type": "number"
+        },
+        "servicios_antiguedad_anios": {
+          "type": "number"
+        },
+        "billetera_ingreso_k": {
+          "type": "number"
+        },
+        "billetera_recargas": {
+          "type": "number"
+        },
+        "ecommerce_compras": {
+          "type": "number"
+        },
+        "ecommerce_devoluciones": {
+          "type": "number"
+        },
+        "carga_cuota_ingreso": {
+          "type": "number"
+        },
+        "cursos_educacion": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "buro_puntaje_norm",
+        "sin_historial_buro",
+        "buro_moras_12m",
+        "servicios_puntualidad",
+        "servicios_antiguedad_anios",
+        "billetera_ingreso_k",
+        "billetera_recargas",
+        "ecommerce_compras",
+        "ecommerce_devoluciones",
+        "carga_cuota_ingreso",
+        "cursos_educacion"
+      ],
+      "additionalProperties": false
+    },
+    "fuentes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fuente": {
+            "type": "string",
+            "enum": [
+              "BURO",
+              "SERVICIOS_PUBLICOS",
+              "BILLETERAS",
+              "ECOMMERCE",
+              "EDUCACION"
+            ]
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "CACHE",
+              "CACHE_VENCIDA",
+              "NO_DISPONIBLE"
+            ]
+          },
+          "latencia_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "hash_datos": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "fuente",
+          "estado",
+          "latencia_ms",
+          "hash_datos"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 4
+    },
+    "probabilidad_incumplimiento": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "puntaje": {
+      "type": "integer",
+      "minimum": 300,
+      "maximum": 850
+    },
+    "banda": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "shap_valor_base": {
+      "type": "number"
+    },
+    "explicacion_shap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "variable": {
+            "type": "string",
+            "enum": [
+              "buro_puntaje_norm",
+              "sin_historial_buro",
+              "buro_moras_12m",
+              "servicios_puntualidad",
+              "servicios_antiguedad_anios",
+              "billetera_ingreso_k",
+              "billetera_recargas",
+              "ecommerce_compras",
+              "ecommerce_devoluciones",
+              "carga_cuota_ingreso",
+              "cursos_educacion"
+            ]
+          },
+          "valor": {
+            "type": "number"
+          },
+          "contribucion": {
+            "type": "number"
+          },
+          "efecto": {
+            "type": "string",
+            "enum": [
+              "AUMENTA_RIESGO",
+              "REDUCE_RIESGO"
+            ]
+          }
+        },
+        "required": [
+          "variable",
+          "valor",
+          "contribucion",
+          "efecto"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 11,
+      "maxItems": 11
+    },
+    "datos_degradados": {
+      "type": "boolean"
+    },
+    "duracion_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "calculado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "firma": {
+      "type": "object",
+      "properties": {
+        "algoritmo": {
+          "type": "string",
+          "enum": [
+            "Ed25519"
+          ]
+        },
+        "clave_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hash_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "firma_b64": {
+          "type": "string",
+          "minLength": 10
+        }
+      },
+      "required": [
+        "algoritmo",
+        "clave_id",
+        "hash_sha256",
+        "firma_b64"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "evaluacion_id",
+    "solicitud_id",
+    "documento_numero",
+    "modelo",
+    "variables_entrada",
+    "fuentes",
+    "probabilidad_incumplimiento",
+    "puntaje",
+    "banda",
+    "shap_valor_base",
+    "explicacion_shap",
+    "datos_degradados",
+    "duracion_ms",
+    "calculado_en",
+    "firma"
+  ],
+  "additionalProperties": false
+}

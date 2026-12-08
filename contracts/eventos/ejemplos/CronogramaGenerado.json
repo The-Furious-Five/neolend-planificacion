@@ -1,0 +1,70 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000007",
+  "tipo": "CronogramaGenerado",
+  "version": 1,
+  "fuente": "cobranza",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "SOL-0a1b2c3d4e5f",
+  "agregado_id": "SOL-0a1b2c3d4e5f",
+  "region": "region-a",
+  "datos": {
+    "credito_id": "CRE-0a1b2c3d4e5f",
+    "solicitud_id": "SOL-0a1b2c3d4e5f",
+    "documento_numero": "10000001",
+    "monto_usd": 300.0,
+    "tasa_mensual": 0.02,
+    "plazo_meses": 6,
+    "motivo": "DESEMBOLSO",
+    "cuotas": [
+      {
+        "numero": 1,
+        "vence_en": "2027-01-07",
+        "capital": 47.56,
+        "interes": 6.0,
+        "cuota": 53.56,
+        "saldo_despues": 252.44
+      },
+      {
+        "numero": 2,
+        "vence_en": "2027-02-06",
+        "capital": 48.51,
+        "interes": 5.05,
+        "cuota": 53.56,
+        "saldo_despues": 203.93
+      },
+      {
+        "numero": 3,
+        "vence_en": "2027-03-08",
+        "capital": 49.48,
+        "interes": 4.08,
+        "cuota": 53.56,
+        "saldo_despues": 154.45
+      },
+      {
+        "numero": 4,
+        "vence_en": "2027-04-07",
+        "capital": 50.47,
+        "interes": 3.09,
+        "cuota": 53.56,
+        "saldo_despues": 103.98
+      },
+      {
+        "numero": 5,
+        "vence_en": "2027-05-07",
+        "capital": 51.48,
+        "interes": 2.08,
+        "cuota": 53.56,
+        "saldo_despues": 52.5
+      },
+      {
+        "numero": 6,
+        "vence_en": "2027-06-06",
+        "capital": 52.5,
+        "interes": 1.05,
+        "cuota": 53.55,
+        "saldo_despues": 0.0
+      }
+    ],
+    "generado_en": "2026-12-08T23:30:00.000Z"
+  }
+}

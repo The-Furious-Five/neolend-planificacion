@@ -1,0 +1,533 @@
+{
+  "descripcion": "Personas de prueba deterministas. NO modificar (contrato).",
+  "personas": [
+    {
+      "alias": "ANA",
+      "documento_numero": "10000001",
+      "nombre_completo": "Ana Quispe Mamani",
+      "fecha_nacimiento": "1994-03-12",
+      "telefono": "+59170000001",
+      "email": "ana@example.com",
+      "segmento": {
+        "genero": "F",
+        "rango_edad": "26-35",
+        "zona": "URBANA"
+      },
+      "solicitud_demo": {
+        "monto_usd": 300.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000001"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": true,
+          "puntaje": 720,
+          "moras_12m": 0,
+          "deuda_total_usd": 350.0,
+          "comportamiento": "NORMAL"
+        },
+        "servicios_publicos": {
+          "meses_historial": 24,
+          "pagos_12m": 36,
+          "pagos_puntuales_12m": 35,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 900.0,
+          "recargas_moviles_mes": 6,
+          "transacciones_mes": 40,
+          "antiguedad_meses": 30
+        },
+        "ecommerce": {
+          "compras_12m": 15,
+          "monto_promedio_usd": 25.0,
+          "devoluciones_ratio": 0.05,
+          "antiguedad_cuenta_meses": 28
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            0.051133,
+            0.667764,
+            -0.171439,
+            0.073451,
+            0.464928,
+            0.167281,
+            0.51052,
+            0.109176
+          ],
+          "legible": true
+        }
+      }
+    },
+    {
+      "alias": "BRUNO",
+      "documento_numero": "10000002",
+      "nombre_completo": "Bruno Mamani Choque",
+      "fecha_nacimiento": "1989-07-01",
+      "telefono": "+59170000002",
+      "email": "bruno@example.com",
+      "segmento": {
+        "genero": "M",
+        "rango_edad": "36-50",
+        "zona": "PERIURBANA"
+      },
+      "solicitud_demo": {
+        "monto_usd": 400.0,
+        "plazo_meses": 12,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_B",
+          "cuenta": "70000002"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": true,
+          "puntaje": 480,
+          "moras_12m": 4,
+          "deuda_total_usd": 2100.0,
+          "comportamiento": "NORMAL"
+        },
+        "servicios_publicos": {
+          "meses_historial": 12,
+          "pagos_12m": 30,
+          "pagos_puntuales_12m": 18,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 300.0,
+          "recargas_moviles_mes": 2,
+          "transacciones_mes": 10,
+          "antiguedad_meses": 8
+        },
+        "ecommerce": {
+          "compras_12m": 2,
+          "monto_promedio_usd": 15.0,
+          "devoluciones_ratio": 0.4,
+          "antiguedad_cuenta_meses": 5
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            0.21019,
+            -0.20939,
+            -0.201104,
+            -0.450006,
+            -0.360977,
+            0.676427,
+            0.229323,
+            0.169056
+          ],
+          "legible": true
+        }
+      }
+    },
+    {
+      "alias": "CARLA",
+      "documento_numero": "10000003",
+      "nombre_completo": "Carla Rojas Vargas",
+      "fecha_nacimiento": "1985-11-23",
+      "telefono": "+59170000003",
+      "email": "carla@example.com",
+      "segmento": {
+        "genero": "F",
+        "rango_edad": "36-50",
+        "zona": "URBANA"
+      },
+      "solicitud_demo": {
+        "monto_usd": 1500.0,
+        "plazo_meses": 12,
+        "canal_desembolso": {
+          "tipo": "BANCO",
+          "proveedor": "BANCO_UNION",
+          "cuenta": "CTA-100-10000003"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": true,
+          "puntaje": 700,
+          "moras_12m": 0,
+          "deuda_total_usd": 800.0,
+          "comportamiento": "NORMAL"
+        },
+        "servicios_publicos": {
+          "meses_historial": 36,
+          "pagos_12m": 36,
+          "pagos_puntuales_12m": 36,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 1500.0,
+          "recargas_moviles_mes": 8,
+          "transacciones_mes": 60,
+          "antiguedad_meses": 48
+        },
+        "ecommerce": {
+          "compras_12m": 20,
+          "monto_promedio_usd": 40.0,
+          "devoluciones_ratio": 0.02,
+          "antiguedad_cuenta_meses": 40
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            -0.429953,
+            0.29956,
+            -0.440068,
+            -0.1576,
+            0.640003,
+            0.183036,
+            0.074456,
+            0.241365
+          ],
+          "legible": true
+        }
+      }
+    },
+    {
+      "alias": "DIEGO",
+      "documento_numero": "10000004",
+      "nombre_completo": "Diego Flores Lima",
+      "fecha_nacimiento": "1992-05-30",
+      "telefono": "+59170000004",
+      "email": "diego@example.com",
+      "segmento": {
+        "genero": "M",
+        "rango_edad": "26-35",
+        "zona": "URBANA"
+      },
+      "solicitud_demo": {
+        "monto_usd": 300.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000004"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": true,
+          "puntaje": 690,
+          "moras_12m": 0,
+          "deuda_total_usd": 300.0,
+          "comportamiento": "NORMAL"
+        },
+        "servicios_publicos": {
+          "meses_historial": 24,
+          "pagos_12m": 36,
+          "pagos_puntuales_12m": 34,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 800.0,
+          "recargas_moviles_mes": 5,
+          "transacciones_mes": 35,
+          "antiguedad_meses": 24
+        },
+        "ecommerce": {
+          "compras_12m": 10,
+          "monto_promedio_usd": 30.0,
+          "devoluciones_ratio": 0.05,
+          "antiguedad_cuenta_meses": 20
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            0.157482,
+            -0.536499,
+            -0.254104,
+            -0.312633,
+            0.267094,
+            0.199582,
+            0.442966,
+            -0.466551
+          ],
+          "legible": true
+        }
+      }
+    },
+    {
+      "alias": "ELENA",
+      "documento_numero": "10000005",
+      "nombre_completo": "Elena Choque Apaza",
+      "fecha_nacimiento": "2001-09-14",
+      "telefono": "+59170000005",
+      "email": "elena@example.com",
+      "segmento": {
+        "genero": "F",
+        "rango_edad": "18-25",
+        "zona": "RURAL"
+      },
+      "solicitud_demo": {
+        "monto_usd": 250.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "CORRESPONSAL",
+          "proveedor": "CORRESPONSAL_RED_1",
+          "cuenta": "70000005"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": false,
+          "puntaje": null,
+          "moras_12m": 0,
+          "deuda_total_usd": 0.0,
+          "comportamiento": "NORMAL"
+        },
+        "servicios_publicos": {
+          "meses_historial": 36,
+          "pagos_12m": 36,
+          "pagos_puntuales_12m": 36,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 700.0,
+          "recargas_moviles_mes": 8,
+          "transacciones_mes": 30,
+          "antiguedad_meses": 36
+        },
+        "ecommerce": {
+          "compras_12m": 10,
+          "monto_promedio_usd": 20.0,
+          "devoluciones_ratio": 0.0,
+          "antiguedad_cuenta_meses": 24
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            0.371053,
+            0.298702,
+            -0.293239,
+            -0.506387,
+            -0.199727,
+            -0.251364,
+            -0.31279,
+            0.479341
+          ],
+          "legible": true
+        }
+      }
+    },
+    {
+      "alias": "FABIO",
+      "documento_numero": "10000006",
+      "nombre_completo": "Fabio Vargas Rojas",
+      "fecha_nacimiento": "1979-02-08",
+      "telefono": "+59170000006",
+      "email": "fabio@example.com",
+      "segmento": {
+        "genero": "M",
+        "rango_edad": "36-50",
+        "zona": "PERIURBANA"
+      },
+      "solicitud_demo": {
+        "monto_usd": 450.0,
+        "plazo_meses": 9,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_B",
+          "cuenta": "70000006"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": true,
+          "puntaje": 600,
+          "moras_12m": 1,
+          "deuda_total_usd": 900.0,
+          "comportamiento": "NORMAL"
+        },
+        "servicios_publicos": {
+          "meses_historial": 18,
+          "pagos_12m": 36,
+          "pagos_puntuales_12m": 28,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 450.0,
+          "recargas_moviles_mes": 4,
+          "transacciones_mes": 20,
+          "antiguedad_meses": 14
+        },
+        "ecommerce": {
+          "compras_12m": 5,
+          "monto_promedio_usd": 18.0,
+          "devoluciones_ratio": 0.15,
+          "antiguedad_cuenta_meses": 10
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            0.53011,
+            -0.261024,
+            0.218934,
+            -0.147001,
+            0.583886,
+            -0.057957,
+            -0.331164,
+            -0.356872
+          ],
+          "legible": true
+        }
+      }
+    },
+    {
+      "alias": "GABRIELA",
+      "documento_numero": "10000007",
+      "nombre_completo": "Gabriela Torrez Cruz",
+      "fecha_nacimiento": "1997-12-03",
+      "telefono": "+59170000007",
+      "email": "gabriela@example.com",
+      "segmento": {
+        "genero": "F",
+        "rango_edad": "26-35",
+        "zona": "URBANA"
+      },
+      "solicitud_demo": {
+        "monto_usd": 200.0,
+        "plazo_meses": 3,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000007"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": true,
+          "puntaje": 700,
+          "moras_12m": 0,
+          "deuda_total_usd": 200.0,
+          "comportamiento": "FALLA"
+        },
+        "servicios_publicos": {
+          "meses_historial": 24,
+          "pagos_12m": 36,
+          "pagos_puntuales_12m": 31,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 500.0,
+          "recargas_moviles_mes": 4,
+          "transacciones_mes": 25,
+          "antiguedad_meses": 20
+        },
+        "ecommerce": {
+          "compras_12m": 8,
+          "monto_promedio_usd": 22.0,
+          "devoluciones_ratio": 0.05,
+          "antiguedad_cuenta_meses": 15
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            0.08186,
+            -0.316482,
+            0.11283,
+            0.530661,
+            -0.134191,
+            -0.374402,
+            0.663672,
+            0.012707
+          ],
+          "legible": true
+        }
+      }
+    },
+    {
+      "alias": "HUGO",
+      "documento_numero": "10000008",
+      "nombre_completo": "Hugo Condori Ticona",
+      "fecha_nacimiento": "1968-08-19",
+      "telefono": "+59170000008",
+      "email": "hugo@example.com",
+      "segmento": {
+        "genero": "M",
+        "rango_edad": "51+",
+        "zona": "RURAL"
+      },
+      "solicitud_demo": {
+        "monto_usd": 300.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000008"
+        }
+      },
+      "externo": {
+        "buro": {
+          "encontrado": true,
+          "puntaje": 710,
+          "moras_12m": 0,
+          "deuda_total_usd": 250.0,
+          "comportamiento": "NORMAL"
+        },
+        "servicios_publicos": {
+          "meses_historial": 30,
+          "pagos_12m": 36,
+          "pagos_puntuales_12m": 35,
+          "servicios": [
+            "LUZ",
+            "AGUA",
+            "TELEFONIA_MOVIL"
+          ]
+        },
+        "billetera": {
+          "ingreso_mensual_promedio_usd": 850.0,
+          "recargas_moviles_mes": 6,
+          "transacciones_mes": 38,
+          "antiguedad_meses": 40
+        },
+        "ecommerce": {
+          "compras_12m": 12,
+          "monto_promedio_usd": 28.0,
+          "devoluciones_ratio": 0.03,
+          "antiguedad_cuenta_meses": 30
+        },
+        "identidad": {
+          "plantilla_biometrica": [
+            0.151969,
+            -0.594144,
+            -0.515666,
+            -0.202878,
+            -0.33331,
+            -0.272715,
+            0.321365,
+            0.167582
+          ],
+          "legible": true
+        }
+      }
+    }
+  ]
+}

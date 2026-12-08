@@ -1,0 +1,18 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000015",
+  "tipo": "BonificacionTasaAplicada",
+  "version": 1,
+  "fuente": "cobranza",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "CRE-0a1b2c3d4e5f",
+  "agregado_id": "CRE-0a1b2c3d4e5f",
+  "region": "region-a",
+  "datos": {
+    "credito_id": "CRE-0a1b2c3d4e5f",
+    "documento_numero": "10000001",
+    "tasa_anterior": 0.02,
+    "tasa_nueva": 0.019,
+    "curso_id": "CUR-001",
+    "aplicada_en": "2026-12-08T23:30:00.000Z"
+  }
+}

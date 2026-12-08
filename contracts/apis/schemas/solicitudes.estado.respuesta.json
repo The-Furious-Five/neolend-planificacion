@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "solicitudes.estado.respuesta.json",
+  "type": "object",
+  "properties": {
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "RECIBIDA",
+        "EN_EVALUACION",
+        "APROBADA",
+        "RECHAZADA",
+        "EN_REVISION",
+        "DESEMBOLSADA",
+        "DESEMBOLSO_FALLIDO"
+      ]
+    },
+    "documento_numero": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{6,12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "monto_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "plazo_meses": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "decision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "APROBADA",
+            "RECHAZADA",
+            "EN_REVISION"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tipo_decision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "AUTOMATICA",
+            "MANUAL"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "motivos": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "APROBACION_AUTOMATICA",
+          "FRAUDE_IDENTIDAD",
+          "FRAUDE_SOSPECHOSO",
+          "FRAUDE_NO_DISPONIBLE",
+          "SCORING_NO_DISPONIBLE",
+          "MONTO_SUPERA_LIMITE_AUTOMATICO",
+          "PUNTAJE_INSUFICIENTE",
+          "ZONA_GRIS",
+          "DATOS_DEGRADADOS",
+          "DECISION_ANALISTA"
+        ]
+      }
+    },
+    "puntaje": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "banda": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tasa_mensual": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "cuota_mensual": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "credito_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^CRE-[0-9a-f]{12}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "segundos_hasta_decision": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "solicitud_id",
+    "estado",
+    "monto_usd",
+    "plazo_meses",
+    "decision",
+    "motivos",
+    "version"
+  ],
+  "additionalProperties": true
+}

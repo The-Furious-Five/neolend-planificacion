@@ -1,0 +1,130 @@
+{
+  "descripcion": "Catálogo de cursos (contrato para educacion y E2E). respuestas_correctas: índice de la opción correcta por pregunta.",
+  "cursos": [
+    {
+      "curso_id": "CUR-001",
+      "titulo": "Presupuesto personal",
+      "lecciones": [
+        "Ingresos y gastos",
+        "Regla 50/30/20",
+        "Fondo de emergencia"
+      ],
+      "preguntas": [
+        {
+          "texto": "¿Qué porcentaje sugiere la regla 50/30/20 para ahorro?",
+          "opciones": [
+            "50%",
+            "30%",
+            "20%"
+          ],
+          "correcta": 2
+        },
+        {
+          "texto": "Un fondo de emergencia debería cubrir...",
+          "opciones": [
+            "1 semana",
+            "3 a 6 meses",
+            "10 años"
+          ],
+          "correcta": 1
+        },
+        {
+          "texto": "Registrar gastos sirve para...",
+          "opciones": [
+            "Controlar el presupuesto",
+            "Pagar más intereses",
+            "Nada"
+          ],
+          "correcta": 0
+        }
+      ],
+      "puntos_por_leccion": 10,
+      "puntos_por_aprobar": 50
+    },
+    {
+      "curso_id": "CUR-002",
+      "titulo": "Crédito responsable",
+      "lecciones": [
+        "Qué es la tasa de interés",
+        "Cuota y plazo",
+        "Historial crediticio"
+      ],
+      "preguntas": [
+        {
+          "texto": "Pagar a tiempo...",
+          "opciones": [
+            "Mejora tu historial",
+            "Empeora tu historial",
+            "No importa"
+          ],
+          "correcta": 0
+        },
+        {
+          "texto": "A mayor plazo, el interés total...",
+          "opciones": [
+            "Baja",
+            "Sube",
+            "Es igual"
+          ],
+          "correcta": 1
+        },
+        {
+          "texto": "La cuota no debería superar...",
+          "opciones": [
+            "El 30-40% del ingreso",
+            "El 90% del ingreso",
+            "Nada"
+          ],
+          "correcta": 0
+        }
+      ],
+      "puntos_por_leccion": 10,
+      "puntos_por_aprobar": 50
+    },
+    {
+      "curso_id": "CUR-003",
+      "titulo": "Ahorro digital y seguridad",
+      "lecciones": [
+        "Billeteras digitales",
+        "Fraudes comunes",
+        "Contraseñas seguras"
+      ],
+      "preguntas": [
+        {
+          "texto": "¿Compartirías tu PIN por WhatsApp?",
+          "opciones": [
+            "Sí",
+            "Nunca"
+          ],
+          "correcta": 1
+        },
+        {
+          "texto": "Un mensaje urgente pidiendo datos es probablemente...",
+          "opciones": [
+            "Fraude",
+            "Un premio"
+          ],
+          "correcta": 0
+        },
+        {
+          "texto": "Activar doble factor...",
+          "opciones": [
+            "Aumenta la seguridad",
+            "La reduce"
+          ],
+          "correcta": 0
+        }
+      ],
+      "puntos_por_leccion": 10,
+      "puntos_por_aprobar": 50
+    }
+  ],
+  "nota_minima_aprobacion": 0.7,
+  "niveles": {
+    "BRONCE": 0,
+    "PLATA": 150,
+    "ORO": 300
+  },
+  "bonificacion_tasa_pp_por_curso": 0.1,
+  "max_cursos_con_beneficio": 3
+}

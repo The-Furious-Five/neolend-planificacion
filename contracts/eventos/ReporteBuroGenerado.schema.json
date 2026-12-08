@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ReporteBuroGenerado.schema.json",
+  "title": "ReporteBuroGenerado (datos)",
+  "x-fuente": "cobranza",
+  "type": "object",
+  "properties": {
+    "reporte_id": {
+      "type": "string",
+      "pattern": "^REP-[0-9a-f]{12}$"
+    },
+    "periodo": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "total_creditos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "en_mora": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "hash_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "acuse_buro": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "generado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "reporte_id",
+    "periodo",
+    "total_creditos",
+    "en_mora",
+    "hash_sha256",
+    "acuse_buro",
+    "generado_en"
+  ],
+  "additionalProperties": false
+}

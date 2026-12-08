@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ModeloActivado.schema.json",
+  "title": "ModeloActivado (datos)",
+  "x-fuente": "scoring",
+  "type": "object",
+  "properties": {
+    "modelo_version": {
+      "type": "string",
+      "pattern": "^v\\d+$"
+    },
+    "color": {
+      "type": "string",
+      "enum": [
+        "BLUE",
+        "GREEN"
+      ]
+    },
+    "version_anterior": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^v\\d+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "motivo": {
+      "type": "string"
+    },
+    "activado_por": {
+      "type": "string"
+    },
+    "hash_modelo_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "activado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "modelo_version",
+    "color",
+    "version_anterior",
+    "motivo",
+    "activado_por",
+    "hash_modelo_sha256",
+    "activado_en"
+  ],
+  "additionalProperties": false
+}

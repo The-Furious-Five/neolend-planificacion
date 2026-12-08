@@ -1,0 +1,167 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000002",
+  "tipo": "ScoreCalculado",
+  "version": 1,
+  "fuente": "scoring",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "SOL-0a1b2c3d4e5f",
+  "agregado_id": "SOL-0a1b2c3d4e5f",
+  "region": "region-a",
+  "datos": {
+    "evaluacion_id": "EVA-0a1b2c3d4e5f",
+    "solicitud_id": "SOL-0a1b2c3d4e5f",
+    "documento_numero": "10000001",
+    "modelo": {
+      "version": "v1",
+      "color": "BLUE",
+      "hash_sha256": "c22baa2074ac05d15a79e48b43a20a75e457e73facda4882fdb37d54bd52fbdd",
+      "intercepto": 2.81,
+      "pesos": {
+        "buro_puntaje_norm": -2.5,
+        "sin_historial_buro": 0.3,
+        "buro_moras_12m": 0.35,
+        "servicios_puntualidad": -2.0,
+        "servicios_antiguedad_anios": -0.15,
+        "billetera_ingreso_k": -0.6,
+        "billetera_recargas": -0.3,
+        "ecommerce_compras": -0.15,
+        "ecommerce_devoluciones": 1.2,
+        "carga_cuota_ingreso": 1.5,
+        "cursos_educacion": 0.0
+      },
+      "medias_referencia": {
+        "buro_puntaje_norm": 0.55,
+        "sin_historial_buro": 0.4,
+        "buro_moras_12m": 1.0,
+        "servicios_puntualidad": 0.8,
+        "servicios_antiguedad_anios": 2.0,
+        "billetera_ingreso_k": 0.6,
+        "billetera_recargas": 0.5,
+        "ecommerce_compras": 0.8,
+        "ecommerce_devoluciones": 0.1,
+        "carga_cuota_ingreso": 0.15,
+        "cursos_educacion": 0.3
+      }
+    },
+    "variables_entrada": {
+      "buro_puntaje_norm": 0.7636,
+      "sin_historial_buro": 0.0,
+      "buro_moras_12m": 0.0,
+      "servicios_puntualidad": 0.9722,
+      "servicios_antiguedad_anios": 2.0,
+      "billetera_ingreso_k": 0.9,
+      "billetera_recargas": 0.6,
+      "ecommerce_compras": 1.5,
+      "ecommerce_devoluciones": 0.05,
+      "carga_cuota_ingreso": 0.0615,
+      "cursos_educacion": 0.0
+    },
+    "fuentes": [
+      {
+        "fuente": "BURO",
+        "estado": "OK",
+        "latencia_ms": 120,
+        "hash_datos": "e297d0e87da8e3e7b2ea120c964215cdf2690817c7a13c330cfa2fda683744af"
+      },
+      {
+        "fuente": "SERVICIOS_PUBLICOS",
+        "estado": "OK",
+        "latencia_ms": 40,
+        "hash_datos": "fb7fea786df95252626412b84ae2c22793915a00f63d252e353f41d87a296c41"
+      },
+      {
+        "fuente": "BILLETERAS",
+        "estado": "OK",
+        "latencia_ms": 35,
+        "hash_datos": "c96b30a48ad92157522b6bcf8e1e486507cbe04db4a8a370328c77d3681e9b27"
+      },
+      {
+        "fuente": "ECOMMERCE",
+        "estado": "OK",
+        "latencia_ms": 38,
+        "hash_datos": "878458c2caed0ae5ecf93b2844930de877a409fb1edae13463ee054b3d297d72"
+      }
+    ],
+    "probabilidad_incumplimiento": 0.1056,
+    "puntaje": 792,
+    "banda": "A",
+    "shap_valor_base": -0.28,
+    "explicacion_shap": [
+      {
+        "variable": "buro_puntaje_norm",
+        "valor": 0.7636,
+        "contribucion": -0.5341,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "buro_moras_12m",
+        "valor": 0.0,
+        "contribucion": -0.35,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "servicios_puntualidad",
+        "valor": 0.9722,
+        "contribucion": -0.3444,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "billetera_ingreso_k",
+        "valor": 0.9,
+        "contribucion": -0.18,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "carga_cuota_ingreso",
+        "valor": 0.0615,
+        "contribucion": -0.1327,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "sin_historial_buro",
+        "valor": 0.0,
+        "contribucion": -0.12,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "ecommerce_compras",
+        "valor": 1.5,
+        "contribucion": -0.105,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "ecommerce_devoluciones",
+        "valor": 0.05,
+        "contribucion": -0.06,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "billetera_recargas",
+        "valor": 0.6,
+        "contribucion": -0.03,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "cursos_educacion",
+        "valor": 0.0,
+        "contribucion": -0.0,
+        "efecto": "REDUCE_RIESGO"
+      },
+      {
+        "variable": "servicios_antiguedad_anios",
+        "valor": 2.0,
+        "contribucion": -0.0,
+        "efecto": "REDUCE_RIESGO"
+      }
+    ],
+    "datos_degradados": false,
+    "duracion_ms": 180,
+    "calculado_en": "2026-12-08T23:30:00.000Z",
+    "firma": {
+      "algoritmo": "Ed25519",
+      "clave_id": "scoring-prueba-1",
+      "hash_sha256": "c986f70c0851b7df54de1c4d8ebfaa867fed2e6a822801658e02e984fc84d3e1",
+      "firma_b64": "BbuWGke//NYQ+b8iGjEYJwP5UMxiSOp+s75PCG8D0fBCqAbDYpyQEYuKDD2M+/XFwChHKUEeUfdMFcQFZSc2Cw=="
+    }
+  }
+}

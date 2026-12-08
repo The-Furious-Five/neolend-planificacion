@@ -1,0 +1,5 @@
+---
+description: Reglas del equipo NeoLend
+alwaysApply: true
+---
+Sigue las reglas de AGENTS.md en la raíz del repositorio. Después lee docs/equipo/<NOMBRE>.md y la SPEC.md del servicio asignado.

@@ -1,0 +1,19 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000016",
+  "tipo": "ModeloActivado",
+  "version": 1,
+  "fuente": "scoring",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "MODELO-v2",
+  "agregado_id": "MODELO-v2",
+  "region": "region-a",
+  "datos": {
+    "modelo_version": "v2",
+    "color": "GREEN",
+    "version_anterior": "v1",
+    "motivo": "Despliegue blue/green",
+    "activado_por": "nicole",
+    "hash_modelo_sha256": "83a84a87b20e30d06b0abc7dbe7291363ee7855b875792922de214b9a640f73e",
+    "activado_en": "2026-12-08T23:30:00.000Z"
+  }
+}

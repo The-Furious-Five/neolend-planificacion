@@ -1,0 +1,23 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000005",
+  "tipo": "DesembolsoRealizado",
+  "version": 1,
+  "fuente": "desembolsos",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "SOL-0a1b2c3d4e5f",
+  "agregado_id": "SOL-0a1b2c3d4e5f",
+  "region": "region-a",
+  "datos": {
+    "desembolso_id": "DES-0a1b2c3d4e5f",
+    "credito_id": "CRE-0a1b2c3d4e5f",
+    "solicitud_id": "SOL-0a1b2c3d4e5f",
+    "canal": "BILLETERA",
+    "proveedor": "BILLETERA_A",
+    "monto_usd": 300.0,
+    "referencia_externa": "BIL-778899",
+    "codigo_retiro": null,
+    "intentos": 1,
+    "uso_canal_respaldo": false,
+    "realizado_en": "2026-12-08T23:30:00.000Z"
+  }
+}

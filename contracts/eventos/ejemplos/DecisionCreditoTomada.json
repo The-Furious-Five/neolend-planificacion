@@ -1,0 +1,29 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000003",
+  "tipo": "DecisionCreditoTomada",
+  "version": 1,
+  "fuente": "solicitudes",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "SOL-0a1b2c3d4e5f",
+  "agregado_id": "SOL-0a1b2c3d4e5f",
+  "region": "region-a",
+  "datos": {
+    "solicitud_id": "SOL-0a1b2c3d4e5f",
+    "decision": "APROBADA",
+    "tipo": "AUTOMATICA",
+    "motivos": [
+      "APROBACION_AUTOMATICA"
+    ],
+    "evaluacion_id": "EVA-0a1b2c3d4e5f",
+    "verificacion_id": "VER-0a1b2c3d4e5f",
+    "puntaje": 792,
+    "banda": "A",
+    "monto_usd": 300.0,
+    "plazo_meses": 6,
+    "tasa_mensual": 0.02,
+    "analista_id": null,
+    "politica_version": "POL-2026-12",
+    "decidida_en": "2026-12-08T23:30:00.000Z",
+    "segundos_desde_recepcion": 1.8
+  }
+}

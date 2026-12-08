@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "RecordatorioEnviado.schema.json",
+  "title": "RecordatorioEnviado (datos)",
+  "x-fuente": "cobranza",
+  "type": "object",
+  "properties": {
+    "recordatorio_id": {
+      "type": "string",
+      "pattern": "^REC-[0-9a-f]{12}$"
+    },
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "canal": {
+      "type": "string",
+      "enum": [
+        "WHATSAPP",
+        "SMS",
+        "EMAIL"
+      ]
+    },
+    "plantilla": {
+      "type": "string"
+    },
+    "dias_relativos_vencimiento": {
+      "type": "integer"
+    },
+    "estado_envio": {
+      "type": "string",
+      "enum": [
+        "ENVIADO",
+        "FALLIDO"
+      ]
+    },
+    "enviado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "recordatorio_id",
+    "credito_id",
+    "canal",
+    "plantilla",
+    "dias_relativos_vencimiento",
+    "estado_envio",
+    "enviado_en"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "DesembolsoFallido.schema.json",
+  "title": "DesembolsoFallido (datos)",
+  "x-fuente": "desembolsos",
+  "type": "object",
+  "properties": {
+    "desembolso_id": {
+      "type": "string",
+      "pattern": "^DES-[0-9a-f]{12}$"
+    },
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "canal": {
+      "type": "string",
+      "enum": [
+        "BILLETERA",
+        "BANCO",
+        "CORRESPONSAL"
+      ]
+    },
+    "monto_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "motivo": {
+      "type": "string"
+    },
+    "intentos": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fallido_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "desembolso_id",
+    "credito_id",
+    "solicitud_id",
+    "canal",
+    "monto_usd",
+    "motivo",
+    "intentos",
+    "fallido_en"
+  ],
+  "additionalProperties": false
+}

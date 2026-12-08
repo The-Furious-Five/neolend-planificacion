@@ -1,0 +1,33 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000000",
+  "tipo": "SolicitudRecibida",
+  "version": 1,
+  "fuente": "solicitudes",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "SOL-0a1b2c3d4e5f",
+  "agregado_id": "SOL-0a1b2c3d4e5f",
+  "region": "region-a",
+  "datos": {
+    "solicitud_id": "SOL-0a1b2c3d4e5f",
+    "solicitante": {
+      "documento_numero": "10000001",
+      "nombre_completo": "Ana Quispe Mamani",
+      "telefono": "+59170000001",
+      "email": "ana@example.com",
+      "segmento": {
+        "genero": "F",
+        "rango_edad": "26-35",
+        "zona": "URBANA"
+      }
+    },
+    "monto_usd": 300.0,
+    "plazo_meses": 6,
+    "canal_desembolso": {
+      "tipo": "BILLETERA",
+      "proveedor": "BILLETERA_A",
+      "cuenta": "70000001"
+    },
+    "comercio_id": null,
+    "recibida_en": "2026-12-08T23:30:00.000Z"
+  }
+}

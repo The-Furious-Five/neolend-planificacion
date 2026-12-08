@@ -1,0 +1,50 @@
+{
+  "descripcion": "Base LOCAL de identidades robadas (residencia de datos: nunca sale del país).",
+  "identidades": [
+    {
+      "documento_numero": "10000004",
+      "reportado_en": "2026-10-02",
+      "fuente": "DENUNCIA_POLICIAL",
+      "plantilla_biometrica": [
+        0.157482,
+        -0.536499,
+        -0.254104,
+        -0.312633,
+        0.267094,
+        0.199582,
+        0.442966,
+        -0.466551
+      ]
+    },
+    {
+      "documento_numero": "99000001",
+      "reportado_en": "2026-09-15",
+      "fuente": "REGISTRO_CIVIL",
+      "plantilla_biometrica": [
+        -0.097164,
+        -0.585139,
+        -0.350138,
+        0.006664,
+        -0.589197,
+        -0.374778,
+        0.186522,
+        0.055927
+      ]
+    },
+    {
+      "documento_numero": "99000002",
+      "reportado_en": "2026-11-20",
+      "fuente": "BANCO_ALIADO",
+      "plantilla_biometrica": [
+        -0.333563,
+        0.10651,
+        0.369205,
+        -0.588833,
+        0.364896,
+        0.236415,
+        -0.190609,
+        -0.411073
+      ]
+    }
+  ]
+}

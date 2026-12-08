@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "DesembolsoRealizado.schema.json",
+  "title": "DesembolsoRealizado (datos)",
+  "x-fuente": "desembolsos",
+  "type": "object",
+  "properties": {
+    "desembolso_id": {
+      "type": "string",
+      "pattern": "^DES-[0-9a-f]{12}$"
+    },
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "canal": {
+      "type": "string",
+      "enum": [
+        "BILLETERA",
+        "BANCO",
+        "CORRESPONSAL"
+      ]
+    },
+    "proveedor": {
+      "type": "string"
+    },
+    "monto_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "referencia_externa": {
+      "type": "string",
+      "minLength": 1
+    },
+    "codigo_retiro": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{6}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "intentos": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "uso_canal_respaldo": {
+      "type": "boolean"
+    },
+    "realizado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "desembolso_id",
+    "credito_id",
+    "solicitud_id",
+    "canal",
+    "proveedor",
+    "monto_usd",
+    "referencia_externa",
+    "codigo_retiro",
+    "intentos",
+    "uso_canal_respaldo",
+    "realizado_en"
+  ],
+  "additionalProperties": false
+}

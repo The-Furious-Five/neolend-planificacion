@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "FraudeEvaluado.schema.json",
+  "title": "FraudeEvaluado (datos)",
+  "x-fuente": "fraude",
+  "type": "object",
+  "properties": {
+    "verificacion_id": {
+      "type": "string",
+      "pattern": "^VER-[0-9a-f]{12}$"
+    },
+    "solicitud_id": {
+      "type": "string",
+      "pattern": "^SOL-[0-9a-f]{12}$"
+    },
+    "documento_numero": {
+      "type": "string",
+      "pattern": "^\\d{6,12}$"
+    },
+    "resultado": {
+      "type": "string",
+      "enum": [
+        "LIMPIO",
+        "SOSPECHOSO",
+        "FRAUDE"
+      ]
+    },
+    "puntaje_riesgo": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "similitud_maxima": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "reglas_activadas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "DOCUMENTO_REPORTADO_ROBADO",
+          "BIOMETRIA_COINCIDE_IDENTIDAD_ROBADA",
+          "BIOMETRIA_SIMILAR_IDENTIDAD_ROBADA",
+          "VELOCIDAD_SOLICITUDES",
+          "DOCUMENTO_ILEGIBLE"
+        ]
+      }
+    },
+    "evaluado_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "duracion_ms": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "verificacion_id",
+    "solicitud_id",
+    "documento_numero",
+    "resultado",
+    "puntaje_riesgo",
+    "similitud_maxima",
+    "reglas_activadas",
+    "evaluado_en",
+    "duracion_ms"
+  ],
+  "additionalProperties": false
+}

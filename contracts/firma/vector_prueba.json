@@ -1,0 +1,24 @@
+{
+  "descripcion": "Vector de prueba de firma. La semilla es PÚBLICA (RFC 8032, prueba 1): NUNCA usarla en producción.",
+  "semilla_privada_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+  "clave_id": "scoring-prueba-1",
+  "clave_publica_b64": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+  "objeto": {
+    "b": 2,
+    "a": "ñ",
+    "c": [
+      1,
+      2.5,
+      null
+    ]
+  },
+  "json_canonico_utf8": "{\"a\":\"ñ\",\"b\":2,\"c\":[1,2.5,null]}",
+  "hash_sha256": "13b07b09b45610f55c0b8643f1a55afbbdcfae166ae77fafee07a6782452425f",
+  "firma": {
+    "algoritmo": "Ed25519",
+    "clave_id": "scoring-prueba-1",
+    "hash_sha256": "13b07b09b45610f55c0b8643f1a55afbbdcfae166ae77fafee07a6782452425f",
+    "firma_b64": "jvgGHXrVQJWWjdsLOjDYV2+yRgTTAT85zQvbnJU+3T/sFSR8SfyGSiIMjDHtP7ZkETOS/DzEW1PGDFq0NHvvBA=="
+  },
+  "evaluacion_firmada_ejemplo": "ver contracts/eventos/ejemplos/ScoreCalculado.json (firmado con esta misma clave)"
+}

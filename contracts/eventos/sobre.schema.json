@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sobre.schema.json",
+  "title": "Sobre de evento NeoLend",
+  "type": "object",
+  "properties": {
+    "evento_id": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f-]{36}$"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "SolicitudRecibida",
+        "FraudeEvaluado",
+        "ScoreCalculado",
+        "DecisionCreditoTomada",
+        "CreditoAprobado",
+        "DesembolsoRealizado",
+        "DesembolsoFallido",
+        "CronogramaGenerado",
+        "PagoRegistrado",
+        "CuotaVencida",
+        "RecordatorioEnviado",
+        "AcuerdoPagoCreado",
+        "CreditoReestructurado",
+        "ReporteBuroGenerado",
+        "CursoCompletado",
+        "BonificacionTasaAplicada",
+        "ModeloActivado"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fuente": {
+      "type": "string",
+      "enum": [
+        "solicitudes",
+        "scoring",
+        "fraude",
+        "desembolsos",
+        "cobranza",
+        "inversionistas",
+        "educacion",
+        "auditoria",
+        "simulador",
+        "pruebas"
+      ]
+    },
+    "ocurrido_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "correlacion_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agregado_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "region-a",
+        "region-b"
+      ]
+    },
+    "datos": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "evento_id",
+    "tipo",
+    "version",
+    "fuente",
+    "ocurrido_en",
+    "correlacion_id",
+    "agregado_id",
+    "region",
+    "datos"
+  ],
+  "additionalProperties": false
+}

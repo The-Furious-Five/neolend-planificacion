@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "BonificacionTasaAplicada.schema.json",
+  "title": "BonificacionTasaAplicada (datos)",
+  "x-fuente": "cobranza",
+  "type": "object",
+  "properties": {
+    "credito_id": {
+      "type": "string",
+      "pattern": "^CRE-[0-9a-f]{12}$"
+    },
+    "documento_numero": {
+      "type": "string",
+      "pattern": "^\\d{6,12}$"
+    },
+    "tasa_anterior": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tasa_nueva": {
+      "type": "number",
+      "minimum": 0
+    },
+    "curso_id": {
+      "type": "string",
+      "pattern": "^CUR-\\d{3}$"
+    },
+    "aplicada_en": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    }
+  },
+  "required": [
+    "credito_id",
+    "documento_numero",
+    "tasa_anterior",
+    "tasa_nueva",
+    "curso_id",
+    "aplicada_en"
+  ],
+  "additionalProperties": false
+}

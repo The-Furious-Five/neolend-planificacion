@@ -1,0 +1,3053 @@
+{
+  "descripcion": "Resultados EXACTOS esperados por persona (contrato de pruebas). Tolerancia: PD ±0.001, puntaje ±1.",
+  "politica_version": "POL-2026-12",
+  "modelo_activo_inicial": "v1",
+  "tasas_mensuales_por_banda": {
+    "A": 0.02,
+    "B": 0.03,
+    "C": 0.04,
+    "D": 0.05
+  },
+  "bonificacion_por_curso": 0.001,
+  "bonificacion_maxima": 0.003,
+  "tasa_minima": 0.015,
+  "personas": {
+    "10000001": {
+      "alias": "ANA",
+      "solicitud_demo": {
+        "monto_usd": 300.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000001"
+        }
+      },
+      "fraude": {
+        "resultado": "LIMPIO",
+        "similitud_maxima": 0.0145,
+        "puntaje_riesgo": 0.0073,
+        "reglas_activadas": []
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.1056,
+        "puntaje": 792,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7636,
+            "contribucion": -0.5341,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.9,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0615,
+            "contribucion": -0.1327,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.5,
+            "contribucion": -0.105,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7636,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.9,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.5,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0615,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.1056,
+        "puntaje": 792,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7636,
+            "contribucion": -0.5341,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.9,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0615,
+            "contribucion": -0.1327,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.5,
+            "contribucion": -0.105,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7636,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.9,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.5,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0615,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.1047,
+        "puntaje": 792,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7636,
+            "contribucion": -0.5341,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.9,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0615,
+            "contribucion": -0.1327,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.5,
+            "contribucion": -0.105,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.05,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7636,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.9,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.5,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0615,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.0835,
+        "puntaje": 804,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7636,
+            "contribucion": -0.5341,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.9,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0615,
+            "contribucion": -0.1327,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.5,
+            "contribucion": -0.105,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.05,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7636,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.9,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.5,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0615,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "APROBADA",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "APROBACION_AUTOMATICA"
+        ],
+        "tasa_mensual": 0.02,
+        "cuota_mensual": 53.56
+      }
+    },
+    "10000002": {
+      "alias": "BRUNO",
+      "solicitud_demo": {
+        "monto_usd": 400.0,
+        "plazo_meses": 12,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_B",
+          "cuenta": "70000002"
+        }
+      },
+      "fraude": {
+        "resultado": "LIMPIO",
+        "similitud_maxima": 0.3985,
+        "puntaje_riesgo": 0.1993,
+        "reglas_activadas": []
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.9208,
+        "puntaje": 344,
+        "banda": "D",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_moras_12m",
+            "valor": 4.0,
+            "contribucion": 1.05,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.3273,
+            "contribucion": 0.5568,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.6,
+            "contribucion": 0.4,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.4,
+            "contribucion": 0.36,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.3,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.0,
+            "contribucion": 0.15,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1339,
+            "contribucion": -0.0241,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.3273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 4.0,
+          "servicios_puntualidad": 0.6,
+          "servicios_antiguedad_anios": 1.0,
+          "billetera_ingreso_k": 0.3,
+          "billetera_recargas": 0.2,
+          "ecommerce_compras": 0.2,
+          "ecommerce_devoluciones": 0.4,
+          "carga_cuota_ingreso": 0.1339,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.9208,
+        "puntaje": 344,
+        "banda": "D",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_moras_12m",
+            "valor": 4.0,
+            "contribucion": 1.05,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.3273,
+            "contribucion": 0.5568,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.6,
+            "contribucion": 0.4,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.4,
+            "contribucion": 0.36,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.3,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.0,
+            "contribucion": 0.15,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1339,
+            "contribucion": -0.0241,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.3273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 4.0,
+          "servicios_puntualidad": 0.6,
+          "servicios_antiguedad_anios": 1.0,
+          "billetera_ingreso_k": 0.3,
+          "billetera_recargas": 0.2,
+          "ecommerce_compras": 0.2,
+          "ecommerce_devoluciones": 0.4,
+          "carga_cuota_ingreso": 0.1339,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.9147,
+        "puntaje": 347,
+        "banda": "D",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_moras_12m",
+            "valor": 4.0,
+            "contribucion": 1.05,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.3273,
+            "contribucion": 0.5568,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.6,
+            "contribucion": 0.4,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.4,
+            "contribucion": 0.3,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.3,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.0,
+            "contribucion": 0.15,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1339,
+            "contribucion": -0.0241,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.3273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 4.0,
+          "servicios_puntualidad": 0.6,
+          "servicios_antiguedad_anios": 1.0,
+          "billetera_ingreso_k": 0.3,
+          "billetera_recargas": 0.2,
+          "ecommerce_compras": 0.2,
+          "ecommerce_devoluciones": 0.4,
+          "carga_cuota_ingreso": 0.1339,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.8931,
+        "puntaje": 359,
+        "banda": "D",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_moras_12m",
+            "valor": 4.0,
+            "contribucion": 1.05,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.3273,
+            "contribucion": 0.5568,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.6,
+            "contribucion": 0.4,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.4,
+            "contribucion": 0.3,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.3,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.0,
+            "contribucion": 0.15,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.2,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1339,
+            "contribucion": -0.0241,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.3273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 4.0,
+          "servicios_puntualidad": 0.6,
+          "servicios_antiguedad_anios": 1.0,
+          "billetera_ingreso_k": 0.3,
+          "billetera_recargas": 0.2,
+          "ecommerce_compras": 0.2,
+          "ecommerce_devoluciones": 0.4,
+          "carga_cuota_ingreso": 0.1339,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "RECHAZADA",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "PUNTAJE_INSUFICIENTE"
+        ],
+        "tasa_mensual": null,
+        "cuota_mensual": null
+      }
+    },
+    "10000003": {
+      "alias": "CARLA",
+      "solicitud_demo": {
+        "monto_usd": 1500.0,
+        "plazo_meses": 12,
+        "canal_desembolso": {
+          "tipo": "BANCO",
+          "proveedor": "BANCO_UNION",
+          "cuenta": "CTA-100-10000003"
+        }
+      },
+      "fraude": {
+        "resultado": "LIMPIO",
+        "similitud_maxima": 0.269,
+        "puntaje_riesgo": 0.1345,
+        "reglas_activadas": []
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.0616,
+        "puntaje": 816,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 1.5,
+            "contribucion": -0.54,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7273,
+            "contribucion": -0.4432,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 2.0,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.02,
+            "contribucion": -0.096,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1005,
+            "contribucion": -0.0743,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 1.5,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 2.0,
+          "ecommerce_devoluciones": 0.02,
+          "carga_cuota_ingreso": 0.1005,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.0616,
+        "puntaje": 816,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 1.5,
+            "contribucion": -0.54,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7273,
+            "contribucion": -0.4432,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 2.0,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.02,
+            "contribucion": -0.096,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1005,
+            "contribucion": -0.0743,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 1.5,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 2.0,
+          "ecommerce_devoluciones": 0.02,
+          "carga_cuota_ingreso": 0.1005,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.0614,
+        "puntaje": 816,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 1.5,
+            "contribucion": -0.54,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7273,
+            "contribucion": -0.4432,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 2.0,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.02,
+            "contribucion": -0.08,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1005,
+            "contribucion": -0.0743,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 1.5,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 2.0,
+          "ecommerce_devoluciones": 0.02,
+          "carga_cuota_ingreso": 0.1005,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.0485,
+        "puntaje": 823,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 1.5,
+            "contribucion": -0.54,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7273,
+            "contribucion": -0.4432,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 2.0,
+            "contribucion": -0.18,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.02,
+            "contribucion": -0.08,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1005,
+            "contribucion": -0.0743,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7273,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 1.5,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 2.0,
+          "ecommerce_devoluciones": 0.02,
+          "carga_cuota_ingreso": 0.1005,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "EN_REVISION",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "MONTO_SUPERA_LIMITE_AUTOMATICO"
+        ],
+        "tasa_mensual": null,
+        "cuota_mensual": null
+      }
+    },
+    "10000004": {
+      "alias": "DIEGO",
+      "solicitud_demo": {
+        "monto_usd": 300.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000004"
+        }
+      },
+      "fraude": {
+        "resultado": "FRAUDE",
+        "similitud_maxima": 1.0,
+        "puntaje_riesgo": 1.0,
+        "reglas_activadas": [
+          "DOCUMENTO_REPORTADO_ROBADO",
+          "BIOMETRIA_COINCIDE_IDENTIDAD_ROBADA"
+        ]
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.1458,
+        "puntaje": 770,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7091,
+            "contribucion": -0.3977,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9444,
+            "contribucion": -0.2889,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0692,
+            "contribucion": -0.1212,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.8,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.5,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7091,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9444,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.8,
+          "billetera_recargas": 0.5,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0692,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.1458,
+        "puntaje": 770,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7091,
+            "contribucion": -0.3977,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9444,
+            "contribucion": -0.2889,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0692,
+            "contribucion": -0.1212,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.8,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.5,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7091,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9444,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.8,
+          "billetera_recargas": 0.5,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0692,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.1446,
+        "puntaje": 770,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7091,
+            "contribucion": -0.3977,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9444,
+            "contribucion": -0.2889,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0692,
+            "contribucion": -0.1212,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.8,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.05,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.5,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7091,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9444,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.8,
+          "billetera_recargas": 0.5,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0692,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.1163,
+        "puntaje": 786,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7091,
+            "contribucion": -0.3977,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9444,
+            "contribucion": -0.2889,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0692,
+            "contribucion": -0.1212,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.8,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.05,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.5,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7091,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9444,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.8,
+          "billetera_recargas": 0.5,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.0692,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "RECHAZADA",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "FRAUDE_IDENTIDAD"
+        ],
+        "tasa_mensual": null,
+        "cuota_mensual": null
+      }
+    },
+    "10000005": {
+      "alias": "ELENA",
+      "solicitud_demo": {
+        "monto_usd": 250.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "CORRESPONSAL",
+          "proveedor": "CORRESPONSAL_RED_1",
+          "cuenta": "70000005"
+        }
+      },
+      "fraude": {
+        "resultado": "LIMPIO",
+        "similitud_maxima": 0.0688,
+        "puntaje_riesgo": 0.0344,
+        "reglas_activadas": []
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.1937,
+        "puntaje": 743,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 1.0,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0659,
+            "contribucion": -0.1261,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.7,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 1.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 0.7,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.0,
+          "carga_cuota_ingreso": 0.0659,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.1937,
+        "puntaje": 743,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 1.0,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0659,
+            "contribucion": -0.1261,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.7,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 1.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 0.7,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.0,
+          "carga_cuota_ingreso": 0.0659,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.1937,
+        "puntaje": 743,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 1.0,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0659,
+            "contribucion": -0.1261,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.0,
+            "contribucion": -0.1,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.7,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 1.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 0.7,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.0,
+          "carga_cuota_ingreso": 0.0659,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.1576,
+        "puntaje": 763,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 1.0,
+            "contribucion": -0.4,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 1.0,
+            "contribucion": 0.18,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 3.0,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0659,
+            "contribucion": -0.1261,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.0,
+            "contribucion": -0.1,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.8,
+            "contribucion": -0.09,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.7,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.0,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 1.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 1.0,
+          "servicios_antiguedad_anios": 3.0,
+          "billetera_ingreso_k": 0.7,
+          "billetera_recargas": 0.8,
+          "ecommerce_compras": 1.0,
+          "ecommerce_devoluciones": 0.0,
+          "carga_cuota_ingreso": 0.0659,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "APROBADA",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "APROBACION_AUTOMATICA"
+        ],
+        "tasa_mensual": 0.02,
+        "cuota_mensual": 44.63
+      }
+    },
+    "10000006": {
+      "alias": "FABIO",
+      "solicitud_demo": {
+        "monto_usd": 450.0,
+        "plazo_meses": 9,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_B",
+          "cuenta": "70000006"
+        }
+      },
+      "fraude": {
+        "resultado": "LIMPIO",
+        "similitud_maxima": 0.378,
+        "puntaje_riesgo": 0.189,
+        "reglas_activadas": []
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.4809,
+        "puntaje": 586,
+        "banda": "C",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.45,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.5,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.15,
+            "contribucion": 0.06,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.5,
+            "contribucion": 0.045,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.7778,
+            "contribucion": 0.0444,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1284,
+            "contribucion": -0.0323,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.5455,
+            "contribucion": 0.0114,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.5455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.7778,
+          "servicios_antiguedad_anios": 1.5,
+          "billetera_ingreso_k": 0.45,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.5,
+          "ecommerce_devoluciones": 0.15,
+          "carga_cuota_ingreso": 0.1284,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.4809,
+        "puntaje": 586,
+        "banda": "C",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.45,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.5,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.15,
+            "contribucion": 0.06,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.5,
+            "contribucion": 0.045,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.7778,
+            "contribucion": 0.0444,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1284,
+            "contribucion": -0.0323,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.5455,
+            "contribucion": 0.0114,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.5455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.7778,
+          "servicios_antiguedad_anios": 1.5,
+          "billetera_ingreso_k": 0.45,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.5,
+          "ecommerce_devoluciones": 0.15,
+          "carga_cuota_ingreso": 0.1284,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.4734,
+        "puntaje": 590,
+        "banda": "C",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.45,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.5,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.15,
+            "contribucion": 0.05,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.5,
+            "contribucion": 0.045,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.7778,
+            "contribucion": 0.0444,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1284,
+            "contribucion": -0.0323,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.5455,
+            "contribucion": 0.0114,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.5455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.7778,
+          "servicios_antiguedad_anios": 1.5,
+          "billetera_ingreso_k": 0.45,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.5,
+          "ecommerce_devoluciones": 0.15,
+          "carga_cuota_ingreso": 0.1284,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.4118,
+        "puntaje": 624,
+        "banda": "B",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.45,
+            "contribucion": 0.09,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 1.5,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.15,
+            "contribucion": 0.05,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.5,
+            "contribucion": 0.045,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.7778,
+            "contribucion": 0.0444,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1284,
+            "contribucion": -0.0323,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.5455,
+            "contribucion": 0.0114,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.5455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.7778,
+          "servicios_antiguedad_anios": 1.5,
+          "billetera_ingreso_k": 0.45,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.5,
+          "ecommerce_devoluciones": 0.15,
+          "carga_cuota_ingreso": 0.1284,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "EN_REVISION",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "ZONA_GRIS"
+        ],
+        "tasa_mensual": null,
+        "cuota_mensual": null
+      }
+    },
+    "10000007": {
+      "alias": "GABRIELA",
+      "solicitud_demo": {
+        "monto_usd": 200.0,
+        "plazo_meses": 3,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000007"
+        }
+      },
+      "fraude": {
+        "resultado": "LIMPIO",
+        "similitud_maxima": 0.4851,
+        "puntaje_riesgo": 0.2425,
+        "reglas_activadas": []
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.3763,
+        "puntaje": 643,
+        "banda": "B",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.8611,
+            "contribucion": -0.1222,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.5,
+            "contribucion": 0.06,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1414,
+            "contribucion": -0.0129,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.8,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": true,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.8611,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.5,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.8,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.1414,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.3763,
+        "puntaje": 643,
+        "banda": "B",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.8611,
+            "contribucion": -0.1222,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.5,
+            "contribucion": 0.06,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1414,
+            "contribucion": -0.0129,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.8,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": true,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.8611,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.5,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.8,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.1414,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.374,
+        "puntaje": 644,
+        "banda": "B",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.8611,
+            "contribucion": -0.1222,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.5,
+            "contribucion": 0.06,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.05,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1414,
+            "contribucion": -0.0129,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.8,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": true,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.8611,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.5,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.8,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.1414,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.3175,
+        "puntaje": 675,
+        "banda": "B",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.8611,
+            "contribucion": -0.1222,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.5,
+            "contribucion": 0.06,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.05,
+            "contribucion": -0.05,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.4,
+            "contribucion": 0.03,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.1414,
+            "contribucion": -0.0129,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.55,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 0.8,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": true,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.55,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 1.0,
+          "servicios_puntualidad": 0.8611,
+          "servicios_antiguedad_anios": 2.0,
+          "billetera_ingreso_k": 0.5,
+          "billetera_recargas": 0.4,
+          "ecommerce_compras": 0.8,
+          "ecommerce_devoluciones": 0.05,
+          "carga_cuota_ingreso": 0.1414,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "EN_REVISION",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "DATOS_DEGRADADOS"
+        ],
+        "tasa_mensual": null,
+        "cuota_mensual": null
+      }
+    },
+    "10000008": {
+      "alias": "HUGO",
+      "solicitud_demo": {
+        "monto_usd": 300.0,
+        "plazo_meses": 6,
+        "canal_desembolso": {
+          "tipo": "BILLETERA",
+          "proveedor": "BILLETERA_A",
+          "cuenta": "70000008"
+        }
+      },
+      "fraude": {
+        "resultado": "SOSPECHOSO",
+        "similitud_maxima": 0.88,
+        "puntaje_riesgo": 0.7,
+        "reglas_activadas": [
+          "BIOMETRIA_SIMILAR_IDENTIDAD_ROBADA"
+        ]
+      },
+      "scoring_v1": {
+        "probabilidad_incumplimiento": 0.1082,
+        "puntaje": 790,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7455,
+            "contribucion": -0.4886,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.85,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0652,
+            "contribucion": -0.1273,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.03,
+            "contribucion": -0.084,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.5,
+            "contribucion": -0.075,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.2,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": -0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.5,
+          "billetera_ingreso_k": 0.85,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.2,
+          "ecommerce_devoluciones": 0.03,
+          "carga_cuota_ingreso": 0.0652,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v1_1curso": {
+        "probabilidad_incumplimiento": 0.1082,
+        "puntaje": 790,
+        "banda": "A",
+        "shap_valor_base": -0.28,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7455,
+            "contribucion": -0.4886,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.85,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0652,
+            "contribucion": -0.1273,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.03,
+            "contribucion": -0.084,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.5,
+            "contribucion": -0.075,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.2,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": 0.0,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.5,
+          "billetera_ingreso_k": 0.85,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.2,
+          "ecommerce_devoluciones": 0.03,
+          "carga_cuota_ingreso": 0.0652,
+          "cursos_educacion": 1.0
+        }
+      },
+      "scoring_v2": {
+        "probabilidad_incumplimiento": 0.1076,
+        "puntaje": 791,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7455,
+            "contribucion": -0.4886,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.85,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0652,
+            "contribucion": -0.1273,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 0.0,
+            "contribucion": 0.075,
+            "efecto": "AUMENTA_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.5,
+            "contribucion": -0.075,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.03,
+            "contribucion": -0.07,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.2,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.5,
+          "billetera_ingreso_k": 0.85,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.2,
+          "ecommerce_devoluciones": 0.03,
+          "carga_cuota_ingreso": 0.0652,
+          "cursos_educacion": 0.0
+        }
+      },
+      "scoring_v2_1curso": {
+        "probabilidad_incumplimiento": 0.0859,
+        "puntaje": 803,
+        "banda": "A",
+        "shap_valor_base": -0.375,
+        "explicacion_shap": [
+          {
+            "variable": "buro_puntaje_norm",
+            "valor": 0.7455,
+            "contribucion": -0.4886,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "buro_moras_12m",
+            "valor": 0.0,
+            "contribucion": -0.35,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_puntualidad",
+            "valor": 0.9722,
+            "contribucion": -0.3444,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "cursos_educacion",
+            "valor": 1.0,
+            "contribucion": -0.175,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_ingreso_k",
+            "valor": 0.85,
+            "contribucion": -0.15,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "carga_cuota_ingreso",
+            "valor": 0.0652,
+            "contribucion": -0.1273,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "sin_historial_buro",
+            "valor": 0.0,
+            "contribucion": -0.12,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "servicios_antiguedad_anios",
+            "valor": 2.5,
+            "contribucion": -0.075,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_devoluciones",
+            "valor": 0.03,
+            "contribucion": -0.07,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "ecommerce_compras",
+            "valor": 1.2,
+            "contribucion": -0.06,
+            "efecto": "REDUCE_RIESGO"
+          },
+          {
+            "variable": "billetera_recargas",
+            "valor": 0.6,
+            "contribucion": -0.03,
+            "efecto": "REDUCE_RIESGO"
+          }
+        ],
+        "datos_degradados": false,
+        "variables_entrada": {
+          "buro_puntaje_norm": 0.7455,
+          "sin_historial_buro": 0.0,
+          "buro_moras_12m": 0.0,
+          "servicios_puntualidad": 0.9722,
+          "servicios_antiguedad_anios": 2.5,
+          "billetera_ingreso_k": 0.85,
+          "billetera_recargas": 0.6,
+          "ecommerce_compras": 1.2,
+          "ecommerce_devoluciones": 0.03,
+          "carga_cuota_ingreso": 0.0652,
+          "cursos_educacion": 1.0
+        }
+      },
+      "decision_v1": {
+        "decision": "EN_REVISION",
+        "tipo": "AUTOMATICA",
+        "motivos": [
+          "FRAUDE_SOSPECHOSO"
+        ],
+        "tasa_mensual": null,
+        "cuota_mensual": null
+      }
+    }
+  }
+}

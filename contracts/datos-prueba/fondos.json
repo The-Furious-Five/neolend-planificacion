@@ -1,0 +1,52 @@
+{
+  "descripcion": "Fondos inversionistas de la demo (~50 en producción). apetito: bandas que aceptan.",
+  "fondos": [
+    {
+      "fondo_id": "FON-01",
+      "nombre": "Fondo Andino Conservador",
+      "apetito": [
+        "A"
+      ],
+      "capital_comprometido_usd": 500000
+    },
+    {
+      "fondo_id": "FON-02",
+      "nombre": "Fondo Inclusión Balanceado",
+      "apetito": [
+        "A",
+        "B"
+      ],
+      "capital_comprometido_usd": 750000
+    },
+    {
+      "fondo_id": "FON-03",
+      "nombre": "Fondo Impacto Rural",
+      "apetito": [
+        "A",
+        "B",
+        "C"
+      ],
+      "capital_comprometido_usd": 300000
+    },
+    {
+      "fondo_id": "FON-04",
+      "nombre": "Fondo Crecimiento Agresivo",
+      "apetito": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "capital_comprometido_usd": 400000
+    },
+    {
+      "fondo_id": "FON-05",
+      "nombre": "Fondo Pensiones Digital",
+      "apetito": [
+        "A",
+        "B"
+      ],
+      "capital_comprometido_usd": 1000000
+    }
+  ]
+}

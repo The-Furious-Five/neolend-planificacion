@@ -1,0 +1,52 @@
+{
+  "descripcion": "Suscripciones del bus (CONTRATO). La URL base se sobreescribe con la variable de entorno <NOMBRE>_URL.",
+  "suscriptores": {
+    "solicitudes": {
+      "url": "http://localhost:8001",
+      "tipos": [
+        "CursoCompletado",
+        "DesembolsoRealizado",
+        "DesembolsoFallido"
+      ]
+    },
+    "scoring": {
+      "url": "http://localhost:8002",
+      "tipos": [
+        "CursoCompletado"
+      ]
+    },
+    "desembolsos": {
+      "url": "http://localhost:8004",
+      "tipos": [
+        "CreditoAprobado"
+      ]
+    },
+    "cobranza": {
+      "url": "http://localhost:8005",
+      "tipos": [
+        "DesembolsoRealizado",
+        "CursoCompletado"
+      ]
+    },
+    "inversionistas": {
+      "url": "http://localhost:8006",
+      "tipos": [
+        "CreditoAprobado",
+        "DesembolsoRealizado",
+        "DesembolsoFallido",
+        "CronogramaGenerado",
+        "PagoRegistrado",
+        "CuotaVencida",
+        "CreditoReestructurado",
+        "AcuerdoPagoCreado"
+      ]
+    },
+    "auditoria": {
+      "url": "http://localhost:8008",
+      "tipos": [
+        "*"
+      ]
+    }
+  },
+  "ruta_entrega": "/v1/eventos/entrantes"
+}

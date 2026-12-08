@@ -1,0 +1,20 @@
+{
+  "evento_id": "00000000-0000-4000-8000-000000000014",
+  "tipo": "CursoCompletado",
+  "version": 1,
+  "fuente": "educacion",
+  "ocurrido_en": "2026-12-08T23:30:00.000Z",
+  "correlacion_id": "10000006",
+  "agregado_id": "10000006",
+  "region": "region-a",
+  "datos": {
+    "documento_numero": "10000006",
+    "curso_id": "CUR-001",
+    "titulo": "Presupuesto personal",
+    "puntos_obtenidos": 80,
+    "nivel_alcanzado": "BRONCE",
+    "cursos_completados_total": 1,
+    "bonificacion_tasa_pp": 0.1,
+    "completado_en": "2026-12-08T23:30:00.000Z"
+  }
+}
