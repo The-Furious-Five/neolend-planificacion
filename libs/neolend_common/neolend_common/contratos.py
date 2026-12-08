@@ -1,4 +1,5 @@
 """Acceso y validación de los contratos de /contracts (JSON Schema 2020-12)."""
+import copy
 import json
 import os
 from functools import lru_cache
@@ -20,14 +21,19 @@ def dir_contratos() -> Path:
 
 
 @lru_cache(maxsize=256)
-def cargar_json(ruta_relativa: str) -> dict:
+def _cargar_json_cache(ruta_relativa: str) -> dict:
     with open(dir_contratos() / ruta_relativa, encoding="utf-8") as f:
         return json.load(f)
 
 
+def cargar_json(ruta_relativa: str) -> dict:
+    """Devuelve una COPIA (se puede modificar sin afectar a otras pruebas)."""
+    return copy.deepcopy(_cargar_json_cache(ruta_relativa))
+
+
 @lru_cache(maxsize=256)
 def _validador(ruta_relativa: str) -> Draft202012Validator:
-    schema = cargar_json(ruta_relativa)
+    schema = _cargar_json_cache(ruta_relativa)
     Draft202012Validator.check_schema(schema)
     return Draft202012Validator(schema)
 

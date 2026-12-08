@@ -88,3 +88,8 @@ def test_ids():
 
 def test_validar_api_schema():
     validar("scoring.evaluacion.respuesta", eventos.ejemplo("ScoreCalculado")["datos"])
+
+
+def test_ejemplo_devuelve_copia():
+    e = eventos.ejemplo("CreditoAprobado"); e["datos"]["monto_usd"] = "x"
+    assert eventos.ejemplo("CreditoAprobado")["datos"]["monto_usd"] == 300.0
