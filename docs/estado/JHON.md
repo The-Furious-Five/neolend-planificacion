@@ -5,7 +5,7 @@
 
 - [x] Preparación (doctor en verde, primer push)
 - [x] T1 **(OBLIGATORIA)** dominio: agregado `Solicitud`, `decidir()` POL-2026-12, `tasa_para()`, cadena de hashes
-- [ ] T2 **(OBLIGATORIA)**
+- [x] T2 **(OBLIGATORIA)** `db.py` + `event_store.py` (append-only con triggers, concurrencia optimista, cadena de hashes) + `outbox.py`
 - [ ] T3 **(OBLIGATORIA)**
 - [ ] T4 **(OBLIGATORIA)**
 - [ ] T5
@@ -13,7 +13,7 @@
 - [ ] T7
 
 ## Nivel avanzado
-- [ ] A1
+- [x] A1 snapshots cada 5 eventos (tabla `snapshots`, `cargar()` parte del último; probado con 12 eventos)
 - [ ] A2
 - [ ] A3
 - [ ] A4
