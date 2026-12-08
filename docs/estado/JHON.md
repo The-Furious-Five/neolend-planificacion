@@ -6,7 +6,7 @@
 - [x] Preparación (doctor en verde, primer push)
 - [x] T1 **(OBLIGATORIA)** dominio: agregado `Solicitud`, `decidir()` POL-2026-12, `tasa_para()`, cadena de hashes
 - [x] T2 **(OBLIGATORIA)** `db.py` + `event_store.py` (append-only con triggers, concurrencia optimista, cadena de hashes) + `outbox.py`
-- [ ] T3 **(OBLIGATORIA)**
+- [x] T3 **(OBLIGATORIA)** adaptadores OCR/fraude/scoring (fake/http), `saga.py`, `POST/GET /v1/solicitudes`, outbox → bus
 - [ ] T4 **(OBLIGATORIA)**
 - [ ] T5
 - [ ] T6 **(OBLIGATORIA para capturas)**
