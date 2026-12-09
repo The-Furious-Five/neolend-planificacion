@@ -20,7 +20,14 @@
 - [x] A7: educacion consume `ScoreCalculado` → `GET /v1/estudiantes/{doc}/recomendaciones` (BRUNO → CUR-002, CUR-001), reto semanal (2 lecciones en la semana ISO = +30, una vez), `GET /v1/ranking?zona=` y `GET /v1/ranking/zonas` `37 passed`
 
 ## Pruebas manuales
-- [ ] Mi lista de la sección 8 (hora: __:__)
+- [ ] Mi lista de la sección 8 (hora: 21:03). Pruebas 2–6 ejecutadas por el agente en el Chrome de Nicole (falta que Nicole revise las capturas y haga la 1 y la 7):
+  - 2 CB en vivo: 5 fallos → ABIERTO (el simulador recibió 5 llamadas, la 6.ª la cortó el circuito), respuestas de 137–298 ms con `NO_DISPONIBLE`; ANA desde `CACHE`; 30 s → SEMI_ABIERTO; 3 OK → CERRADO con `fallos_ventana` 0. ✔
+  - 3 Modo lento: 1.ª evaluación 14,6 s (`BURO: OK`), 2.ª del mismo documento 169 ms desde `CACHE`. ✔
+  - 4 Blue/green: desplegar v2 (smoke + sesgo OK) → activar GREEN → rollback, con 4 hilos evaluando: **1037 evaluaciones, 0 errores**; `ModeloActivado` publicado en cada cambio. ✔
+  - 5 Academia: hecha con BRUNO porque FABIO ya tenía CUR-001 por el E2E (bug `2103-NICOLE-e2e.md`): 2/3 no aprueba con mensaje claro, 3/3 aprueba (110 pts, BRONCE, "Primer curso", 0,1 pp), repetir no suma; 1 solo `CursoCompletado`; consola sin errores. ✔
+  - 6 Score con curso (v2): BRUNO 347 D → 359 D; FABIO 624 B (el "antes" 590 C no se puede capturar, ver bug). ✔ con observación
+  - Bugs: `2103-NICOLE-e2e.md` (P1, Juanjo), `2103-NICOLE-scoring.md` (P2, Nicole), `2103-NICOLE-simulador.md` (P2, congelado).
+  - Capturas: E-1.6 (+b, c, d), E-1.7 (+b, c), E-1.8, E-3.5, E-3.6 (+b, c). Falta E-6.3 (canary/rollback automático).
 - [ ] Prueba cruzada recibida y bugs resueltos
 
 ## Resultado de pruebas (pega la última línea)
