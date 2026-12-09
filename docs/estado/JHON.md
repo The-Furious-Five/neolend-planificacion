@@ -30,7 +30,7 @@
 ## Resultado de pruebas (pega la última línea)
 - CP1 (19:50): `solicitudes 68 passed`
 - CP2 (20:25): `solicitudes 192 passed` (adelantado a las 19:54)
-- E2E (20:09, rama actualizada con `main` 7ea5d5a, checkout limpio, **todos los servicios reales**, Python 3.12 como el CI): **23/24**. Pasan todas las de MVP 1 (ANA aprobada automáticamente con el scoring real de P2), MVP 2, MVP 3 y MVP 4 salvo una. La única que falla es `test_mvp4_auditoria_independiente_de_punta_a_punta` (P5): su `ScoreCalculado` sintético está firmado con la clave de prueba y ahora el scoring real publica la suya. No es de P1; reportado en `docs/coordinacion/bugs/2009-FRANCO-auditoria.md`.
+- E2E (20:11, rama actualizada con `main` efdb36b, checkout limpio, **todos los servicios reales**, Python 3.12 como el CI): **23/24**. Pasan todas las de MVP 1 (ANA aprobada automáticamente con el scoring real de P2), MVP 2, MVP 3 y MVP 4 salvo una. La única que falla es `test_mvp4_auditoria_independiente_de_punta_a_punta` (P5): su `ScoreCalculado` sintético está firmado con la clave de prueba y ahora el scoring real publica la suya. No es de P1; reportado en `docs/coordinacion/bugs/2009-FRANCO-auditoria.md`.
 - CP3 (20:45):
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
