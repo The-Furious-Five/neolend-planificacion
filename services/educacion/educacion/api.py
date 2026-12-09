@@ -7,7 +7,10 @@ from fastapi import APIRouter, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
+from typing import Literal
+
 from neolend_common.eventos import nuevo_evento, validar_evento
+from neolend_common.personas import perfil_externo
 from neolend_common.tiempo import ahora_iso
 
 from . import dominio as d
@@ -48,12 +51,25 @@ def cursos_aprobados(con, doc: str) -> list[str]:
 
 
 def puntos_extra(con, doc: str) -> int:
-    """Puntos que no vienen de lecciones ni de aprobar (retos semanales, A7). 0 si no hay tabla."""
-    try:
-        r = con.execute("SELECT COALESCE(SUM(puntos),0) FROM puntos_extra WHERE documento_numero=?", (doc,)).fetchone()
-        return int(r[0])
-    except Exception:
-        return 0
+    """Puntos que no vienen de lecciones ni de aprobar (retos semanales, A7)."""
+    return int(con.execute("SELECT COALESCE(SUM(puntos),0) FROM puntos_extra WHERE documento_numero=?", (doc,)).fetchone()[0])
+
+
+def zona_de(doc: str) -> str:
+    """Zona del segmento demográfico. Mismos datos deterministas que sirve el simulador (neolend_common.personas)."""
+    return perfil_externo(doc)["segmento"]["zona"]
+
+
+def reto_semanal(con, doc: str, dia: str, leccion_nueva: bool) -> dict:
+    """A7: completar 2 lecciones en la misma semana ISO = +30 puntos, una sola vez por semana."""
+    semana = d.semana_de(dia)
+    dias = [r[0] for r in con.execute("SELECT dia FROM lecciones_completadas WHERE documento_numero=? AND dia IS NOT NULL", (doc,))]
+    n = sum(1 for x in dias if d.semana_de(x) == semana)
+    cumplido = d.reto_cumplido(n)
+    if cumplido and leccion_nueva:
+        con.execute("INSERT OR IGNORE INTO puntos_extra VALUES (?,?,?,?)", (doc, f"RETO_SEMANAL_{semana}", d.PUNTOS_RETO_SEMANAL, ahora_iso()))
+    return {"semana": semana, "lecciones": n, "meta": d.LECCIONES_RETO_SEMANAL, "cumplido": cumplido,
+            "puntos": d.PUNTOS_RETO_SEMANAL if cumplido else 0}
 
 
 def progreso(con, doc: str) -> dict:
@@ -74,12 +90,15 @@ def progreso(con, doc: str) -> dict:
         "bonificacion_tasa_pp": d.bonificacion_tasa_pp(len(aprobados)),
         "lecciones_completadas": por_curso,
         "dias_activos": dias,
+        "retos_semanales": [r[0].removeprefix("RETO_SEMANAL_") for r in con.execute(
+            "SELECT concepto FROM puntos_extra WHERE documento_numero=? AND concepto LIKE 'RETO_SEMANAL_%' ORDER BY concepto", (doc,))],
     }
 
 
-def registrar_actividad(con, doc: str, fecha: str | None) -> None:
+def registrar_actividad(con, doc: str, fecha: str | None) -> str:
     dia = d.dia_de(fecha) if fecha else ahora_iso()[:10]
     con.execute("INSERT OR IGNORE INTO actividad (documento_numero, dia) VALUES (?,?)", (doc, dia))
+    return dia
 
 
 # ---------- outbox / publicación ----------
@@ -124,13 +143,15 @@ def completar_leccion(curso_id: str, n: int, body: Leccion, request: Request):
         curso = d.buscar_curso(st.catalogo, curso_id)
         d.verificar_leccion(curso, n)
         with st.lock, st.db as con:
-            con.execute("INSERT OR IGNORE INTO lecciones_completadas VALUES (?,?,?,?)", (body.documento_numero, curso_id, n, ahora_iso()))
-            registrar_actividad(con, body.documento_numero, body.fecha)
+            dia = registrar_actividad(con, body.documento_numero, body.fecha)
+            nueva = con.execute("INSERT OR IGNORE INTO lecciones_completadas (documento_numero, curso_id, numero, completada_en, dia) "
+                                "VALUES (?,?,?,?,?)", (body.documento_numero, curso_id, n, ahora_iso(), dia)).rowcount == 1
+            reto = reto_semanal(con, body.documento_numero, dia, nueva)
             p = progreso(con, body.documento_numero)
             hechas = lecciones_de(con, body.documento_numero, curso_id)
     except d.ErrorDominio as e:
         return _err(e)
-    return {"puntos_totales": p["puntos_totales"], "nivel": p["nivel"], "lecciones_completadas": hechas}
+    return {"puntos_totales": p["puntos_totales"], "nivel": p["nivel"], "lecciones_completadas": hechas, "reto_semanal": reto}
 
 
 @router.post("/v1/cursos/{curso_id}/evaluacion")
@@ -186,17 +207,61 @@ def ver_progreso(doc: str, request: Request):
         return progreso(st.db, doc)
 
 
-@router.get("/v1/ranking")
-def ranking(request: Request, limite: int = Query(10, ge=1, le=100)):
-    st = request.app.state
+def _todos_los_progresos(st) -> list[dict]:
     with st.lock:
         docs = [r[0] for r in st.db.execute(
             "SELECT documento_numero FROM lecciones_completadas UNION SELECT documento_numero FROM cursos_aprobados")]
         filas = [progreso(st.db, doc) for doc in docs]
+    for p in filas:
+        p["zona"] = zona_de(p["documento_numero"])
     filas.sort(key=lambda p: (-p["puntos_totales"], -p["cursos_completados_total"], p["documento_numero"]))
-    return {"ranking": [{"posicion": i + 1, "documento": d.enmascarar(p["documento_numero"]), "puntos_totales": p["puntos_totales"],
-                         "nivel": p["nivel"], "cursos_completados_total": p["cursos_completados_total"], "insignias": p["insignias"]}
-                        for i, p in enumerate(filas[:limite])]}
+    return filas
+
+
+@router.get("/v1/ranking")
+def ranking(request: Request, limite: int = Query(10, ge=1, le=100), zona: Literal["URBANA", "PERIURBANA", "RURAL"] | None = None):
+    filas = [p for p in _todos_los_progresos(request.app.state) if zona is None or p["zona"] == zona]
+    return {"zona": zona, "ranking": [
+        {"posicion": i + 1, "documento": d.enmascarar(p["documento_numero"]), "zona": p["zona"], "puntos_totales": p["puntos_totales"],
+         "nivel": p["nivel"], "cursos_completados_total": p["cursos_completados_total"], "insignias": p["insignias"]}
+        for i, p in enumerate(filas[:limite])]}
+
+
+@router.get("/v1/ranking/zonas")
+def ranking_por_zona(request: Request):
+    """A7: competencia entre zonas (suma de puntos de sus estudiantes)."""
+    agg = {z: {"zona": z, "estudiantes": 0, "puntos_totales": 0, "cursos_completados": 0} for z in d.ZONAS}
+    for p in _todos_los_progresos(request.app.state):
+        a = agg.setdefault(p["zona"], {"zona": p["zona"], "estudiantes": 0, "puntos_totales": 0, "cursos_completados": 0})
+        a["estudiantes"] += 1
+        a["puntos_totales"] += p["puntos_totales"]
+        a["cursos_completados"] += p["cursos_completados_total"]
+    zonas = sorted(agg.values(), key=lambda a: (-a["puntos_totales"], a["zona"]))
+    for a in zonas:
+        a["puntos_promedio"] = round(a["puntos_totales"] / a["estudiantes"], 2) if a["estudiantes"] else 0.0
+    return {"zonas": zonas}
+
+
+@router.get("/v1/estudiantes/{doc}/recomendaciones")
+def recomendaciones(doc: str, request: Request):
+    """A7: cursos sugeridos según los 3 factores de mayor riesgo del último ScoreCalculado."""
+    st = request.app.state
+    with st.lock:
+        fila = st.db.execute("SELECT evaluacion_id, factores, calculado_en FROM factores_riesgo WHERE documento_numero=?", (doc,)).fetchone()
+        aprobados = set(cursos_aprobados(st.db, doc))
+    titulos = {c["curso_id"]: c["titulo"] for c in st.catalogo["cursos"]}
+    if fila:
+        factores = json.loads(fila["factores"])
+        sugeridos = d.cursos_recomendados(factores)
+    else:  # aún no hay evaluación: todo el catálogo
+        factores, sugeridos = [], [(c, []) for c in titulos]
+    return {
+        "documento_numero": doc,
+        "evaluacion_id": fila["evaluacion_id"] if fila else None,
+        "calculado_en": fila["calculado_en"] if fila else None,
+        "factores_riesgo": factores,
+        "recomendaciones": [{"curso_id": c, "titulo": titulos[c], "motivos": motivos} for c, motivos in sugeridos if c not in aprobados],
+    }
 
 
 @router.get("/academia", include_in_schema=False)

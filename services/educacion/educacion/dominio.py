@@ -128,3 +128,50 @@ def dia_de(fecha: str) -> str:
 
 def enmascarar(documento: str) -> str:
     return "*" * max(len(documento) - 4, 0) + documento[-4:]
+
+
+# ---------- A7: recomendaciones, retos semanales y ranking por zona ----------
+# Variable de riesgo (SHAP de ScoreCalculado) -> curso que ayuda a mejorarla.
+CURSO_POR_VARIABLE = {
+    "buro_moras_12m": "CUR-002",
+    "buro_puntaje_norm": "CUR-002",
+    "sin_historial_buro": "CUR-002",
+    "carga_cuota_ingreso": "CUR-002",
+    "servicios_puntualidad": "CUR-001",
+    "servicios_antiguedad_anios": "CUR-001",
+    "billetera_ingreso_k": "CUR-001",
+    "ecommerce_devoluciones": "CUR-003",
+    "ecommerce_compras": "CUR-003",
+    "billetera_recargas": "CUR-003",
+}
+TOP_FACTORES = 3
+LECCIONES_RETO_SEMANAL = 2
+PUNTOS_RETO_SEMANAL = 30
+ZONAS = ("URBANA", "PERIURBANA", "RURAL")
+
+
+def factores_de_riesgo(explicacion_shap: list[dict], n: int = TOP_FACTORES) -> list[dict]:
+    """Las n variables que más AUMENTAN el riesgo (contribución SHAP positiva), de mayor a menor."""
+    riesgo = [x for x in explicacion_shap if x["contribucion"] > 0]
+    riesgo.sort(key=lambda x: -x["contribucion"])
+    return [{"variable": x["variable"], "contribucion": round(x["contribucion"], 4)} for x in riesgo[:n]]
+
+
+def cursos_recomendados(factores: list[dict]) -> list[tuple[str, list[str]]]:
+    """[(curso_id, [variables que lo motivan])] en el orden del factor más riesgoso."""
+    r: dict[str, list[str]] = {}
+    for f in factores:
+        curso = CURSO_POR_VARIABLE.get(f["variable"])
+        if curso:
+            r.setdefault(curso, []).append(f["variable"])
+    return list(r.items())
+
+
+def semana_de(dia: str) -> str:
+    from datetime import date
+    anio, semana, _ = date.fromisoformat(dia_de(dia)).isocalendar()
+    return f"{anio}-W{semana:02d}"
+
+
+def reto_cumplido(lecciones_en_semana: int) -> bool:
+    return lecciones_en_semana >= LECCIONES_RETO_SEMANAL

@@ -21,16 +21,16 @@ sin downtime y un **libro mayor de auditoría inmutable** para la Superintendenc
 
 | MVP | Incisos | Peso | Estado en este entregable | Evidencias |
 |---|---|---|---|---|
-| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **Pendiente**: `solicitudes` (P1) y `scoring` (P2) aún en esqueleto en `main` (19:42) | E-1.1 … E-1.8 |
+| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **Pendiente**: `scoring` (P2) en curso (120 pruebas en verde, falta su API); `solicitudes` (P1) aún en esqueleto (19:56) | E-1.1 … E-1.8 |
 | MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **Parcial**: `desembolsos` (50 pruebas) y `cobranza` (51) completos con nivel avanzado; el E2E necesita `solicitudes` | E-2.1 … E-2.6 |
-| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **Parcial**: `fraude` (47 pruebas) e `inversionistas` (35) completos con nivel avanzado; falta `educacion` (P2) | E-3.1 … E-3.6 |
+| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **Parcial**: `fraude` (47 pruebas), `inversionistas` (35) y `educacion` (25) completos; el E2E necesita `solicitudes` | E-3.1 … E-3.6 |
 | MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado y probado** (30 pruebas + E2E propio; demo activo-activo validada) | E-4.1 … E-4.5 |
 | Transversal | Carga, E2E y CI | — | **Parcial** (load test y E2E de MVP 1–3 esperan a `solicitudes` y `scoring`) | E-5.1 … E-5.3 |
 
-**Declaración honesta (H8), corte 19:42:** en `main` están completos y con pruebas en verde
-`auditoria` (P5), `desembolsos` y `cobranza` (P3) y `fraude` e `inversionistas` (P4), todos con su
-nivel avanzado (`python tools/test_all.py`: TODO EN VERDE). Faltan `solicitudes` (P1), `scoring` y
-`educacion` (P2), que siguen como esqueletos; por eso los E2E de los MVPs 1–3 todavía no se pueden
+**Declaración honesta (H8), corte 19:56:** en `main` están completos y con pruebas en verde
+`auditoria` (P5), `desembolsos` y `cobranza` (P3), `fraude` e `inversionistas` (P4) y `educacion` (P2), con su
+nivel avanzado (`python tools/test_all.py`: TODO EN VERDE). `scoring` (P2) va avanzado (120 pruebas)
+y falta `solicitudes` (P1), que sigue como esqueleto; por eso los E2E de los MVPs 1–3 todavía no se pueden
 ejecutar. El MVP 4 se declara **logrado**; los MVPs 2 y 3 **parciales** (servicios probados, E2E
 pendiente) y el MVP 1 **pendiente**. Esta tabla se actualiza cada vez que un paquete llega a `main`.
 
@@ -317,15 +317,21 @@ CSV en Excel. Resultado: **pendiente de la revisión humana (H7/H8)**.
 
 ## 8. Evidencias
 
-Capturas generadas con la salida real del sistema (`python tools/generar_capturas.py`):
+Capturas de pantalla reales (PNG) tomadas del sistema levantado:
 
 | Evidencia | Archivo | Contenido |
 |---|---|---|
-| E-4.1 | `capturas/E-4.1_traza_completa.svg` | Traza completa con variables, pesos, SHAP, decisión y firmas |
-| E-4.2 | `capturas/E-4.2_cadena_valida.svg` | `GET /v1/verificacion/cadena` con `valida: true` |
-| E-4.3 | `capturas/E-4.3_manipulacion_detectada.svg` | Manipulación detectada en la secuencia exacta y restauración |
-| E-4.4 | `capturas/E-4.4_reporte_superintendencia_firmado.svg` | Reporte firmado y acuse `SUP-ACK-…` |
-| E-4.5 | `capturas/E-4.5_reporte_sesgo.svg` | Reporte de sesgo (4/5 + z) |
+| E-4.1 | `capturas/E-4.1_traza_y_firmas.png` | Consola con traza, variables, pesos, SHAP, decisión y firmas |
+| E-4.2 | `capturas/E-4.2_cadena_valida.png` | `GET /v1/verificacion/cadena` con `valida: true` |
+| E-4.3 | `capturas/E-4.3_manipulacion_detectada.png` | Consola con `Cadena inválida · primer error en #21` |
+| E-4.4 | `capturas/E-4.4_reporte_firmado.png` y `E-4.4b_acuse_superintendencia.png` | Reporte firmado y acuse `SUP-ACK-…` |
+| E-4.5 | `capturas/E-4.5_reporte_sesgo.png` | Reporte de sesgo (4/5 + z) |
+| E-5.2 | `capturas/E-5.2_pruebas.png` | `tools/test_all.py` + E2E del MVP 4 en verde |
+| E-5.3 | `capturas/E-5.3_ci.png` | Workflow `CI NeoLend` en verde |
+| E-6.1 | `capturas/E-6.1_region_b.png` | Eventos de la región A visibles en la auditoría de la región B |
+
+El estado final de cada MVP se declara en `docs/entregable/informe/datos.tex` (H8), que es lo que
+entra al PDF; este Markdown queda como respaldo legible.
 
 Las capturas E-1.x, E-2.x, E-3.x y E-5.x dependen de los paquetes P1–P4 y deben tomarlas sus
 dueños cuando sus servicios estén implementados (H7). El listado completo está en
@@ -337,7 +343,7 @@ dueños cuando sus servicios estén implementados (H7). El listado completo est�
 |---|---|---|---|
 | MVP 1 | No ejecutables todavía: `solicitudes`/`scoring` en esqueleto | E-1.x pendientes | **Pendiente** |
 | MVP 2 | Servicios con 101 pruebas en verde; E2E espera a `solicitudes` | E-2.x pendientes | **Parcial** |
-| MVP 3 | `fraude` 47 y `inversionistas` 35 pruebas en verde; falta `educacion`; E2E espera a `solicitudes` | E-3.x pendientes | **Parcial** |
+| MVP 3 | `fraude` 47, `inversionistas` 35 y `educacion` 25 pruebas en verde; E2E espera a `solicitudes` | E-3.x pendientes | **Parcial** |
 | MVP 4 | `test_mvp4_auditoria.py`: 2 passed + 30 pruebas de servicio | E-4.1 … E-4.5 listas | **Logrado** |
 | Transversal | Load test y E2E esperan al MVP 1 | E-5.2 (pruebas P5) lista; E-5.1/E-5.3 pendientes | **Parcial** |
 
