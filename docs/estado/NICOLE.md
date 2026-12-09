@@ -55,7 +55,9 @@ SQLite que el resto del servicio → ahora comparten `db_lock`; (2) un error al 
 **Pendiente (lo hace una PERSONA o la siguiente sesión):**
 - [ ] Pruebas manuales de la sección 8 de `docs/equipo/NICOLE.md` (CB en vivo, modo lento, blue/green, academia, FABIO 590→624).
 - [ ] Capturas E-1.6, E-1.7, E-1.8, E-3.5, E-3.6 en `docs/entregable/capturas/` (nombres en `docs/entregable/EVIDENCIAS.md`).
-- [ ] CP3: `python tools/run_all.py` + `python tools/test_all.py --e2e` con TODO el sistema (depende de P1, P3, P4 y P5).
+- [ ] CP3: `python tools/test_all.py --e2e` con TODO el sistema dio **23 passed, 1 failed**. La falla es
+  `test_mvp4_auditoria_independiente_de_punta_a_punta` (firma de prueba vs. clave real de scoring); no es de scoring.
+  Ver la nota en `docs/coordinacion/cambios/*-NICOLE-firma-scoring-e2e-auditoria.md` y avisar a P4 y P5.
 
 **Limitaciones conocidas (no bloquean; mejoras posibles):**
 - Sin *outbox* (ADR-006): si el bus está caído, el `ScoreCalculado` se pierde (queda en el log). Mejora: tabla outbox + reintento.
