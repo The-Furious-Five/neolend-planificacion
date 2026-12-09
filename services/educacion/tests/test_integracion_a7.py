@@ -81,3 +81,25 @@ def test_ranking_por_zona(cliente):
     assert zonas["PERIURBANA"]["puntos_totales"] == 20 + 30 and zonas["URBANA"]["estudiantes"] == 1
     assert [z["zona"] for z in cliente.get("/v1/ranking/zonas").json()["zonas"]][0] == "PERIURBANA"
     assert cliente.get("/v1/ranking", params={"zona": "LUNAR"}).status_code == 422
+
+
+def test_score_viejo_del_mismo_segundo_con_otro_formato_no_pisa(cliente):
+    """calculado_en admite fracción opcional: 23:30:00Z es ANTERIOR a 23:30:00.500Z (no se compara como texto)."""
+    cliente.post("/v1/eventos/entrantes", json=score_calculado(BRUNO, "2026-12-08T23:30:00.500Z"))
+    viejo = score_calculado(BRUNO, "2026-12-08T23:30:00Z")
+    viejo["datos"]["explicacion_shap"] = [
+        {**x, "contribucion": 5.0 if x["variable"] == "ecommerce_devoluciones" else x["contribucion"]} for x in viejo["datos"]["explicacion_shap"]]
+    assert cliente.post("/v1/eventos/entrantes", json=viejo).status_code == 200
+    j = cliente.get(f"/v1/estudiantes/{BRUNO}/recomendaciones").json()
+    assert j["factores_riesgo"][0]["variable"] == "buro_moras_12m"
+
+
+def test_score_mas_nuevo_si_reemplaza(cliente):
+    cliente.post("/v1/eventos/entrantes", json=score_calculado(BRUNO, "2026-12-08T23:30:00.000Z"))
+    nuevo = score_calculado(BRUNO, "2026-12-09T10:00:00.000Z")
+    nuevo["datos"]["explicacion_shap"] = [
+        {**x, "contribucion": 5.0 if x["variable"] == "ecommerce_devoluciones" else x["contribucion"]} for x in nuevo["datos"]["explicacion_shap"]]
+    cliente.post("/v1/eventos/entrantes", json=nuevo)
+    j = cliente.get(f"/v1/estudiantes/{BRUNO}/recomendaciones").json()
+    assert j["factores_riesgo"][0]["variable"] == "ecommerce_devoluciones"
+    assert [c["curso_id"] for c in j["recomendaciones"]][0] == "CUR-003"

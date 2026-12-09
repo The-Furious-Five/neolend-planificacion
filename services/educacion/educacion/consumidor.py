@@ -6,7 +6,7 @@ from fastapi import APIRouter, Request
 
 from neolend_common.contratos import ContratoInvalido
 from neolend_common.eventos import validar_evento
-from neolend_common.tiempo import ahora_iso
+from neolend_common.tiempo import ahora_iso, desde_iso
 
 from . import dominio as d
 from .api import error
@@ -29,9 +29,11 @@ def recibir(evento: dict, request: Request):
             return {"estado": "DUPLICADO"}
         con.execute("INSERT INTO eventos_procesados VALUES (?,?)", (evento["evento_id"], ahora_iso()))
         factores = d.factores_de_riesgo(x["explicacion_shap"])
-        # upsert solo si este score es igual o más nuevo que el guardado (el bus puede reentregar en otro orden tras un fallo)
-        con.execute("""INSERT INTO factores_riesgo (documento_numero, evaluacion_id, factores, calculado_en) VALUES (?,?,?,?)
-                       ON CONFLICT(documento_numero) DO UPDATE SET evaluacion_id=excluded.evaluacion_id, factores=excluded.factores,
-                       calculado_en=excluded.calculado_en WHERE excluded.calculado_en >= factores_riesgo.calculado_en""",
+        # Solo se reemplaza si este score es igual o más nuevo que el guardado (otra región o una reentrega pueden llegar
+        # en otro orden). Se compara como fecha y no como texto: la fracción de segundo es opcional en el contrato.
+        previo = con.execute("SELECT calculado_en FROM factores_riesgo WHERE documento_numero=?", (x["documento_numero"],)).fetchone()
+        if previo and desde_iso(x["calculado_en"]) < desde_iso(previo[0]):
+            return {"estado": "PROCESADO", "factores_riesgo": None, "motivo": "hay un ScoreCalculado más reciente"}
+        con.execute("INSERT OR REPLACE INTO factores_riesgo (documento_numero, evaluacion_id, factores, calculado_en) VALUES (?,?,?,?)",
                     (x["documento_numero"], x["evaluacion_id"], json.dumps(factores), x["calculado_en"]))
     return {"estado": "PROCESADO", "factores_riesgo": [f["variable"] for f in factores]}
