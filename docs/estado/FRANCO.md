@@ -4,7 +4,7 @@
 
 > Solo Franco (o su agente) edita este archivo. Actualízalo en cada checkpoint.
 
-- [x] Preparación (doctor en verde, primer push)
+- [x] Preparación (entorno y primer push; `doctor.py` no corre en Python 3.10, ver abajo)
 - [x] T1 **(OBLIGATORIA)**
 - [x] T2 **(OBLIGATORIA)**
 - [x] T3
@@ -28,7 +28,8 @@
 
 ## Resultado de pruebas (pega la última línea)
 - CP1 (19:50): fraude 47 passed · inversionistas 35 passed (E2E pendientes: falta `solicitudes` en main)
-- CP2 (20:25):
+- CP2 (20:25): E2E del MVP 3 **5/5** con todos los servicios reales. Total en el PC de Jhon (Windows): 21/24; fallan 2 del MVP 2 por `ReadTimeout` (en el CI no fallan) y `test_mvp4_auditoria_independiente_de_punta_a_punta` (P5, ya reportada)
+- Capturas (20:24): E-3.1 a E-3.4 y E-6.2, tomadas sobre `main` con scoring real. Casos creados por API; la mora de E-3.3 sale de `evaluar-cartera` con fecha de corte 2027-02-12
 - CP3 (20:45):
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
