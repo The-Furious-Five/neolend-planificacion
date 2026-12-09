@@ -23,7 +23,9 @@
 - [x] A7
 
 ## Pruebas manuales
-- [ ] Mi lista de la sección 8 (hora: __:__)
+- [x] Mi lista de la sección 8 (hora: 20:44, hecha por Jhon): sin bugs
+  - Red de fraude probada con ELENA, CARLA y ANA con el mismo celular (la tercera queda en revisión). La app rellena el celular al elegir la persona: hay que cambiarlo después.
+  - La mora del punto 6 se generó por API (`evaluar-cartera`, fecha de corte 2027-02-12); Jhon revisó el resultado en el portal.
 - [ ] Prueba cruzada recibida y bugs resueltos
 
 ## Resultado de pruebas (pega la última línea)
