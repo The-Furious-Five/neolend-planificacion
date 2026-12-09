@@ -7,7 +7,8 @@ RAIZ_SERVICIO = Path(__file__).resolve().parents[1]
 
 
 def _env(nombre: str, defecto: str) -> str:
-    return os.environ.get(nombre, defecto)
+    # Windows resuelve localhost primero a ::1 y uvicorn solo escucha IPv4: ~2 s por llamada.
+    return os.environ.get(nombre, defecto).replace("//localhost:", "//127.0.0.1:")
 
 
 @dataclass

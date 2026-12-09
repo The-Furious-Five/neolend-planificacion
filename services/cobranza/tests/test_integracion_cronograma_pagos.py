@@ -46,6 +46,16 @@ def test_solicitudes_caido_responde_503(cliente):
     assert r.status_code == 503
 
 
+def test_solicitud_inexistente_va_a_dlq_y_no_bloquea_la_cola(cliente):
+    """Un 404 de solicitudes no es transitorio: 4xx (DLQ) en vez de 503, o el bus reintenta para siempre en orden."""
+    def no_existe(_):
+        from cobranza.adaptadores import SolicitudNoEncontrada
+        raise SolicitudNoEncontrada("No existe la solicitud")
+    cliente.app.state.externos.datos_solicitud = no_existe
+    r = cliente.post("/v1/eventos/entrantes", json=desembolso())
+    assert r.status_code == 422 and r.json()["error"]["codigo"] == "SOLICITUD_NO_ENCONTRADA"
+
+
 def test_pagar_cuota_1(cliente, bus):
     cid = crear_prestamo(cliente)
     r = pagar(cliente, cid, 53.56)

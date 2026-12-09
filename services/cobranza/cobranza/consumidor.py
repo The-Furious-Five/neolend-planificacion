@@ -6,7 +6,7 @@ from neolend_common.eventos import validar_evento
 from neolend_common.tiempo import ahora_iso
 
 from . import dominio as d
-from .adaptadores import ExternoNoDisponible
+from .adaptadores import ExternoNoDisponible, SolicitudNoEncontrada
 from .api import ACTIVOS, cuotas_sin_pagos, datos_cronograma, encolar, error, prestamo, tras_commit
 
 router = APIRouter()
@@ -32,6 +32,8 @@ def recibir(evento: dict, request: Request):
                 resultado = curso_completado(st, evento)
         except ExternoNoDisponible as e:
             return error(503, "DEPENDENCIA_NO_DISPONIBLE", str(e))  # 5xx -> el bus reintenta
+        except SolicitudNoEncontrada as e:
+            return error(422, "SOLICITUD_NO_ENCONTRADA", str(e))  # 4xx -> DLQ, no bloquea la cola en orden
         tras_commit(st)
         return resultado
 

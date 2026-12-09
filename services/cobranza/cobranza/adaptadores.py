@@ -13,10 +13,16 @@ class ExternoNoDisponible(Exception):
     pass
 
 
+class SolicitudNoEncontrada(Exception):
+    """404 de solicitudes: no es transitorio, no se reintenta."""
+
+
 class Externos:
     def __init__(self, config):
         self.config = config
         self.fake = config.modo_externos != "http"
+        # Un cliente reutilizado: cada httpx.post suelto crea un cliente nuevo (~0,7 s en Windows).
+        self.http = httpx.Client()
         self.notificaciones: list[dict] = []  # lo enviado en modo fake (para pruebas)
         self.reportes_buro: list[dict] = []
         # Datos del crédito en modo fake: SPEC §1 (tasa 0,02 y plazo 6). Las pruebas pueden cambiarlos.
@@ -27,7 +33,9 @@ class Externos:
         if self.fake:
             return dict(self.solicitud_fake)
         try:
-            r = httpx.get(f"{self.config.solicitudes_url}/v1/solicitudes/{solicitud_id}", timeout=5)
+            r = self.http.get(f"{self.config.solicitudes_url}/v1/solicitudes/{solicitud_id}", timeout=5)
+            if r.status_code == 404:
+                raise SolicitudNoEncontrada(f"No existe la solicitud {solicitud_id}")
             r.raise_for_status()
             s = r.json()
         except (httpx.HTTPError, ValueError) as e:
@@ -46,7 +54,7 @@ class Externos:
             self.notificaciones.append({"canal": canal, **cuerpo, "notificacion_id": nuevo_id("NOT")})
             return "ENVIADO"
         try:
-            r = httpx.post(f"{self.config.simulador_url}/v1/notificaciones/{canal.lower()}", json=cuerpo, timeout=5)
+            r = self.http.post(f"{self.config.simulador_url}/v1/notificaciones/{canal.lower()}", json=cuerpo, timeout=5)
             r.raise_for_status()
             return r.json().get("estado", "ENVIADO")
         except (httpx.HTTPError, ValueError) as e:
@@ -59,7 +67,7 @@ class Externos:
             self.reportes_buro.append({"periodo": periodo, "registros": registros})
             return f"BURO-ACK-{len(self.reportes_buro):06d}"
         try:
-            r = httpx.post(f"{self.config.simulador_url}/v1/buro/reportes", json={"periodo": periodo, "registros": registros}, timeout=10)
+            r = self.http.post(f"{self.config.simulador_url}/v1/buro/reportes", json={"periodo": periodo, "registros": registros}, timeout=10)
             r.raise_for_status()
             return r.json().get("acuse")
         except (httpx.HTTPError, ValueError) as e:
