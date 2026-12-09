@@ -16,7 +16,7 @@
 - [x] A3: control de sesgo en /desplegar (500 sintéticos, tasa A/B por genero y zona, impacto dispar ≥ 0,8 o 422 SESGO_DETECTADO). v1 y v2 pasan (≈0,93); modelo con peso artificial de zona rechazado (152 passed)
 - [x] A4: GET /v1/monitoreo/psi?n=N (10 cubetas 300–850, referencia = 500 sintéticos con el modelo activo; alerta si PSI > 0,25). Misma población PSI ≈ 0; BRUNO ×30 dispara alerta (159 passed)
 - [x] A5: refresh-ahead (entrada de 20–24 h con CB CERRADO: responde CACHE y refresca en segundo plano, una vez por documento; si el refresco falla se conserva la caché) (164 passed)
-- [ ] A6
+- [x] A6: GET /metrics (texto Prometheus 0.0.4): scoring_evaluaciones_total{color}, histograma scoring_evaluacion_duracion_segundos, scoring_circuito_estado (0/1/2), scoring_cache_aciertos_total, extra cache_fallos y modelo_activo (168 passed)
 - [x] A7: educacion consume `ScoreCalculado` → `GET /v1/estudiantes/{doc}/recomendaciones` (BRUNO → CUR-002, CUR-001), reto semanal (2 lecciones en la semana ISO = +30, una vez), `GET /v1/ranking?zona=` y `GET /v1/ranking/zonas` `37 passed`
 
 ## Pruebas manuales

@@ -2,7 +2,7 @@
 import re
 
 from fastapi import APIRouter, Body, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 
 from neolend_common.contratos import ContratoInvalido
 
@@ -115,3 +115,9 @@ def comparacion(request: Request):
 @router.get("/v1/monitoreo/psi")
 def monitoreo_psi(request: Request, n: int = Query(100, ge=1, le=10000)):
     return _svc(request).monitoreo_psi(n)
+
+
+# ---------------------------------------------------------------- métricas Prometheus (A6)
+@router.get("/metrics")
+def metrics(request: Request):
+    return PlainTextResponse(_svc(request).texto_metricas(), media_type="text/plain; version=0.0.4")

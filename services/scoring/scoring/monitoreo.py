@@ -78,3 +78,52 @@ def psi(referencia, actual) -> float:
     r, a = distribucion(referencia), distribucion(actual)
     total = sum((max(ai, _EPS) - max(ri, _EPS)) * math.log(max(ai, _EPS) / max(ri, _EPS)) for ri, ai in zip(r, a))
     return round(total, 6)
+
+
+# ---------------------------------------------------------------- A6: métricas Prometheus
+LIMITES_LATENCIA_S = (0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0, 10.0, 20.0, 30.0, 60.0)
+
+
+class Metricas:
+    """Contadores de proceso (no se reinician con el canary)."""
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self.evaluaciones = {c: 0 for c in COLORES}
+        self.cubetas = [0] * len(LIMITES_LATENCIA_S)   # no acumuladas; se acumulan al exponer
+        self.suma_s = 0.0
+        self.cuenta = 0
+
+    def observar(self, color: str, duracion_s: float) -> None:
+        with self._lock:
+            self.evaluaciones[color] += 1
+            self.suma_s += duracion_s
+            self.cuenta += 1
+            for i, limite in enumerate(LIMITES_LATENCIA_S):
+                if duracion_s <= limite:
+                    self.cubetas[i] += 1
+                    break
+
+    def texto(self, estado_circuito: int, cache_aciertos: int, cache_fallos: int, activo: str, version_activa: str) -> str:
+        with self._lock:
+            l = ["# HELP scoring_evaluaciones_total Evaluaciones de scoring completadas por color de modelo.",
+                 "# TYPE scoring_evaluaciones_total counter"]
+            l += [f'scoring_evaluaciones_total{{color="{c}"}} {n}' for c, n in self.evaluaciones.items()]
+            l += ["# HELP scoring_evaluacion_duracion_segundos Latencia de POST /v1/evaluaciones.",
+                  "# TYPE scoring_evaluacion_duracion_segundos histogram"]
+            acumulado = 0
+            for limite, n in zip(LIMITES_LATENCIA_S, self.cubetas):
+                acumulado += n
+                l.append(f'scoring_evaluacion_duracion_segundos_bucket{{le="{limite:g}"}} {acumulado}')
+            l.append(f'scoring_evaluacion_duracion_segundos_bucket{{le="+Inf"}} {self.cuenta}')
+            l.append(f"scoring_evaluacion_duracion_segundos_sum {self.suma_s:.6f}")
+            l.append(f"scoring_evaluacion_duracion_segundos_count {self.cuenta}")
+        l += ["# HELP scoring_circuito_estado Estado del circuit breaker del buró (0 CERRADO, 1 SEMI_ABIERTO, 2 ABIERTO).",
+              "# TYPE scoring_circuito_estado gauge", f"scoring_circuito_estado {estado_circuito}",
+              "# HELP scoring_cache_aciertos_total Consultas al buró resueltas con la caché fresca.",
+              "# TYPE scoring_cache_aciertos_total counter", f"scoring_cache_aciertos_total {cache_aciertos}",
+              "# HELP scoring_cache_fallos_total Consultas al buró sin caché fresca.",
+              "# TYPE scoring_cache_fallos_total counter", f"scoring_cache_fallos_total {cache_fallos}",
+              "# HELP scoring_modelo_activo Modelo activo (blue/green).",
+              "# TYPE scoring_modelo_activo gauge", f'scoring_modelo_activo{{color="{activo}",version="{version_activa}"}} 1']
+        return "\n".join(l) + "\n"

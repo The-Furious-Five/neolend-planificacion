@@ -13,10 +13,10 @@ from neolend_common.tiempo import ahora_iso
 
 from .adaptadores import AdaptadorBuroSOAP, AdaptadorFuentes
 from .modelo_referencia import VARIABLES, calcular_variables, puntuar
-from .monitoreo import N_CUBETAS, PUNTAJE_MIN, ANCHO_CUBETA, UMBRAL_PSI, EstadisticasModelos, distribucion, psi
+from .monitoreo import Metricas, N_CUBETAS, PUNTAJE_MIN, ANCHO_CUBETA, UMBRAL_PSI, EstadisticasModelos, distribucion, psi
 from .sesgo import puntajes_muestra
 from .registro_modelos import RegistroModelos
-from .resiliencia import CacheBuro, CircuitBreaker, ProtectorBuro, RateLimiter
+from .resiliencia import CODIGO_ESTADO, CacheBuro, CircuitBreaker, ProtectorBuro, RateLimiter
 
 log = logging.getLogger("scoring.servicio")
 
@@ -37,6 +37,7 @@ class ServicioScoring:
         self.registro = RegistroModelos(config.modelo_inicial, config.dir_modelos)
         self.estadisticas = EstadisticasModelos(ventana=50)
         self._canary_lock = threading.Lock()
+        self.metricas = Metricas()
 
     # ------------------------------------------------------------ fuentes
     async def _fuente_rest(self, nombre: str, coro):
@@ -114,7 +115,13 @@ class ServicioScoring:
         evaluacion["firma"] = self.firmador.firmar(evaluacion)
         self._guardar(evaluacion)
         await asyncio.to_thread(self._publicar_score, evaluacion)
+        self.metricas.observar(color, time.monotonic() - t0)
         return evaluacion
+
+    def texto_metricas(self) -> str:
+        activo, modelo = self.registro.tomar()
+        return self.metricas.texto(CODIGO_ESTADO[self.cb.estado], self.cache.aciertos, self.cache.fallos,
+                                   activo, modelo["version"])
 
     def _guardar(self, e: dict) -> None:
         with self.db_lock:
