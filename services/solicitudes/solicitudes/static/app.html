@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b6e4f">
+  <title>NeoLend · Solicita tu crédito</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/estilos.css">
+  <style>
+    body { min-height: 100vh; display: flex; justify-content: center; }
+    .telefono { width: 100%; max-width: 420px; min-height: 100vh; background: var(--superficie); display: flex; flex-direction: column; }
+    @media (min-width: 480px) {
+      body { padding: 24px 0; align-items: flex-start; }
+      .telefono { min-height: 0; border-radius: 28px; box-shadow: var(--sombra); overflow: hidden; border: 1px solid var(--borde); }
+    }
+    .barra { background: var(--tinta); color: #fff; padding: 1rem 1.25rem; display: flex; align-items: center; gap: .65rem; }
+    .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #18a874, #0b6e4f); display: grid; place-items: center; font-weight: 800; }
+    .barra strong { display: block; font-size: 1.05rem; letter-spacing: .01em; }
+    .barra small { color: #b7cdc3; font-size: .78rem; }
+    .contenido { padding: 1.25rem; flex: 1; }
+    .titulo { font-size: 1.45rem; margin-bottom: .3rem; }
+    .bajada { color: var(--suave); margin: 0 0 1.25rem; }
+    .documento { position: relative; border: 2px dashed var(--borde); border-radius: var(--radio); background: var(--superficie-2); min-height: 132px; display: grid; place-items: center; text-align: center; padding: .8rem; cursor: pointer; overflow: hidden; }
+    .documento:focus-within, .documento:hover { border-color: var(--marca); }
+    .documento input { position: absolute; inset: 0; opacity: 0; cursor: pointer; min-height: 0; }
+    .documento img { max-width: 100%; max-height: 150px; border-radius: 8px; }
+    .documento .placeholder { color: var(--suave); font-size: .92rem; }
+    .documento .placeholder b { display: block; color: var(--marca); font-size: 1rem; margin-bottom: .15rem; }
+    .acciones-doc { display: flex; gap: .5rem; margin-top: .6rem; }
+    .acciones-doc .boton { flex: 1; min-height: 44px; padding: .55rem .8rem; font-size: .92rem; }
+    .lista-prueba { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .6rem; }
+    .lista-prueba button { text-align: left; font: inherit; border: 1.5px solid var(--borde); background: var(--superficie); border-radius: 10px; padding: .55rem .65rem; min-height: 48px; cursor: pointer; }
+    .lista-prueba button:hover, .lista-prueba button:focus-visible { border-color: var(--marca); outline: none; }
+    .lista-prueba b { display: block; font-size: .9rem; }
+    .lista-prueba span { font-size: .75rem; color: var(--suave); }
+    .fila { display: grid; grid-template-columns: 1.3fr 1fr; gap: .75rem; }
+    .prefijo { position: relative; }
+    .prefijo span { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: var(--suave); font-weight: 700; font-size: .85rem; }
+    .prefijo input { padding-left: 3.1rem; }
+    .estimacion { margin: -.4rem 0 1rem; font-size: .85rem; color: var(--suave); }
+    .canales { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin-bottom: .75rem; }
+    .canales label { margin: 0; }
+    .canales input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+    .canales span { display: grid; place-items: center; text-align: center; min-height: 48px; border: 1.5px solid var(--borde); border-radius: 10px; font-size: .84rem; font-weight: 700; padding: .4rem; cursor: pointer; }
+    .canales input:checked + span { border-color: var(--marca); background: var(--marca-tenue); color: var(--marca-fuerte); }
+    .canales input:focus-visible + span { box-shadow: 0 0 0 3px var(--marca-tenue); }
+    .legal { font-size: .76rem; color: var(--suave); text-align: center; margin: .75rem 0 0; }
+    /* Progreso */
+    .cronometro { text-align: center; padding: 1.5rem 0 1rem; }
+    .cronometro output { display: block; font-size: 3.1rem; font-weight: 800; letter-spacing: -.02em; color: var(--tinta); font-variant-numeric: tabular-nums; }
+    .cronometro small { color: var(--suave); }
+    .sla { display: block; height: 6px; background: var(--superficie-2); border-radius: 99px; margin: .8rem 0 0; overflow: hidden; }
+    .sla i { display: block; height: 100%; width: 0; background: var(--marca); transition: width .2s linear; }
+    .pasos { list-style: none; padding: 0; margin: 1rem 0; }
+    .pasos li { display: flex; align-items: center; gap: .8rem; padding: .8rem .9rem; border-radius: 12px; color: var(--suave); font-weight: 600; }
+    .pasos li::before { content: ""; width: 24px; height: 24px; flex: none; border-radius: 50%; border: 2px solid var(--borde); background: var(--superficie); }
+    .pasos li.activo { color: var(--texto); background: var(--superficie-2); }
+    .pasos li.activo::before { border-color: var(--marca); border-top-color: transparent; animation: girar .8s linear infinite; }
+    .pasos li.hecho { color: var(--texto); }
+    .pasos li.hecho::before { border-color: var(--ok); background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat; }
+    @keyframes girar { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .pasos li.activo::before { animation: none; } }
+    .ref { font-size: .78rem; color: var(--suave); text-align: center; word-break: break-all; }
+    /* Resultado */
+    .resultado { text-align: center; padding-top: .5rem; }
+    .icono { width: 68px; height: 68px; border-radius: 50%; margin: .5rem auto 1rem; display: grid; place-items: center; font-size: 2rem; font-weight: 800; }
+    .icono.ok { background: var(--ok-tenue); color: var(--ok); }
+    .icono.revision { background: var(--revision-tenue); color: var(--revision); }
+    .icono.rechazo { background: var(--rechazo-tenue); color: var(--rechazo); }
+    .resultado h2 { font-size: 1.4rem; margin-bottom: .4rem; }
+    .resultado p { color: var(--suave); margin: .3rem 0 1rem; }
+    .monto-grande { font-size: 2.3rem; font-weight: 800; color: var(--tinta); margin: .2rem 0 1rem; font-variant-numeric: tabular-nums; }
+    .detalle { text-align: left; background: var(--superficie-2); border-radius: var(--radio); padding: .3rem 1rem; margin: 0 0 1.2rem; }
+    .detalle div { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: 1px solid var(--borde); }
+    .detalle div:last-child { border-bottom: 0; }
+    .detalle dt { color: var(--suave); }
+    .detalle dd { margin: 0; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .sello-tiempo { display: inline-block; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+<main class="telefono">
+  <header class="barra">
+    <div class="logo" aria-hidden="true">N</div>
+    <div><strong>NeoLend</strong><small>Crédito digital en minutos</small></div>
+  </header>
+
+  <!-- 1. Formulario -->
+  <section id="vista-formulario" class="contenido">
+    <h1 class="titulo">Solicita tu crédito</h1>
+    <p class="bajada">Solo sube la foto de tu documento de identidad. Nosotros nos encargamos del resto.</p>
+    <form id="formulario" novalidate>
+      <div class="campo">
+        <label for="archivo">Foto de tu documento de identidad</label>
+        <div class="documento" id="zona-documento">
+          <input id="archivo" type="file" accept="image/*,.svg" aria-describedby="error-documento">
+          <div class="placeholder" id="placeholder-documento"><b>Toca para subir una foto</b>Cédula de identidad, por ambos lados si es posible</div>
+        </div>
+        <div class="acciones-doc">
+          <button type="button" id="btn-prueba" class="boton boton-secundario" aria-expanded="false" aria-controls="lista-prueba">Usar documento de prueba</button>
+        </div>
+        <div id="lista-prueba" class="lista-prueba oculto"></div>
+        <div class="error-campo" id="error-documento" role="alert"></div>
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="monto">Monto</label>
+          <div class="prefijo"><span>USD</span><input id="monto" type="number" inputmode="decimal" min="50" max="5000" step="10" value="300" required aria-describedby="error-monto"></div>
+          <div class="error-campo" id="error-monto" role="alert"></div>
+        </div>
+        <div class="campo">
+          <label for="plazo">Plazo</label>
+          <select id="plazo"></select>
+        </div>
+      </div>
+      <p class="estimacion" id="estimacion"></p>
+
+      <div class="campo">
+        <label for="telefono">Número de celular</label>
+        <input id="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+591 7xxxxxxx" required aria-describedby="error-telefono">
+        <div class="error-campo" id="error-telefono" role="alert"></div>
+      </div>
+      <div class="campo">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required aria-describedby="error-email">
+        <div class="error-campo" id="error-email" role="alert"></div>
+      </div>
+
+      <fieldset class="campo" style="border:0;padding:0;margin:0 0 1rem">
+        <legend style="font-weight:600;font-size:.9rem;margin-bottom:.35rem;padding:0">¿Dónde quieres recibir el dinero?</legend>
+        <div class="canales">
+          <label><input type="radio" name="canal" value="BILLETERA" checked><span>Billetera móvil</span></label>
+          <label><input type="radio" name="canal" value="BANCO"><span>Cuenta bancaria</span></label>
+          <label><input type="radio" name="canal" value="CORRESPONSAL"><span>Efectivo en agente</span></label>
+        </div>
+        <div class="fila" style="grid-template-columns:1fr 1.2fr">
+          <div><label for="proveedor" class="pequeno">Entidad</label><select id="proveedor"></select></div>
+          <div>
+            <label for="cuenta" class="pequeno" id="etiqueta-cuenta">Número de la billetera</label>
+            <input id="cuenta" type="text" inputmode="numeric" required aria-describedby="error-cuenta">
+          </div>
+        </div>
+        <div class="error-campo" id="error-cuenta" role="alert"></div>
+      </fieldset>
+
+      <div id="error-general" class="aviso aviso-error oculto" role="alert"></div>
+      <button type="submit" id="btn-solicitar" class="boton boton-primario boton-bloque" style="margin-top:.5rem">Solicitar</button>
+      <p class="legal">Al solicitar autorizas la verificación de tu identidad y la consulta de tu información financiera y de pagos.</p>
+    </form>
+  </section>
+
+  <!-- 2. Progreso -->
+  <section id="vista-progreso" class="contenido oculto" aria-live="polite">
+    <div class="cronometro">
+      <output id="crono" aria-label="Tiempo transcurrido">00:00.0</output>
+      <small>Respuesta en menos de 90 segundos</small>
+      <span class="sla" aria-hidden="true"><i id="barra-sla"></i></span>
+    </div>
+    <ol class="pasos">
+      <li id="paso-identidad">Verificando identidad</li>
+      <li id="paso-evaluacion">Evaluando</li>
+      <li id="paso-decision">Decisión</li>
+    </ol>
+    <p class="ref">Solicitud <span id="ref-progreso"></span></p>
+  </section>
+
+  <!-- 3. Resultado -->
+  <section id="vista-resultado" class="contenido oculto" aria-live="polite"></section>
+</main>
+
+<script src="/static/comun.js"></script>
+<script>
+"use strict";
+(() => {
+  const CLAVE_LOCAL = "neolend.solicitud";
+  const EN_PROCESO = new Set(["RECIBIDA", "EN_EVALUACION"]);
+  const FINALES = new Set(["APROBADA", "RECHAZADA", "DESEMBOLSADA", "DESEMBOLSO_FALLIDO"]);
+  const SLA_S = 90;
+  const PROVEEDORES = {
+    BILLETERA: [["BILLETERA_A", "Billetera A"], ["BILLETERA_B", "Billetera B"]],
+    BANCO: [["BANCO_UNION", "Banco Unión"]],
+    CORRESPONSAL: [["CORRESPONSAL_RED_1", "Red de agentes 1"]],
+  };
+  const ETIQUETA_CUENTA = { BILLETERA: "Número de la billetera", BANCO: "Número de cuenta", CORRESPONSAL: "Celular para el código de retiro" };
+  const $ = (id) => document.getElementById(id);
+
+  let imagenBase64 = null;
+  let claveIdempotencia = null;
+  let fuente = null, sondeo = null, reloj = null, inicioMs = null;
+
+  // ------------------------------------------------------------------ formulario
+  for (let m = 1; m <= 24; m++) $("plazo").add(new Option(`${m} ${m === 1 ? "mes" : "meses"}`, String(m), false, m === 6));
+
+  function canalElegido() { return document.querySelector('input[name="canal"]:checked').value; }
+  function cargarProveedores(tipo, elegido) {
+    const sel = $("proveedor");
+    sel.innerHTML = "";
+    PROVEEDORES[tipo].forEach(([valor, texto]) => sel.add(new Option(texto, valor)));
+    if (elegido && ![...sel.options].some((o) => o.value === elegido)) sel.add(new Option(elegido, elegido));
+    if (elegido) sel.value = elegido;
+    $("etiqueta-cuenta").textContent = ETIQUETA_CUENTA[tipo];
+  }
+  document.querySelectorAll('input[name="canal"]').forEach((r) => r.addEventListener("change", () => cargarProveedores(canalElegido())));
+  cargarProveedores("BILLETERA");
+
+  function actualizarEstimacion() {
+    const monto = Number($("monto").value), plazo = Number($("plazo").value);
+    if (!(monto >= 50 && monto <= 5000)) { $("estimacion").textContent = ""; return; }
+    const r = 0.02, cuota = monto * r / (1 - Math.pow(1 + r, -plazo));
+    $("estimacion").textContent = `Cuota referencial desde ${NL.dinero(Math.round(cuota * 100) / 100)} al mes (tasa desde 2,0 % mensual).`;
+  }
+  ["input", "change"].forEach((ev) => { $("monto").addEventListener(ev, actualizarEstimacion); $("plazo").addEventListener(ev, actualizarEstimacion); });
+  actualizarEstimacion();
+
+  function mostrarDocumento(dataUrl) {
+    let img = $("vista-documento");
+    if (!img) {
+      img = document.createElement("img");
+      img.id = "vista-documento";
+      img.alt = "Vista previa del documento";
+      $("zona-documento").appendChild(img);
+    }
+    img.src = dataUrl;
+    $("placeholder-documento").classList.add("oculto");
+    marcarError("documento", "");
+  }
+  const leerComoDataUrl = (blob) => new Promise((ok, mal) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = mal; fr.readAsDataURL(blob); });
+  const sinPrefijo = (dataUrl) => dataUrl.slice(dataUrl.indexOf(",") + 1);
+
+  $("archivo").addEventListener("change", async (e) => {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+    if (archivo.size > 8 * 1024 * 1024) { marcarError("documento", "La imagen es muy pesada (máximo 8 MB)."); return; }
+    const dataUrl = await leerComoDataUrl(archivo);
+    imagenBase64 = sinPrefijo(dataUrl);
+    mostrarDocumento(dataUrl);
+  });
+
+  $("btn-prueba").addEventListener("click", async () => {
+    const lista = $("lista-prueba");
+    const abierta = !lista.classList.contains("oculto");
+    lista.classList.toggle("oculto", abierta);
+    $("btn-prueba").setAttribute("aria-expanded", String(!abierta));
+    if (abierta || lista.childElementCount) return;
+    try {
+      const { datos } = await NL.api("/v1/datos-prueba/personas");
+      datos.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.innerHTML = `<b>${NL.escapar(p.alias)}</b><span>${NL.escapar(p.documento_numero)} · ${NL.dinero(p.solicitud_demo.monto_usd)}</span>`;
+        b.addEventListener("click", () => usarPersona(p));
+        lista.appendChild(b);
+      });
+    } catch (e) { marcarError("documento", e.message); }
+  });
+
+  async function usarPersona(p) {
+    const r = await fetch(p.imagen_url);
+    const dataUrl = await leerComoDataUrl(await r.blob());
+    imagenBase64 = sinPrefijo(dataUrl);
+    mostrarDocumento(dataUrl);
+    const demo = p.solicitud_demo;
+    $("monto").value = demo.monto_usd;
+    $("plazo").value = String(demo.plazo_meses);
+    $("telefono").value = p.telefono;
+    $("email").value = p.email;
+    document.querySelector(`input[name="canal"][value="${demo.canal_desembolso.tipo}"]`).checked = true;
+    cargarProveedores(demo.canal_desembolso.tipo, demo.canal_desembolso.proveedor);
+    $("cuenta").value = demo.canal_desembolso.cuenta;
+    $("lista-prueba").classList.add("oculto");
+    $("btn-prueba").setAttribute("aria-expanded", "false");
+    ["monto", "telefono", "email", "cuenta"].forEach((c) => marcarError(c, ""));
+    actualizarEstimacion();
+  }
+
+  function marcarError(campo, texto) {
+    const el = $(`error-${campo}`);
+    if (el) el.textContent = texto;
+    const input = $(campo === "documento" ? "archivo" : campo);
+    if (input) input.setAttribute("aria-invalid", texto ? "true" : "false");
+  }
+
+  function validar() {
+    const errores = {};
+    const monto = Number($("monto").value);
+    if (!imagenBase64) errores.documento = "Sube la foto de tu documento o usa uno de prueba.";
+    if (!$("monto").value || Number.isNaN(monto) || monto < 50 || monto > 5000) errores.monto = "El monto debe estar entre USD 50 y USD 5.000.";
+    if (!/^\+?[0-9 ]{7,15}$/.test($("telefono").value.trim())) errores.telefono = "Ingresa un número de celular válido.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim())) errores.email = "Ingresa un correo electrónico válido.";
+    if (!$("cuenta").value.trim()) errores.cuenta = "Indica dónde quieres recibir el dinero.";
+    ["documento", "monto", "telefono", "email", "cuenta"].forEach((c) => marcarError(c, errores[c] || ""));
+    return Object.keys(errores).length === 0;
+  }
+
+  function errorGeneral(texto) {
+    $("error-general").textContent = texto || "";
+    $("error-general").classList.toggle("oculto", !texto);
+  }
+
+  $("formulario").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorGeneral("");
+    if ($("btn-solicitar").disabled || !validar()) return;
+    $("btn-solicitar").disabled = true;
+    $("btn-solicitar").textContent = "Enviando…";
+    claveIdempotencia = claveIdempotencia || NL.uuid();   // doble clic = misma clave = una sola solicitud
+    const cuerpo = {
+      documento_imagen_base64: imagenBase64,
+      monto_usd: Number($("monto").value),
+      plazo_meses: Number($("plazo").value),
+      telefono: $("telefono").value.trim(),
+      email: $("email").value.trim(),
+      canal_desembolso: { tipo: canalElegido(), proveedor: $("proveedor").value, cuenta: $("cuenta").value.trim() },
+    };
+    try {
+      const { datos } = await NL.api("/v1/solicitudes", { metodo: "POST", cuerpo, cabeceras: { "Idempotency-Key": claveIdempotencia } });
+      inicioMs = Date.now();
+      seguir(datos);
+    } catch (err) {
+      if (err.codigo === "SOLICITUD_EN_CURSO") errorGeneral("Ya tienes una solicitud en curso con este documento. Espera su resultado unos segundos.");
+      else if (err.status === 422) errorGeneral("Revisa los datos de la solicitud: hay algún campo fuera de los límites permitidos.");
+      else errorGeneral(err.message);
+    } finally {
+      $("btn-solicitar").disabled = false;
+      $("btn-solicitar").textContent = "Solicitar";
+    }
+  });
+
+  // ------------------------------------------------------------------ seguimiento
+  function mostrar(vista) {
+    ["formulario", "progreso", "resultado"].forEach((v) => $(`vista-${v}`).classList.toggle("oculto", v !== vista));
+    window.scrollTo({ top: 0 });
+  }
+
+  function iniciarReloj() {
+    detenerReloj();
+    const pintar = () => {
+      const ms = Math.max(Date.now() - inicioMs, 0);
+      const m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000), d = Math.floor((ms % 1000) / 100);
+      $("crono").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}.${d}`;
+      $("barra-sla").style.width = `${Math.min(ms / (SLA_S * 1000) * 100, 100)}%`;
+    };
+    pintar();
+    reloj = setInterval(pintar, 100);
+  }
+  function detenerReloj() { if (reloj) clearInterval(reloj); reloj = null; }
+
+  function marcarPasos(eventos) {
+    const tiene = (t) => eventos.includes(t);
+    const decidida = ["SolicitudAprobada", "SolicitudRechazada", "SolicitudEscaladaARevision"].some(tiene);
+    const identidad = tiene("VerificacionFraudeRegistrada") || decidida;
+    const evaluacion = tiene("EvaluacionRegistrada") || decidida;
+    const pintar = (id, hecho, activo) => { $(id).classList.toggle("hecho", hecho); $(id).classList.toggle("activo", !hecho && activo); };
+    pintar("paso-identidad", identidad, true);
+    pintar("paso-evaluacion", evaluacion, identidad);
+    pintar("paso-decision", decidida, evaluacion);
+  }
+
+  function guardar(id) {
+    localStorage.setItem(CLAVE_LOCAL, id);
+    const url = new URL(location.href);
+    url.searchParams.set("solicitud", id);
+    history.replaceState(null, "", url);
+  }
+  function olvidar() {
+    localStorage.removeItem(CLAVE_LOCAL);
+    const url = new URL(location.href);
+    url.searchParams.delete("solicitud");
+    history.replaceState(null, "", url);
+  }
+  function cerrarSeguimiento() {
+    if (fuente) fuente.close();
+    if (sondeo) clearInterval(sondeo);
+    fuente = sondeo = null;
+  }
+
+  function seguir(solicitud) {
+    const id = solicitud.solicitud_id;
+    guardar(id);
+    $("ref-progreso").textContent = id;
+    cerrarSeguimiento();
+    if (inicioMs === null) inicioMs = Date.parse(solicitud.recibida_en) || Date.now();
+    if (EN_PROCESO.has(solicitud.estado)) {
+      mostrar("progreso");
+      marcarPasos([]);
+      iniciarReloj();
+    } else {
+      pintarResultado(solicitud);
+    }
+    if (FINALES.has(solicitud.estado)) return;
+    if ("EventSource" in window) {
+      fuente = new EventSource(`/v1/solicitudes/${encodeURIComponent(id)}/stream`);
+      fuente.addEventListener("progreso", (ev) => marcarPasos(JSON.parse(ev.data).eventos));
+      fuente.addEventListener("estado", (ev) => alCambiarEstado(JSON.parse(ev.data)));
+      fuente.onerror = () => { if (fuente) { fuente.close(); fuente = null; sondear(id); } };
+    } else {
+      sondear(id);
+    }
+  }
+
+  function sondear(id) {   // respaldo si no hay SSE: consulta cada segundo
+    if (sondeo) return;
+    sondeo = setInterval(async () => {
+      try { alCambiarEstado((await NL.api(`/v1/solicitudes/${encodeURIComponent(id)}`)).datos); } catch (e) { /* reintenta */ }
+    }, 1000);
+  }
+
+  let ultimoEstado = null;
+  function alCambiarEstado(s) {
+    if (s.estado === ultimoEstado) return;
+    ultimoEstado = s.estado;
+    if (EN_PROCESO.has(s.estado)) return;
+    if (FINALES.has(s.estado)) cerrarSeguimiento();
+    pintarResultado(s);
+  }
+
+  // ------------------------------------------------------------------ resultado (sin jerga interna)
+  function filas(pares) {
+    return `<dl class="detalle">${pares.map(([k, v]) => `<div><dt>${NL.escapar(k)}</dt><dd>${NL.escapar(v)}</dd></div>`).join("")}</dl>`;
+  }
+
+  function pintarResultado(s) {
+    detenerReloj();
+    const motivos = s.motivos || [];
+    const tiempo = s.tipo_decision === "AUTOMATICA" && s.segundos_hasta_decision !== null
+      ? `<span class="chip chip-ok sello-tiempo">Respuesta en ${NL.segundos(s.segundos_hasta_decision)}</span>` : "";
+    let html;
+    if (s.estado === "APROBADA" || s.estado === "DESEMBOLSADA") {
+      html = `<div class="icono ok" aria-hidden="true">✓</div>
+        <h2>¡Tu crédito fue aprobado!</h2>${tiempo}
+        <div class="monto-grande">${NL.dinero(s.monto_usd)}</div>
+        ${filas([["Cuota mensual", NL.dinero(s.cuota_mensual)], ["Plazo", `${s.plazo_meses} ${s.plazo_meses === 1 ? "mes" : "meses"}`],
+                 ["Tasa de interés", NL.tasa(s.tasa_mensual)], ["Total a pagar", NL.dinero(Math.round(s.cuota_mensual * s.plazo_meses * 100) / 100)]])}
+        <p>${s.estado === "DESEMBOLSADA" ? "El dinero ya fue enviado al canal que elegiste." : "Estamos enviando el dinero al canal que elegiste. Te avisaremos por SMS y correo."}</p>`;
+    } else if (s.estado === "EN_REVISION") {
+      const texto = motivos.includes("MONTO_SUPERA_LIMITE_AUTOMATICO")
+        ? "Por el monto que solicitaste, una persona de nuestro equipo revisará tu solicitud."
+        : "Necesitamos revisar algunos datos de tu solicitud antes de darte una respuesta.";
+      html = `<div class="icono revision" aria-hidden="true">⏳</div>
+        <h2>Tu solicitud está en revisión</h2>${tiempo}
+        <p>${texto} Ya tenemos toda la información: no necesitas hacer nada más.</p>
+        ${filas([["Monto solicitado", NL.dinero(s.monto_usd)], ["Plazo", `${s.plazo_meses} ${s.plazo_meses === 1 ? "mes" : "meses"}`], ["Respuesta", "En menos de 4 horas"]])}
+        <p class="pequeno">Esta pantalla se actualiza sola cuando tengamos una respuesta.</p>`;
+    } else if (s.estado === "DESEMBOLSO_FALLIDO") {
+      html = `<div class="icono revision" aria-hidden="true">!</div>
+        <h2>Tu crédito fue aprobado</h2>
+        <p>Tuvimos un problema al enviar el dinero al canal que elegiste. Nuestro equipo ya lo está resolviendo y te contactará.</p>`;
+    } else {
+      let titulo = "Por ahora no podemos aprobar tu crédito";
+      let texto = "Esta decisión se basa en la información disponible hoy. Puedes mejorar tus posibilidades completando los cursos de educación financiera de NeoLend y volver a intentarlo más adelante.";
+      if (motivos.includes("FRAUDE_IDENTIDAD")) {   // buena práctica antifraude: no revelar el motivo
+        titulo = "No podemos continuar con tu solicitud";
+        texto = "Por el momento no es posible procesarla. Si crees que se trata de un error, comunícate con nuestro equipo de atención al cliente.";
+      } else if (motivos.includes("DECISION_ANALISTA")) {
+        texto = "Revisamos tu solicitud con atención y, por ahora, no podemos aprobarla. Gracias por confiar en NeoLend.";
+      }
+      html = `<div class="icono rechazo" aria-hidden="true">✕</div><h2>${titulo}</h2><p>${texto}</p>`;
+    }
+    $("vista-resultado").innerHTML = `<div class="resultado">${html}
+      <button type="button" class="boton boton-secundario boton-bloque" id="btn-nueva">Hacer otra solicitud</button>
+      <p class="ref" style="margin-top:1rem">Solicitud ${NL.escapar(s.solicitud_id)}</p></div>`;
+    $("btn-nueva").addEventListener("click", nuevaSolicitud);
+    mostrar("resultado");
+  }
+
+  function nuevaSolicitud() {
+    cerrarSeguimiento();
+    detenerReloj();
+    olvidar();
+    claveIdempotencia = null;
+    inicioMs = null;
+    ultimoEstado = null;
+    mostrar("formulario");
+  }
+
+  // ------------------------------------------------------------------ reanudar al recargar
+  (async () => {
+    const id = new URL(location.href).searchParams.get("solicitud") || localStorage.getItem(CLAVE_LOCAL);
+    if (!id) return;
+    try {
+      seguir((await NL.api(`/v1/solicitudes/${encodeURIComponent(id)}`)).datos);
+    } catch (e) {
+      olvidar();
+    }
+  })();
+})();
+</script>
+</body>
+</html>
