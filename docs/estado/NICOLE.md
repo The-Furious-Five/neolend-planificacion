@@ -12,7 +12,7 @@
 
 ## Nivel avanzado
 - [x] A1: canary determinista (sha256(solicitud_id) % 100) con POST /v1/modelos/canary y GET /v1/modelos/comparacion; 200 ids -> 27 a GREEN (13,5 %) (144 passed)
-- [ ] A2
+- [x] A2: rollback automático del canary (> 5 % errores o desvío de PD media > 0,15 en las últimas 50, mínimo 10 muestras) + ModeloActivado ROLLBACK_AUTOMATICO; modelo intercepto=9 revertido (147 passed)
 - [ ] A3
 - [ ] A4
 - [ ] A5

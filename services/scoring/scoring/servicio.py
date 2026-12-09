@@ -35,6 +35,7 @@ class ServicioScoring:
         self.protector = ProtectorBuro(self.buro, self.cache, self.cb, self.rate_limiter, timeout_s=config.timeout_buro_s)
         self.registro = RegistroModelos(config.modelo_inicial, config.dir_modelos)
         self.estadisticas = EstadisticasModelos(ventana=50)
+        self._canary_lock = threading.Lock()
 
     # ------------------------------------------------------------ fuentes
     async def _fuente_rest(self, nombre: str, coro):
@@ -144,8 +145,34 @@ class ServicioScoring:
         return {"activo": self.registro.activo, "canary_porcentaje": self.registro.canary_pct,
                 "colores": self.estadisticas.comparacion()}
 
+    MIN_MUESTRAS_CANARY = 10
+    MAX_TASA_ERROR = 0.05
+    MAX_DESVIO_PD = 0.15
+
     def _vigilar_canary(self) -> None:
-        """A2: se completa en la tarea de rollback automático."""
+        """A2: durante el canary compara las últimas 50 evaluaciones de cada color; si la ranura nueva
+        tiene > 5 % de errores o su PD media se desvía > 0,15 de la activa -> rollback automático."""
+        with self._canary_lock:
+            if self.registro.canary_pct <= 0:
+                return
+            activo = self.registro.activo
+            nuevo = self.registro.inactivo
+            n, a = self.estadisticas.ultimas(nuevo), self.estadisticas.ultimas(activo)
+            if n["n"] < self.MIN_MUESTRAS_CANARY:
+                return
+            detalle = None
+            if n["tasa_error"] > self.MAX_TASA_ERROR:
+                detalle = f"errores {n['tasa_error']:.1%} > {self.MAX_TASA_ERROR:.0%}"
+            elif n["pd_media"] is not None and a["pd_media"] is not None and abs(n["pd_media"] - a["pd_media"]) > self.MAX_DESVIO_PD:
+                detalle = f"PD media {n['pd_media']:.4f} vs {a['pd_media']:.4f} (desvío > {self.MAX_DESVIO_PD})"
+            if detalle is None:
+                return
+            version_nueva = (self.registro.ranuras[nuevo] or {}).get("version")
+            self.registro.fijar_canary(0)
+            self.registro.ultimo_rollback_automatico = {"color_revertido": nuevo, "version_revertida": version_nueva,
+                                                        "motivo_detalle": detalle, "en": ahora_iso()}
+            log.warning("ROLLBACK AUTOMÁTICO del canary %s (%s): %s", version_nueva, nuevo, detalle)
+            self._publicar_activacion(activo, version_nueva, "sistema", "ROLLBACK_AUTOMATICO")
 
     def activar_modelo(self, color: str, activado_por: str, motivo: str) -> dict:
         anterior = self.registro.activar(color)

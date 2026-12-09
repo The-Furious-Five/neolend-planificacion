@@ -72,6 +72,7 @@ class RegistroModelos:
         self.cargado_en: dict[str, str | None] = {"BLUE": None, "GREEN": None}
         self.activo = "BLUE"
         self.canary_pct = 0
+        self.ultimo_rollback_automatico: dict | None = None
         self.cargar("BLUE", cargar_modelo(version_inicial, dir_modelos))
 
     def cargar(self, color: str, modelo: dict) -> None:
@@ -129,4 +130,5 @@ class RegistroModelos:
                 m = self.ranuras[c]
                 ranuras[c] = None if m is None else {"version": m["version"], "hash_sha256": m["hash_sha256"],
                                                      "cargado_en": self.cargado_en[c]}
-            return {"activo": self.activo, "canary_porcentaje": self.canary_pct, "ranuras": ranuras}
+            return {"activo": self.activo, "canary_porcentaje": self.canary_pct, "ranuras": ranuras,
+                    "ultimo_rollback_automatico": self.ultimo_rollback_automatico}
