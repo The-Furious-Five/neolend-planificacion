@@ -12,4 +12,9 @@
   ```
 - Propuesta: que el E2E use un documento propio (por ejemplo uno sintético, o restaurar el estado al final), o que el guion de demo corra el E2E **después** de la demo / con datos limpios (`services/*/data/region-a/` borrados antes de `run_all.py`).
 - Mitigación usada en la prueba manual: se repitió el flujo con BRUNO (10000002), que no tenía cursos: con v2 pasó de **347 D a 359 D** (igual que `resultados_esperados.json`), y FABIO con v2 dio 624 B. Capturas: `E-3.6.png`, `E-3.6b_bruno_antes_347D.png`, `E-3.6c_bruno_despues_359D.png`.
-- Estado: ABIERTO
+- Estado: **RESUELTO (21:12, P5).** La prueba ya no usa a FABIO: genera un documento sintético
+  (`9` + 7 dígitos aleatorios; `neolend_common.personas` le da perfil determinista) y verifica la
+  invariante "el curso sube el puntaje con v2" comparando el mismo documento antes y después.
+  Verificado con todo el sistema real: `test_mvp3_curso_completado_mejora_score_con_modelo_v2` pasa
+  y `GET /v1/estudiantes/10000006/progreso` queda intacto. Para una demo desde cero, borrar
+  `services/*/data/region-a/` antes de `run_all.py`.
