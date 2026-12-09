@@ -76,13 +76,34 @@ def dependencias(request: Request):
 
 
 # ---------------------------------------------------------------- blue/green (SPEC §3)
+def _doc_cuerpo(esquema: dict) -> dict:
+    """Esquema que muestra Swagger para un cuerpo `dict` (solo documentación: la validación sigue en cada endpoint)."""
+    return {"requestBody": {"content": {"application/json": {"schema": {"type": "object", **esquema}}}}}
+
+
+_ESQ_DESPLEGAR = {"properties": {"version": {"type": "string", "pattern": r"^v\d+$", "description": "modelo a cargar en la ranura inactiva: v1 o v2"}},
+                  "required": ["version"]}
+_ESQ_ACTIVAR = {"properties": {"color": {"type": "string", "enum": list(COLORES), "description": "ranura que pasa a ser la activa"},
+                               "activado_por": {"type": "string", "description": "quién hace el cambio (queda en ModeloActivado)"},
+                               "motivo": {"type": "string", "description": "por qué se cambia (queda en ModeloActivado)"}},
+                "required": ["color"]}
+_ESQ_ROLLBACK = {"properties": {"activado_por": {"type": "string", "description": "opcional; por defecto 'sistema'"}}}
+_ESQ_CANARY = {"properties": {"porcentaje": {"type": "number", "minimum": 0, "maximum": 100,
+                                             "description": "% de evaluaciones que van a la ranura inactiva (0 = apagar)"}},
+               "required": ["porcentaje"]}
+
 @router.get("/v1/modelos")
 def modelos(request: Request):
     return _svc(request).registro.resumen()
 
 
-@router.post("/v1/modelos/desplegar")
-def desplegar(request: Request, cuerpo: dict = Body(...)):
+@router.post("/v1/modelos/desplegar", summary="Desplegar un modelo en la ranura inactiva (smoke test + control de sesgo)",
+             openapi_extra=_doc_cuerpo(_ESQ_DESPLEGAR))
+def desplegar(request: Request, cuerpo: dict = Body(..., openapi_examples={
+        "v2": {"summary": "Desplegar v2 (modelo con educación)", "value": {"version": "v2"}},
+        "v1": {"summary": "Desplegar v1", "value": {"version": "v1"}}})):
+    """Carga `modelo_<version>.json` en la ranura **inactiva** sin tocar la activa. Si el smoke test o el control de
+    sesgo fallan: 422. Después, activa la ranura con `POST /v1/modelos/activar`."""
     version = str(cuerpo.get("version", ""))
     if not RE_VERSION.match(version):
         return error(422, "VERSION_INVALIDA", "version debe tener la forma v<n>")
@@ -100,8 +121,15 @@ def desplegar(request: Request, cuerpo: dict = Body(...)):
     return {**svc.registro.resumen(), "smoke_test": smoke, "auditoria_sesgo": auditoria}
 
 
-@router.post("/v1/modelos/activar")
-def activar(request: Request, cuerpo: dict = Body(...)):
+@router.post("/v1/modelos/activar", summary="Activar una ranura (cambio atómico blue/green)",
+             openapi_extra=_doc_cuerpo(_ESQ_ACTIVAR))
+def activar(request: Request, cuerpo: dict = Body(..., openapi_examples={
+        "GREEN": {"summary": "Activar GREEN (el modelo recién desplegado)",
+                  "value": {"color": "GREEN", "activado_por": "nicole", "motivo": "Despliegue blue/green de v2"}},
+        "BLUE": {"summary": "Volver a BLUE",
+                 "value": {"color": "BLUE", "activado_por": "nicole", "motivo": "Vuelta manual a BLUE"}}})):
+    """Cambia el modelo activo sin downtime y publica `ModeloActivado`. Las evaluaciones en curso terminan con el
+    modelo con el que empezaron. Si la ranura está vacía: 409 `RANURA_VACIA`."""
     color = cuerpo.get("color")
     if color not in COLORES:
         return error(422, "COLOR_INVALIDO", "color debe ser BLUE o GREEN")
@@ -112,8 +140,12 @@ def activar(request: Request, cuerpo: dict = Body(...)):
         return error(409, "RANURA_VACIA", f"la ranura {color} no tiene modelo cargado")
 
 
-@router.post("/v1/modelos/rollback")
-def rollback(request: Request, cuerpo: dict | None = Body(None)):
+@router.post("/v1/modelos/rollback", summary="Volver a la ranura anterior",
+             openapi_extra=_doc_cuerpo(_ESQ_ROLLBACK))
+def rollback(request: Request, cuerpo: dict | None = Body(None, openapi_examples={
+        "vacio": {"summary": "Sin cuerpo (activado_por = sistema)", "value": {}},
+        "con_responsable": {"summary": "Indicando quién lo hace", "value": {"activado_por": "nicole"}}})):
+    """Activa la otra ranura (la que estaba antes) y publica `ModeloActivado` con motivo `ROLLBACK`."""
     cuerpo = cuerpo or {}
     try:
         return _svc(request).rollback(str(cuerpo.get("activado_por") or "sistema"))
@@ -122,8 +154,13 @@ def rollback(request: Request, cuerpo: dict | None = Body(None)):
 
 
 # ---------------------------------------------------------------- canary (A1)
-@router.post("/v1/modelos/canary")
-def canary(request: Request, cuerpo: dict = Body(...)):
+@router.post("/v1/modelos/canary", summary="Canary: enviar un % de evaluaciones a la ranura inactiva",
+             openapi_extra=_doc_cuerpo(_ESQ_CANARY))
+def canary(request: Request, cuerpo: dict = Body(..., openapi_examples={
+        "10": {"summary": "10 % a la ranura nueva", "value": {"porcentaje": 10}},
+        "apagar": {"summary": "Apagar el canary", "value": {"porcentaje": 0}}})):
+    """Requiere un modelo desplegado en la ranura inactiva. Reparto determinista por `solicitud_id`; ver
+    `GET /v1/modelos/comparacion`. Si la ranura nueva falla o se desvía, hay rollback automático."""
     p = cuerpo.get("porcentaje")
     if isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 <= p <= 100:
         return error(422, "PORCENTAJE_INVALIDO", "porcentaje debe ser un número entre 0 y 100")
