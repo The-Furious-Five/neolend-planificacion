@@ -1,11 +1,11 @@
-% Generado por tools/generar_informe.py el 2026-12-08 20:46 (no editar a mano)
-\newcommand{\fechaestado}{08/12/2026 20:46}
+% Generado por tools/generar_informe.py el 2026-12-08 21:03 (no editar a mano)
+\newcommand{\fechaestado}{08/12/2026 21:03}
 \newcommand{\resumenavance}{\begin{center}\begin{tabular}{lrp{8.2cm}}\toprule Integrante & Commits & Tareas mencionadas en los commits \\\midrule
 Jhon (P1) & 17 & \raggedright T1, T2, T3, T4, T5, T6, T7, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
-Nicole (P2) & 15 & \raggedright T1, T2, T3, T4, T5, T6, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
+Nicole (P2) & 17 & \raggedright T1, T2, T3, T4, T5, T6, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
 Alvaro (P3) & 3 & \raggedright T1, T2, T3, T4, T5, T6, T7, T8, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
-Franco (P4) & 1 & \raggedright T1, T2, T3, T4, T5, T6, T7, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
-Juanjo (P5) & 6 & \raggedright A7 \tabularnewline
+Franco (P4) & 3 & \raggedright T1, T2, T3, T4, T5, T6, T7, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
+Juanjo (P5) & 8 & \raggedright A7 \tabularnewline
 Planificación & 7 & \raggedright --- \tabularnewline
 Coded7Chaos & 4 & \raggedright --- \tabularnewline
 SkyWing & 1 & \raggedright --- \tabularnewline
@@ -13,32 +13,32 @@ SkyWing & 1 & \raggedright --- \tabularnewline
 \newcommand{\dailys}{
 \paragraph{Preparación (hasta las 19:15)}
 \begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
-Planificación & 19:04 & v1: plan, contratos, librerÃa comÃºn, SPECs, esqueletos y asignaciÃ³n \newline\scriptsize\texttt{59be999} \\
+Planificación & 19:04 & v1: plan, contratos, librería común, SPECs, esqueletos y asignación \newline\scriptsize\texttt{59be999} \\
 Planificación & 19:08 & v1.1: nivel avanzado por paquete, pruebas manuales humanas, cronograma ajustado \newline\scriptsize\texttt{d0b12c3} \\
-Planificación & 19:09 & v1.2: bus de eventos implementado (entrega ordenada, DLQ, replicaciÃ³n entre regiones) + correcciÃ³n: ejemplos devuelven copias \newline\scriptsize\texttt{16e3201} \\
-Planificación & 19:12 & v1.3: simulador de servicios externos + run\_all (levanta todo) + el bus reintenta consumidores aÃºn no implementados \newline\scriptsize\texttt{707cddc} \\
-Planificación & 19:14 & v1.4: pruebas E2E de aceptaciÃ³n por MVP (22), CI de GitHub Actions y precisiÃ³n de SPECs segÃºn las E2E \newline\scriptsize\texttt{62c7ab4} \\
+Planificación & 19:09 & v1.2: bus de eventos implementado (entrega ordenada, DLQ, replicación entre regiones) + corrección: ejemplos devuelven copias \newline\scriptsize\texttt{16e3201} \\
+Planificación & 19:12 & v1.3: simulador de servicios externos + run\_all (levanta todo) + el bus reintenta consumidores aún no implementados \newline\scriptsize\texttt{707cddc} \\
+Planificación & 19:14 & v1.4: pruebas E2E de aceptación por MVP (22), CI de GitHub Actions y precisión de SPECs según las E2E \newline\scriptsize\texttt{62c7ab4} \\
 \bottomrule\end{longtable}
 \paragraph{Sprint 1 (19:15--19:50)}
 \begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
 Jhon (P1) & 19:21 & T1: dominio del agregado Solicitud, politica POL-2026-12 y tasa\_para con pruebas unitarias \newline\scriptsize\texttt{cccf086} \\
 Jhon (P1) & 19:24 & T2: event store append-only con cadena de hashes, outbox transaccional y snapshots (A1) con pruebas \newline\scriptsize\texttt{d49356f} \\
-Alvaro (P3) & 19:25 & T1-T3 + A1-A3: desembolsos (canal/respaldo, consumidor CreditoAprobado, retiros, banco asÃncrono, lÃmites diarios, outbox) \newline\scriptsize\texttt{282afef} \\
-Planificación & 19:26 & v1.5: documentaciÃ³n de arquitectura (C4, pipeline de scoring, Event Sourcing, circuit breaker, activo-activo, secuencias), 14 ADRs y guÃa de evidencias \newline\scriptsize\texttt{0c8c343} \\
-Alvaro (P3) & 19:26 & T4-T8 + A3-A7: cobranza (cronograma, pagos, evaluar-cartera, acuerdos/reestructura, burÃ³, outbox, champion/challenger, moratorio, promesas, castigo) \newline\scriptsize\texttt{003dd8a} \\
+Alvaro (P3) & 19:25 & T1-T3 + A1-A3: desembolsos (canal/respaldo, consumidor CreditoAprobado, retiros, banco asíncrono, límites diarios, outbox) \newline\scriptsize\texttt{282afef} \\
+Planificación & 19:26 & v1.5: documentación de arquitectura (C4, pipeline de scoring, Event Sourcing, circuit breaker, activo-activo, secuencias), 14 ADRs y guía de evidencias \newline\scriptsize\texttt{0c8c343} \\
+Alvaro (P3) & 19:26 & T4-T8 + A3-A7: cobranza (cronograma, pagos, evaluar-cartera, acuerdos/reestructura, buró, outbox, champion/challenger, moratorio, promesas, castigo) \newline\scriptsize\texttt{003dd8a} \\
 Jhon (P1) & 19:32 & T3: adaptadores fake/http, saga del pipeline y API de solicitudes con publicacion de eventos \newline\scriptsize\texttt{ae615ed} \\
 Jhon (P1) & 19:33 & T5: reconstruccion de proyecciones, verificacion de la cadena, historial del agregado y consumidor idempotente \newline\scriptsize\texttt{540cd53} \\
 Jhon (P1) & 19:33 & T4: revision manual con evidencia SHAP y decision del analista; A6 gestion de analistas con pruebas \newline\scriptsize\texttt{3be6cdd} \\
 Juanjo (P5) & 19:35 & MVP4: auditoria firmada, E2E propio, evidencias y documento final \newline\scriptsize\texttt{7b345e3} \\
-Franco (P4) & 19:37 & T1-T7 + A1-A7: fraude (biometrÃa cifrada, redes, Ãndice, explicaciÃ³n) y portal de inversionistas en tiempo real \newline\scriptsize\texttt{55e04a8} \\
+Franco (P4) & 19:37 & T1-T7 + A1-A7: fraude (biometría cifrada, redes, índice, explicación) y portal de inversionistas en tiempo real \newline\scriptsize\texttt{55e04a8} \\
 Juanjo (P5) & 19:37 & Documento final: refleja estado real de los MVPs y enlaza docs/arquitectura \newline\scriptsize\texttt{7f22a91} \\
-Planificación & 19:40 & v1.6: informe LaTeX con la estructura del informe anterior (carÃ¡tula UCB, fases, 13 diagramas TikZ, dailys desde git, tareas, pruebas y capturas automÃ¡ticas) \newline\scriptsize\texttt{6fa4ce6} \\
+Planificación & 19:40 & v1.6: informe LaTeX con la estructura del informe anterior (carátula UCB, fases, 13 diagramas TikZ, dailys desde git, tareas, pruebas y capturas automáticas) \newline\scriptsize\texttt{6fa4ce6} \\
 Jhon (P1) & 19:41 & T7 y A2-A5, A7: modo asincrono, outbox, metricas, idempotencia, SSE, saga reanudable, comercios y trazabilidad \newline\scriptsize\texttt{55ab33e} \\
 Jhon (P1) & 19:41 & T6: app movil con cronometro, consola del analista con barras SHAP y caja del comercio \newline\scriptsize\texttt{5c7118f} \\
 Juanjo (P5) & 19:41 & A7: demo activo-activo sin MVP 1 (--eventos-demo) validada en dos regiones \newline\scriptsize\texttt{fbe8924} \\
 Coded7Chaos & 19:43 & Documento\_NeoLend: estado real a las 19:42 (P3, P4 y P5 completos; faltan P1 y P2) \newline\scriptsize\texttt{5545002} \\
 Jhon (P1) & 19:47 & Consistencia lectura/bus: se proyecta despues de publicar el outbox, proyeccion monotona y puesta al dia al arrancar \newline\scriptsize\texttt{3e31f2d} \\
-Alvaro (P3) & 19:48 & pruebas manuales: campos pagada/dias\_mora, 200 en POST, formato de montos, tono de mora y sin rutas en reporte burÃ³ \newline\scriptsize\texttt{e69ec20} \\
+Alvaro (P3) & 19:48 & pruebas manuales: campos pagada/dias\_mora, 200 en POST, formato de montos, tono de mora y sin rutas en reporte buró \newline\scriptsize\texttt{e69ec20} \\
 \bottomrule\end{longtable}
 \paragraph{Sprint 2 (19:50--20:25)}
 \begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
@@ -47,31 +47,43 @@ Nicole (P2) & 19:52 & T1: pruebas del modelo de referencia contra resultados esp
 Jhon (P1) & 19:52 & T6: icono de la pagina y formato sin '-0' en las barras SHAP \newline\scriptsize\texttt{0616b21} \\
 Coded7Chaos & 19:53 & Iniciaciada la preparacion, iniciadas las tareas, esperando su conclusion \newline\scriptsize\texttt{8de301b} \\
 Jhon (P1) & 19:54 & Estado: CP2 adelantado, resultado E2E integrado y pre-verificacion de la seccion 8 \newline\scriptsize\texttt{9e78e41} \\
-Nicole (P2) & 19:54 & T2: circuit breaker, rate limiter, cachÃ© 24h/30d con single-flight y cliente SOAP del burÃ³ \newline\scriptsize\texttt{23135a9} \\
-Nicole (P2) & 19:55 & T6: servicio educacion completo (catÃ¡logo, lecciones, quiz, puntos, niveles, insignias, ranking, /academia, CursoCompletado) \newline\scriptsize\texttt{a77ffba} \\
+Nicole (P2) & 19:54 & T2: circuit breaker, rate limiter, caché 24h/30d con single-flight y cliente SOAP del buró \newline\scriptsize\texttt{23135a9} \\
+Nicole (P2) & 19:55 & T6: servicio educacion completo (catálogo, lecciones, quiz, puntos, niveles, insignias, ranking, /academia, CursoCompletado) \newline\scriptsize\texttt{a77ffba} \\
 Jhon (P1) & 19:56 & Integracion: merge de main en feature/franco-p1 \newline\scriptsize\texttt{bcce063} \\
-Nicole (P2) & 19:56 & T3: POST /v1/evaluaciones con fuentes en paralelo, firma Ed25519, persistencia y ScoreCalculado + claves pÃºblicas y dependencias \newline\scriptsize\texttt{d123823} \\
+Nicole (P2) & 19:56 & T3: POST /v1/evaluaciones con fuentes en paralelo, firma Ed25519, persistencia y ScoreCalculado + claves públicas y dependencias \newline\scriptsize\texttt{d123823} \\
 Coded7Chaos & 19:56 & Documento\_NeoLend: estado real 19:56 (educacion completo; scoring en curso; falta solicitudes) \newline\scriptsize\texttt{791dbe8} \\
-Nicole (P2) & 19:57 & T4: blue/green del modelo con smoke test, activaciÃ³n atÃ³mica, rollback y ModeloActivado \newline\scriptsize\texttt{4ccb85b} \\
+Nicole (P2) & 19:57 & T4: blue/green del modelo con smoke test, activación atómica, rollback y ModeloActivado \newline\scriptsize\texttt{4ccb85b} \\
 Nicole (P2) & 19:58 & T5: consumidor CursoCompletado -\textgreater{} variable cursos\_educacion (FABIO v2 624 B) \newline\scriptsize\texttt{7e6fa08} \\
-Nicole (P2) & 19:58 & A7: educacion recomienda cursos segÃºn ScoreCalculado, retos semanales y ranking por zona \newline\scriptsize\texttt{2159e4b} \\
-Nicole (P2) & 20:00 & A1: canary determinista por solicitud y comparaciÃ³n por color \newline\scriptsize\texttt{228ed6b} \\
-Nicole (P2) & 20:01 & A2: rollback automÃ¡tico del canary por errores o desvÃo de PD \newline\scriptsize\texttt{cd71627} \\
+Nicole (P2) & 19:58 & A7: educacion recomienda cursos según ScoreCalculado, retos semanales y ranking por zona \newline\scriptsize\texttt{2159e4b} \\
+Nicole (P2) & 20:00 & A1: canary determinista por solicitud y comparación por color \newline\scriptsize\texttt{228ed6b} \\
+Nicole (P2) & 20:01 & A2: rollback automático del canary por errores o desvío de PD \newline\scriptsize\texttt{cd71627} \\
 Juanjo (P5) & 20:02 & Evidencias PNG reales, informe compilado y DECISIONES\_HUMANAS resueltas \newline\scriptsize\texttt{bc7eb07} \\
-Nicole (P2) & 20:02 & A3: control de sesgo (impacto dispar por gÃ©nero y zona) al desplegar un modelo \newline\scriptsize\texttt{056d84e} \\
-Nicole (P2) & 20:04 & A4: monitoreo de deriva con PSI de la distribuciÃ³n de puntajes \newline\scriptsize\texttt{edb14c9} \\
-Nicole (P2) & 20:04 & A5: refresh-ahead de la cachÃ© del burÃ³ \newline\scriptsize\texttt{535f597} \\
-Nicole (P2) & 20:05 & A6: mÃ©tricas tipo Prometheus en GET /metrics \newline\scriptsize\texttt{7ea5d5a} \\
+Nicole (P2) & 20:02 & A3: control de sesgo (impacto dispar por género y zona) al desplegar un modelo \newline\scriptsize\texttt{056d84e} \\
+Nicole (P2) & 20:04 & A4: monitoreo de deriva con PSI de la distribución de puntajes \newline\scriptsize\texttt{edb14c9} \\
+Nicole (P2) & 20:04 & A5: refresh-ahead de la caché del buró \newline\scriptsize\texttt{535f597} \\
+Nicole (P2) & 20:05 & A6: métricas tipo Prometheus en GET /metrics \newline\scriptsize\texttt{7ea5d5a} \\
 Jhon (P1) & 20:07 & Estado: E2E con la rama actualizada a main (17/24; las 7 restantes dependen de la API de scoring) \newline\scriptsize\texttt{2c5825c} \\
 Jhon (P1) & 20:07 & Integracion: merge de main en feature/franco-p1 (API de scoring) \newline\scriptsize\texttt{274e7c2} \\
-Nicole (P2) & 20:09 & T6/A7 revisiÃ³n: validaciÃ³n de fechas y respuestas, errores 404/405 con formato estÃ¡ndar, reto en /progreso \newline\scriptsize\texttt{a698398} \\
+Nicole (P2) & 20:09 & T6/A7 revisión: validación de fechas y respuestas, errores 404/405 con formato estándar, reto en /progreso \newline\scriptsize\texttt{a698398} \\
 Jhon (P1) & 20:09 & Estado: E2E 23/24 con todo real tras integrar main; bug de la E2E de auditoria reportado a P5 \newline\scriptsize\texttt{6d5a871} \\
 Juanjo (P5) & 20:10 & Estado final: scoring/fraude/inversionistas/educacion ya en verde; informe y capturas actualizados \newline\scriptsize\texttt{efdb36b} \\
 Jhon (P1) & 20:10 & Integracion: merge de main en feature/franco-p1 (educacion y estado de P5) \newline\scriptsize\texttt{5199369} \\
 Jhon (P1) & 20:11 & Estado: E2E 23/24 tras integrar main efdb36b \newline\scriptsize\texttt{181b5a8} \\
 SkyWing & 20:13 & Merge pull request \#1 from The-Furious-Five/feature/franco-p1 \newline\scriptsize\texttt{0beac94} \\
-Nicole (P2) & 20:13 & RevisiÃ³n final de scoring: lock SQLite compartido, publicar nunca tumba la evaluaciÃ³n y registro de traspaso \newline\scriptsize\texttt{b83152d} \\
+Nicole (P2) & 20:13 & Revisión final de scoring: lock SQLite compartido, publicar nunca tumba la evaluación y registro de traspaso \newline\scriptsize\texttt{b83152d} \\
 Coded7Chaos & 20:15 & Documento\_NeoLend y datos.tex: estado verificado 20:15 (E2E 23/24; MVP 1-3 sin capturas) \newline\scriptsize\texttt{fe1f088} \\
-Juanjo (P5) & 20:15 & Informe final con conteos reales (scoring 168, educacion 63) y CI \#29 \newline\scriptsize\texttt{84eb8ef} \\
+Juanjo (P5) & 20:15 & Informe final con conteos reales (scoring 168, educacion 63) y CI \#29 \newline\scriptsize\texttt{3a727fe} \\
+Nicole (P2) & 20:16 & Coordinación: E2E de auditoría firma con la clave de prueba y falla con scoring levantado \newline\scriptsize\texttt{7a63b32} \\
+\bottomrule\end{longtable}
+\paragraph{Sprint 3 (20:25--20:50)}
+\begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
+Franco (P4) & 20:25 & Evidencias E-3.1 a E-3.4 y E-6.2 con servicios reales; estado CP2 \newline\scriptsize\texttt{55ab34b} \\
+Franco (P4) & 20:44 & Pruebas manuales de la sección 8 hechas por Jhon, sin bugs \newline\scriptsize\texttt{23dc995} \\
+Nicole (P2) & 20:45 & scoring: Swagger de POST /v1/evaluaciones con el esquema del contrato y un ejemplo por persona \newline\scriptsize\texttt{d72c930} \\
+Juanjo (P5) & 20:48 & Fix bug P0 E2E auditoria con scoring real; load test E-5.1 y estado honesto \newline\scriptsize\texttt{185d0ee} \\
+\bottomrule\end{longtable}
+\paragraph{Cierre (desde las 20:50)}
+\begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
+Juanjo (P5) & 20:50 & H1 resuelto: las 5 cuentas del equipo ya hicieron push a origin/main \newline\scriptsize\texttt{f712d59} \\
 \bottomrule\end{longtable}
 }
