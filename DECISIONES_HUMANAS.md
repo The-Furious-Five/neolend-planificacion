@@ -53,7 +53,7 @@
   capturas E-1.x), MVP 2 con E2E 2/4 (falla la integración desembolso→cobranza, bug de P3), MVP 3 con
   E2E 5/5 (faltan capturas E-3.x) y MVP 4 **logrado** (E2E 7/7, 30 pruebas y capturas PNG). Transversal:
   22/24 E2E y load test con p95 76,31 s (no cumple el SLA de 60 s).
-- [ ] **H9. Subir el documento al LMS antes de las 21:10.** Responsable: **Juanjo**; si no puede, **Jhon**. Incluir los enlaces al repo de GitHub.
+- [ ] **H9. Subir el documento al LMS antes de las 21:20** (plazo extendido 10 min por el docente).** Responsable: **Juanjo**; si no puede, **Jhon**. Incluir los enlaces al repo de GitHub.
 - [ ] **H10. Lista de asistencia.** Estar conectados a Teams **antes de las 18:30** (el docente llama lista).
 
 ## Lo que NO es una decisión humana (para que nadie pierda tiempo)
