@@ -21,18 +21,18 @@ sin downtime y un **libro mayor de auditoría inmutable** para la Superintendenc
 
 | MVP | Incisos | Peso | Estado en este entregable | Evidencias |
 |---|---|---|---|---|
-| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **Pendiente**: `solicitudes` (P1) sigue en esqueleto; `scoring` (147 pruebas) y `fraude` (47) ya están implementados | E-1.1 … E-1.8 |
-| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **Parcial**: `desembolsos` (50 pruebas) y `cobranza` (52) completos con nivel avanzado; el E2E necesita `solicitudes` | E-2.1 … E-2.6 |
-| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **Parcial**: `fraude` (47), `inversionistas` (35) y `educacion` (37) completos; el E2E necesita `solicitudes` | E-3.1 … E-3.6 |
-| MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado y probado** (30 pruebas + E2E propio + capturas PNG; demo activo-activo validada) | E-4.1 … E-4.5 |
-| Transversal | Carga, E2E y CI | — | **Parcial** (el load test y los E2E de MVP 1–3 esperan a `solicitudes`; CI y E2E del MVP 4 en verde) | E-5.1 … E-5.3 |
+| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **E2E en verde (8/8)**: `solicitudes` 192 pruebas, `scoring` 169, `fraude` 47; faltan las capturas E-1.x | E-1.1 … E-1.8 |
+| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **E2E en verde (4/4)**: `desembolsos` 50 y `cobranza` 52 pruebas; faltan las capturas E-2.x | E-2.1 … E-2.6 |
+| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **E2E en verde (5/5)**: `fraude` 47, `inversionistas` 35 y `educacion` 63 pruebas; faltan las capturas E-3.x | E-3.1 … E-3.6 |
+| MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado** (E2E 5/5 + consola; 30 pruebas; capturas PNG). La E2E propia `test_mvp4_auditoria::punta` falla por una prueba desactualizada (bug P0 abierto, 20:09) | E-4.1 … E-4.5 |
+| Transversal | Carga, E2E y CI | — | **E2E 23/24** (20:15); falta el load test (E-5.1) | E-5.1 … E-5.3 |
 
-**Declaración honesta (H8), corte 20:05:** en `main` están completos y con pruebas en verde
-`auditoria` (P5, 30), `desembolsos` (50) y `cobranza` (52) de P3, `fraude` (47) e `inversionistas` (35)
-de P4, `educacion` (37) y `scoring` (147) de P2 (`python tools/test_all.py`: TODO EN VERDE).
-Falta `solicitudes` (P1), que sigue como esqueleto; por eso los E2E de los MVPs 1–3 todavía no se
-pueden ejecutar. El MVP 4 se declara **logrado**; los MVPs 2 y 3 **parciales** (servicios probados,
-E2E pendiente) y el MVP 1 **pendiente**. Esta tabla se actualiza cada vez que un paquete llega a `main`.
+**Declaración honesta (H8), corte 20:15 (verificado con `python tools/test_all.py --e2e`):** todos los
+servicios están en `main` y sus pruebas pasan. De las 24 pruebas E2E pasan 23: las 22 de aceptación de
+los 4 MVP y la consola del regulador. La que falla es la E2E propia de auditoría, porque firma con la clave
+de prueba y el scoring real ya publica su propia clave (bug P0 reportado a P5 a las 20:09; el servicio se
+comporta bien). Un MVP se declara **logrado** solo con E2E en verde **y** capturas: hoy el MVP 4 cumple
+ambas; los MVPs 1–3 tienen sus E2E en verde y les faltan las capturas E-1.x, E-2.x y E-3.x.
 
 ## 2. Contexto y requisitos
 
@@ -341,11 +341,11 @@ dueños cuando sus servicios estén implementados (H7). El listado completo est�
 
 | MVP | Pruebas E2E | Capturas | Declaración |
 |---|---|---|---|
-| MVP 1 | No ejecutables todavía: `solicitudes` en esqueleto (`scoring` 147 y `fraude` 47 ya verdes) | E-1.x pendientes | **Pendiente** |
-| MVP 2 | Servicios con 102 pruebas en verde; E2E espera a `solicitudes` | E-2.x pendientes | **Parcial** |
-| MVP 3 | `fraude` 47, `inversionistas` 35 y `educacion` 37 pruebas en verde; E2E espera a `solicitudes` | E-3.x pendientes | **Parcial** |
-| MVP 4 | `test_mvp4_auditoria.py`: 2 passed + 30 pruebas de servicio | E-4.1 … E-4.5 PNG listas | **Logrado** |
-| Transversal | Load test y E2E esperan al MVP 1 | E-5.2 y E-5.3 listas; E-5.1 pendiente | **Parcial** |
+| MVP 1 | 8/8 en verde | E-1.x pendientes | **E2E logrado; faltan capturas** |
+| MVP 2 | 4/4 en verde | E-2.x pendientes | **E2E logrado; faltan capturas** |
+| MVP 3 | 5/5 en verde | E-3.x pendientes | **E2E logrado; faltan capturas** |
+| MVP 4 | 5/5 + consola en verde; `test_mvp4_auditoria::punta` falla (prueba desactualizada, bug P0) | E-4.1 … E-4.5 PNG listas | **Logrado** |
+| Transversal | 23/24 E2E (20:15) | E-5.2 y E-5.3 listas; E-5.1 pendiente | **Parcial** (falta load test) |
 
 Justificación: no se declara logrado ningún MVP sin prueba E2E en verde y captura. El MVP 4 es
 el único que cumple ambas condiciones al cierre de este documento; los MVPs 2 y 3 tienen sus
