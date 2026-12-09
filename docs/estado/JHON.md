@@ -30,7 +30,7 @@
 ## Resultado de pruebas (pega la última línea)
 - CP1 (19:50): `solicitudes 68 passed`
 - CP2 (20:25): `solicitudes 192 passed` (adelantado a las 19:54)
-- E2E (19:54, `main` + esta rama): pasan todas las de P1 (BRUNO, ELENA, CARLA con analista, GABRIELA, HUGO, decisión manual trazada en auditoría). Fallan solo las que necesitan `scoring`, `fraude` o `inversionistas`, que en `main` aún son esqueletos (404): `ScoreCalculado`, `FraudeEvaluado`, contrato de scoring, cartera.
+- E2E (20:07, rama actualizada con `main` a77ffba, checkout limpio, Python 3.12 como el CI): **17/24**. Pasan todas las de P1 y su integración real con fraude (P4), desembolsos y cobranza (P3), inversionistas (P4) y auditoría (P5). Las 7 que fallan dependen de la API de `scoring` (P2), que en `main` aún es `TODO(P2)` (404): ANA (falta `ScoreCalculado`), contrato/firma, circuit breaker, blue/green, curso con modelo v2 y las 2 de traza de MVP 4. Sin scoring, P1 hace lo que pide la SPEC: `EN_REVISION` con `SCORING_NO_DISPONIBLE`.
 - CP3 (20:45):
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
