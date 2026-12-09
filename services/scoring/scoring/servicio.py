@@ -13,7 +13,8 @@ from neolend_common.tiempo import ahora_iso
 
 from .adaptadores import AdaptadorBuroSOAP, AdaptadorFuentes
 from .modelo_referencia import VARIABLES, calcular_variables, puntuar
-from .monitoreo import EstadisticasModelos
+from .monitoreo import N_CUBETAS, PUNTAJE_MIN, ANCHO_CUBETA, UMBRAL_PSI, EstadisticasModelos, distribucion, psi
+from .sesgo import puntajes_muestra
 from .registro_modelos import RegistroModelos
 from .resiliencia import CacheBuro, CircuitBreaker, ProtectorBuro, RateLimiter
 
@@ -192,6 +193,21 @@ class ServicioScoring:
             "modelo_version": modelo["version"], "color": color, "version_anterior": anterior, "motivo": motivo,
             "activado_por": activado_por, "hash_modelo_sha256": modelo["hash_sha256"], "activado_en": ahora_iso(),
         }, f"MODELO-{modelo['version']}")
+
+    # ------------------------------------------------------------ A4: deriva
+    def monitoreo_psi(self, n: int = 100) -> dict:
+        _, modelo = self.registro.tomar()
+        referencia = [p for _, p, _ in puntajes_muestra(modelo)]
+        with self.db_lock:
+            filas = self.db.execute("SELECT json FROM evaluaciones ORDER BY creado_en DESC, rowid DESC LIMIT ?", (n,)).fetchall()
+        actual = [json.loads(f[0])["puntaje"] for f in filas]
+        valor = psi(referencia, actual) if actual else None
+        dr, da = distribucion(referencia), distribucion(actual)
+        cubetas = [{"desde": round(PUNTAJE_MIN + i * ANCHO_CUBETA), "hasta": round(PUNTAJE_MIN + (i + 1) * ANCHO_CUBETA),
+                    "referencia_pct": round(100 * dr[i], 2), "actual_pct": round(100 * da[i], 2)} for i in range(N_CUBETAS)]
+        return {"psi": valor, "umbral": UMBRAL_PSI, "alerta": bool(valor is not None and valor > UMBRAL_PSI),
+                "modelo_referencia": modelo["version"], "referencia": len(referencia), "muestras": len(actual),
+                "cubetas": cubetas}
 
     def dependencias(self) -> dict:
         return {

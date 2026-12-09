@@ -51,3 +51,30 @@ class EstadisticasModelos:
                         "pd_media": round(d["suma_pd"] / n, 4) if n else None,
                         "pct_banda_AB": round(100 * d["banda_ab"] / n, 2) if n else None}
             return r
+
+
+# ---------------------------------------------------------------- A4: deriva (PSI)
+PUNTAJE_MIN, PUNTAJE_MAX, N_CUBETAS = 300, 850, 10
+ANCHO_CUBETA = (PUNTAJE_MAX - PUNTAJE_MIN) / N_CUBETAS   # 55 puntos
+UMBRAL_PSI = 0.25
+_EPS = 1e-4
+
+
+def cubeta_puntaje(puntaje: float) -> int:
+    return min(N_CUBETAS - 1, max(0, int((puntaje - PUNTAJE_MIN) // ANCHO_CUBETA)))
+
+
+def distribucion(puntajes) -> list[float]:
+    cuenta = [0] * N_CUBETAS
+    for p in puntajes:
+        cuenta[cubeta_puntaje(p)] += 1
+    n = sum(cuenta)
+    return [c / n for c in cuenta] if n else [0.0] * N_CUBETAS
+
+
+def psi(referencia, actual) -> float:
+    """Population Stability Index = Σ (a - r) · ln(a / r); cubetas vacías con ε = 1e-4."""
+    import math
+    r, a = distribucion(referencia), distribucion(actual)
+    total = sum((max(ai, _EPS) - max(ri, _EPS)) * math.log(max(ai, _EPS) / max(ri, _EPS)) for ri, ai in zip(r, a))
+    return round(total, 6)

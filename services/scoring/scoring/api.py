@@ -1,7 +1,7 @@
 """Routers HTTP del scoring (SPEC §1, §2, §5)."""
 import re
 
-from fastapi import APIRouter, Body, Request
+from fastapi import APIRouter, Body, Query, Request
 from fastapi.responses import JSONResponse
 
 from neolend_common.contratos import ContratoInvalido
@@ -109,3 +109,9 @@ def canary(request: Request, cuerpo: dict = Body(...)):
 @router.get("/v1/modelos/comparacion")
 def comparacion(request: Request):
     return _svc(request).comparacion()
+
+
+# ---------------------------------------------------------------- monitoreo de deriva (A4)
+@router.get("/v1/monitoreo/psi")
+def monitoreo_psi(request: Request, n: int = Query(100, ge=1, le=10000)):
+    return _svc(request).monitoreo_psi(n)

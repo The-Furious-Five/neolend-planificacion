@@ -14,7 +14,7 @@
 - [x] A1: canary determinista (sha256(solicitud_id) % 100) con POST /v1/modelos/canary y GET /v1/modelos/comparacion; 200 ids -> 27 a GREEN (13,5 %) (144 passed)
 - [x] A2: rollback automático del canary (> 5 % errores o desvío de PD media > 0,15 en las últimas 50, mínimo 10 muestras) + ModeloActivado ROLLBACK_AUTOMATICO; modelo intercepto=9 revertido (147 passed)
 - [x] A3: control de sesgo en /desplegar (500 sintéticos, tasa A/B por genero y zona, impacto dispar ≥ 0,8 o 422 SESGO_DETECTADO). v1 y v2 pasan (≈0,93); modelo con peso artificial de zona rechazado (152 passed)
-- [ ] A4
+- [x] A4: GET /v1/monitoreo/psi?n=N (10 cubetas 300–850, referencia = 500 sintéticos con el modelo activo; alerta si PSI > 0,25). Misma población PSI ≈ 0; BRUNO ×30 dispara alerta (159 passed)
 - [ ] A5
 - [ ] A6
 - [x] A7: educacion consume `ScoreCalculado` → `GET /v1/estudiantes/{doc}/recomendaciones` (BRUNO → CUR-002, CUR-001), reto semanal (2 lecciones en la semana ISO = +30, una vez), `GET /v1/ranking?zona=` y `GET /v1/ranking/zonas` `37 passed`
