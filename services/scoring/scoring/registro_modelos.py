@@ -1,5 +1,6 @@
 """Registro blue/green de modelos (ADR-007). Dos ranuras: BLUE y GREEN; un puntero `activo` que se cambia
 de forma atómica bajo un lock. Cada evaluación toma (color, modelo) al empezar y termina con ese modelo."""
+import hashlib
 import math
 import threading
 
@@ -17,6 +18,11 @@ class ErrorSmokeTest(Exception):
 
 class RanuraVacia(Exception):
     """Se intentó activar una ranura sin modelo cargado."""
+
+
+def cubeta_canary(solicitud_id: str) -> int:
+    """Cubeta 0..99 determinista por solicitud (A1)."""
+    return int(hashlib.sha256(solicitud_id.encode("utf-8")).hexdigest(), 16) % 100
 
 
 def otro_color(color: str) -> str:
@@ -65,6 +71,7 @@ class RegistroModelos:
         self.ranuras: dict[str, dict | None] = {"BLUE": None, "GREEN": None}
         self.cargado_en: dict[str, str | None] = {"BLUE": None, "GREEN": None}
         self.activo = "BLUE"
+        self.canary_pct = 0
         self.cargar("BLUE", cargar_modelo(version_inicial, dir_modelos))
 
     def cargar(self, color: str, modelo: dict) -> None:
@@ -79,10 +86,21 @@ class RegistroModelos:
         self.cargar(self.inactivo, modelo)
         return resultado
 
-    def tomar(self) -> tuple[str, dict]:
-        """(color, modelo) activos en este instante (referencia estable para toda la evaluación)."""
+    def tomar(self, solicitud_id: str | None = None) -> tuple[str, dict]:
+        """(color, modelo) para esta evaluación (referencia estable hasta que termine).
+        Con canary activo, el `canary_pct` % de las solicitudes (por cubeta de sha256) va a la ranura inactiva."""
         with self._lock:
+            inactivo = otro_color(self.activo)
+            if (self.canary_pct > 0 and solicitud_id and self.ranuras[inactivo] is not None
+                    and cubeta_canary(solicitud_id) < self.canary_pct):
+                return inactivo, self.ranuras[inactivo]
             return self.activo, self.ranuras[self.activo]
+
+    def fijar_canary(self, porcentaje: int) -> None:
+        with self._lock:
+            if porcentaje > 0 and self.ranuras[otro_color(self.activo)] is None:
+                raise RanuraVacia(otro_color(self.activo))
+            self.canary_pct = int(porcentaje)
 
     def activar(self, color: str) -> str | None:
         """Cambio atómico del puntero. Devuelve la versión que estaba activa antes."""
@@ -91,6 +109,7 @@ class RegistroModelos:
                 raise RanuraVacia(color)
             anterior = self.ranuras[self.activo]["version"]
             self.activo = color
+            self.canary_pct = 0
             return anterior
 
     def rollback(self) -> str:
@@ -110,4 +129,4 @@ class RegistroModelos:
                 m = self.ranuras[c]
                 ranuras[c] = None if m is None else {"version": m["version"], "hash_sha256": m["hash_sha256"],
                                                      "cargado_en": self.cargado_en[c]}
-            return {"activo": self.activo, "ranuras": ranuras}
+            return {"activo": self.activo, "canary_porcentaje": self.canary_pct, "ranuras": ranuras}

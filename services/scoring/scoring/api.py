@@ -88,3 +88,20 @@ def rollback(request: Request, cuerpo: dict | None = Body(None)):
         return _svc(request).rollback(str(cuerpo.get("activado_por") or "sistema"))
     except RanuraVacia:
         return error(409, "RANURA_VACIA", "no hay otra ranura cargada para hacer rollback")
+
+
+# ---------------------------------------------------------------- canary (A1)
+@router.post("/v1/modelos/canary")
+def canary(request: Request, cuerpo: dict = Body(...)):
+    p = cuerpo.get("porcentaje")
+    if isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 <= p <= 100:
+        return error(422, "PORCENTAJE_INVALIDO", "porcentaje debe ser un número entre 0 y 100")
+    try:
+        return _svc(request).fijar_canary(int(p))
+    except RanuraVacia:
+        return error(409, "RANURA_VACIA", "despliega primero un modelo en la ranura inactiva")
+
+
+@router.get("/v1/modelos/comparacion")
+def comparacion(request: Request):
+    return _svc(request).comparacion()

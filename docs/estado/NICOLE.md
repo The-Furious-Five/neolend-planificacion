@@ -11,7 +11,7 @@
 - [x] T6 **(sesión B, en paralelo desde las 19:15)**: educacion completo (catálogo, lecciones, quiz, puntos, niveles, insignias, ranking, /academia, CursoCompletado con outbox) `25 passed`
 
 ## Nivel avanzado
-- [ ] A1
+- [x] A1: canary determinista (sha256(solicitud_id) % 100) con POST /v1/modelos/canary y GET /v1/modelos/comparacion; 200 ids -> 27 a GREEN (13,5 %) (144 passed)
 - [ ] A2
 - [ ] A3
 - [ ] A4

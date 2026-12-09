@@ -13,6 +13,7 @@ from neolend_common.tiempo import ahora_iso
 
 from .adaptadores import AdaptadorBuroSOAP, AdaptadorFuentes
 from .modelo_referencia import VARIABLES, calcular_variables, puntuar
+from .monitoreo import EstadisticasModelos
 from .registro_modelos import RegistroModelos
 from .resiliencia import CacheBuro, CircuitBreaker, ProtectorBuro, RateLimiter
 
@@ -33,6 +34,7 @@ class ServicioScoring:
         self.rate_limiter = RateLimiter(tasa_por_s=config.buro_tokens_por_s, rafaga=int(config.buro_tokens_por_s))
         self.protector = ProtectorBuro(self.buro, self.cache, self.cb, self.rate_limiter, timeout_s=config.timeout_buro_s)
         self.registro = RegistroModelos(config.modelo_inicial, config.dir_modelos)
+        self.estadisticas = EstadisticasModelos(ventana=50)
 
     # ------------------------------------------------------------ fuentes
     async def _fuente_rest(self, nombre: str, coro):
@@ -59,7 +61,7 @@ class ServicioScoring:
     async def evaluar(self, solicitud: dict) -> dict:
         validar("scoring.evaluacion.solicitud", solicitud)
         t0 = time.monotonic()
-        color, modelo = self.registro.tomar()          # referencia fija durante toda la evaluación
+        color, modelo = self.registro.tomar(solicitud["solicitud_id"])   # referencia fija durante toda la evaluación
         doc = solicitud["documento_numero"]
         resultados = await asyncio.gather(
             self._fuente_buro(doc),
@@ -68,11 +70,26 @@ class ServicioScoring:
             self._fuente_rest("ECOMMERCE", self.fuentes.ecommerce(doc)),
         )
         crudos = {nombre: datos for nombre, datos, _, _ in resultados}
-        variables, degradado = calcular_variables(
-            crudos["BURO"], crudos["SERVICIOS_PUBLICOS"], crudos["BILLETERAS"], crudos["ECOMMERCE"],
-            self.cursos_de(doc), float(solicitud["monto_usd"]), int(solicitud["plazo_meses"]),
-            modelo["medias_referencia"])
-        r = puntuar(modelo, variables)
+        cursos = self.cursos_de(doc)
+
+        def calcular(m):
+            v, deg = calcular_variables(
+                crudos["BURO"], crudos["SERVICIOS_PUBLICOS"], crudos["BILLETERAS"], crudos["ECOMMERCE"],
+                cursos, float(solicitud["monto_usd"]), int(solicitud["plazo_meses"]), m["medias_referencia"])
+            return v, deg, puntuar(m, v)
+
+        try:
+            variables, degradado, r = calcular(modelo)
+        except Exception:
+            if color == self.registro.activo:
+                raise
+            # el modelo canary falló: se registra el error y la evaluación sigue con el modelo activo
+            log.exception("modelo canary %s (%s) falló; se usa el activo", modelo.get("version"), color)
+            self.estadisticas.registrar_error(color, modelo.get("version"))
+            color, modelo = self.registro.tomar()
+            variables, degradado, r = calcular(modelo)
+        self.estadisticas.registrar(color, modelo["version"], r["probabilidad_incumplimiento"], r["puntaje"], r["banda"])
+        self._vigilar_canary()
         evaluacion = {
             "evaluacion_id": nuevo_id("EVA"),
             "solicitud_id": solicitud["solicitud_id"],
@@ -116,7 +133,20 @@ class ServicioScoring:
     def _publicar_score(self, e: dict) -> None:
         self.publicar("ScoreCalculado", e, e["solicitud_id"])
 
-    # ------------------------------------------------------------ blue/green
+    # ------------------------------------------------------------ blue/green y canary
+    def fijar_canary(self, porcentaje: int) -> dict:
+        self.registro.fijar_canary(porcentaje)
+        if porcentaje > 0:
+            self.estadisticas.reiniciar()     # cada canary es un experimento nuevo
+        return self.registro.resumen()
+
+    def comparacion(self) -> dict:
+        return {"activo": self.registro.activo, "canary_porcentaje": self.registro.canary_pct,
+                "colores": self.estadisticas.comparacion()}
+
+    def _vigilar_canary(self) -> None:
+        """A2: se completa en la tarea de rollback automático."""
+
     def activar_modelo(self, color: str, activado_por: str, motivo: str) -> dict:
         anterior = self.registro.activar(color)
         self._publicar_activacion(color, anterior, activado_por, motivo)
