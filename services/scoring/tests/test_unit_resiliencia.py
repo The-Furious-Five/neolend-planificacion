@@ -129,7 +129,7 @@ def entorno(tmp_path):
 def test_cache_fresca_no_llama_al_buro(entorno):
     p, adaptador, cache, _, reloj = entorno
     cache.guardar("10000001", {"documento": "10000001", "encontrado": True, "puntaje": 720, "moras_12m": 0})
-    reloj.avanzar(23 * HORA)
+    reloj.avanzar(10 * HORA)   # fresca (< 24 h) y fuera de la ventana de refresh-ahead (20–24 h, ver A5)
     datos, estado = asyncio.run(p.consultar("10000001"))
     assert estado == "CACHE" and datos["puntaje"] == 720
     assert adaptador.llamadas == 0

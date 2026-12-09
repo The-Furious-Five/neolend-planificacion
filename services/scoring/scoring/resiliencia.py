@@ -200,7 +200,8 @@ class ProtectorBuro:
     """Orquesta caché + CB + rate limiter + bulkhead + timeout. consultar(doc) -> (datos | None, estado_fuente)."""
 
     def __init__(self, adaptador, cache: CacheBuro, cb: CircuitBreaker, rl: RateLimiter,
-                 timeout_s: float = 20.0, max_concurrentes: int = 10, espera_token_s: float = 2.0):
+                 timeout_s: float = 20.0, max_concurrentes: int = 10, espera_token_s: float = 2.0,
+                 refresco_s: float = 20 * 3600):
         self.adaptador = adaptador
         self.cache = cache
         self.cb = cb
@@ -210,6 +211,9 @@ class ProtectorBuro:
         self.espera_token_s = espera_token_s
         self._semaforos: dict = {}   # por event loop (TestClient y uvicorn usan loops distintos)
         self._en_vuelo: dict = {}    # (loop, documento) -> Future  (single-flight)
+        self.refresco_s = refresco_s  # A5: refresh-ahead a partir de esta edad (y hasta fresca_s)
+        self.tareas_fondo: set = set()
+        self.refrescos = 0
 
     def _semaforo(self) -> asyncio.Semaphore:
         loop = asyncio.get_running_loop()
@@ -221,6 +225,8 @@ class ProtectorBuro:
         guardado = self.cache.obtener(documento)
         if guardado and guardado[1] <= self.cache.fresca_s:
             self.cache.aciertos += 1
+            if guardado[1] >= self.refresco_s and self.cb.estado == CERRADO:
+                self._refrescar_en_fondo(documento, guardado)
             return guardado[0], "CACHE"
         self.cache.fallos += 1
         clave = (asyncio.get_running_loop(), documento)
@@ -232,6 +238,22 @@ class ProtectorBuro:
             return await asyncio.shield(fut)
         finally:
             self._en_vuelo.pop(clave, None)
+
+    def _refrescar_en_fondo(self, documento: str, guardado) -> None:
+        """A5: refresh-ahead. Lanza la consulta al buró sin esperarla (una sola por documento)."""
+        clave = (asyncio.get_running_loop(), documento)
+        if clave in self._en_vuelo:
+            return
+        self.refrescos += 1
+        fut = asyncio.ensure_future(self._consultar_protegido(documento, guardado))
+        self._en_vuelo[clave] = fut
+        self.tareas_fondo.add(fut)
+
+        def _fin(f):
+            self.tareas_fondo.discard(f)
+            if self._en_vuelo.get(clave) is f:
+                self._en_vuelo.pop(clave, None)
+        fut.add_done_callback(_fin)
 
     def _respaldo(self, guardado) -> tuple[dict | None, str]:
         if guardado and guardado[1] <= self.cache.maxima_s:
@@ -264,4 +286,5 @@ class ProtectorBuro:
             "cache_entradas": self.cache.entradas(),
             "cache_aciertos": self.cache.aciertos,
             "cache_fallos": self.cache.fallos,
+            "cache_refrescos_en_fondo": self.refrescos,
         }
