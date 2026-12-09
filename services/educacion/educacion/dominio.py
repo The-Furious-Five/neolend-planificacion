@@ -1,5 +1,6 @@
 """Reglas puras de la academia (sin I/O). Ver ../SPEC.md."""
-import re
+import math
+from datetime import date, datetime, timezone
 
 from neolend_common.contratos import cargar_json
 
@@ -86,10 +87,18 @@ def calificar(curso: dict, respuestas: list[int], nota_minima: float) -> dict:
     preguntas = curso["preguntas"]
     if len(respuestas) != len(preguntas):
         raise ErrorDominio(422, "RESPUESTAS_INVALIDAS", f"se esperaban {len(preguntas)} respuestas y llegaron {len(respuestas)}")
+    for i, (r, p) in enumerate(zip(respuestas, preguntas), start=1):
+        if not 0 <= r < len(p["opciones"]):
+            raise ErrorDominio(422, "RESPUESTAS_INVALIDAS", f"la pregunta {i} tiene opciones de 0 a {len(p['opciones']) - 1}")
     detalle = [r == p["correcta"] for r, p in zip(respuestas, preguntas)]
     correctas = sum(detalle)
     nota = correctas / len(preguntas)
     return {"correctas": correctas, "nota": round(nota, 2), "aprobado": nota >= nota_minima, "detalle": detalle}
+
+
+def minimo_correctas(preguntas: int, nota_minima: float) -> int:
+    """Aciertos necesarios para aprobar (3 preguntas con 0,70 -> 3)."""
+    return math.ceil(preguntas * nota_minima - 1e-9)
 
 
 def verificar_puede_rendir(lecciones_hechas: set[int], total_lecciones: int) -> None:
@@ -115,15 +124,19 @@ def bonificacion_tasa_pp(cursos_completados: int) -> float:
     return round(min(cursos_completados, MAX_CURSOS_CON_BENEFICIO) * BONIFICACION_POR_CURSO, 2)
 
 
-_RE_DIA = re.compile(r"^(\d{4}-\d{2}-\d{2})")
-
-
 def dia_de(fecha: str) -> str:
-    """'2026-12-08' o '2026-12-08T23:30:00Z' -> '2026-12-08'."""
-    m = _RE_DIA.match(fecha or "")
-    if not m:
-        raise ErrorDominio(422, "DATOS_INVALIDOS", "fecha debe tener el formato YYYY-MM-DD")
-    return m.group(1)
+    """Día UTC 'YYYY-MM-DD' de una fecha ('2026-12-08') o fecha y hora ISO 8601 ('2026-12-08T23:30:00Z').
+    Rechaza fechas imposibles (2026-02-30) o con texto extra (ErrorDominio 422)."""
+    texto = (fecha or "").strip()
+    try:
+        if len(texto) == 10:
+            return date.fromisoformat(texto).isoformat()
+        dt = datetime.fromisoformat(texto.replace("Z", "+00:00"))
+        if "T" not in texto:
+            raise ValueError(texto)
+        return (dt.astimezone(timezone.utc) if dt.tzinfo else dt).date().isoformat()
+    except ValueError:
+        raise ErrorDominio(422, "DATOS_INVALIDOS", f"fecha inválida '{fecha}': usa YYYY-MM-DD o fecha y hora ISO 8601") from None
 
 
 def enmascarar(documento: str) -> str:
@@ -168,7 +181,7 @@ def cursos_recomendados(factores: list[dict]) -> list[tuple[str, list[str]]]:
 
 
 def semana_de(dia: str) -> str:
-    from datetime import date
+    """Semana ISO ('2026-W50') del día: el reto semanal va de lunes a domingo."""
     anio, semana, _ = date.fromisoformat(dia_de(dia)).isocalendar()
     return f"{anio}-W{semana:02d}"
 

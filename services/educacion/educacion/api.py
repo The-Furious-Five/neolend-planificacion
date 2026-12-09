@@ -2,12 +2,12 @@
 import json
 import logging
 from pathlib import Path
+from typing import Literal
 
 from fastapi import APIRouter, Query, Request
+from fastapi import Path as ParametroRuta
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
-
-from typing import Literal
 
 from neolend_common.eventos import nuevo_evento, validar_evento
 from neolend_common.personas import perfil_externo
@@ -19,6 +19,7 @@ log = logging.getLogger("educacion")
 router = APIRouter()
 STATIC = Path(__file__).resolve().parent / "static"
 DOC = r"^\d{6,12}$"
+DocumentoRuta = ParametroRuta(pattern=DOC, description="número de documento (6 a 12 dígitos)")
 
 
 class Leccion(BaseModel):
@@ -60,19 +61,30 @@ def zona_de(doc: str) -> str:
     return perfil_externo(doc)["segmento"]["zona"]
 
 
-def reto_semanal(con, doc: str, dia: str, leccion_nueva: bool) -> dict:
-    """A7: completar 2 lecciones en la misma semana ISO = +30 puntos, una sola vez por semana."""
+def estado_reto(con, doc: str, dia: str) -> dict:
+    """A7: lecciones completadas en la semana ISO de `dia` y si ya se cumplió el reto (sin modificar nada)."""
     semana = d.semana_de(dia)
     dias = [r[0] for r in con.execute("SELECT dia FROM lecciones_completadas WHERE documento_numero=? AND dia IS NOT NULL", (doc,))]
     n = sum(1 for x in dias if d.semana_de(x) == semana)
     cumplido = d.reto_cumplido(n)
-    if cumplido and leccion_nueva:
-        con.execute("INSERT OR IGNORE INTO puntos_extra VALUES (?,?,?,?)", (doc, f"RETO_SEMANAL_{semana}", d.PUNTOS_RETO_SEMANAL, ahora_iso()))
     return {"semana": semana, "lecciones": n, "meta": d.LECCIONES_RETO_SEMANAL, "cumplido": cumplido,
             "puntos": d.PUNTOS_RETO_SEMANAL if cumplido else 0}
 
 
-def progreso(con, doc: str) -> dict:
+def reto_semanal(con, doc: str, dia: str, leccion_nueva: bool) -> dict:
+    """A7: completar 2 lecciones en la misma semana ISO = +30 puntos, una sola vez por semana."""
+    reto = estado_reto(con, doc, dia)
+    if reto["cumplido"] and leccion_nueva:
+        con.execute("INSERT OR IGNORE INTO puntos_extra VALUES (?,?,?,?)",
+                    (doc, f"RETO_SEMANAL_{reto['semana']}", d.PUNTOS_RETO_SEMANAL, ahora_iso()))
+    return reto
+
+
+def hoy() -> str:
+    return ahora_iso()[:10]
+
+
+def progreso(con, doc: str, dia: str | None = None) -> dict:
     n_lecciones = con.execute("SELECT COUNT(*) FROM lecciones_completadas WHERE documento_numero=?", (doc,)).fetchone()[0]
     aprobados = cursos_aprobados(con, doc)
     dias = con.execute("SELECT COUNT(*) FROM actividad WHERE documento_numero=?", (doc,)).fetchone()[0]
@@ -92,11 +104,12 @@ def progreso(con, doc: str) -> dict:
         "dias_activos": dias,
         "retos_semanales": [r[0].removeprefix("RETO_SEMANAL_") for r in con.execute(
             "SELECT concepto FROM puntos_extra WHERE documento_numero=? AND concepto LIKE 'RETO_SEMANAL_%' ORDER BY concepto", (doc,))],
+        "reto_semanal": estado_reto(con, doc, dia or hoy()),
     }
 
 
 def registrar_actividad(con, doc: str, fecha: str | None) -> str:
-    dia = d.dia_de(fecha) if fecha else ahora_iso()[:10]
+    dia = d.dia_de(fecha) if fecha else hoy()
     con.execute("INSERT OR IGNORE INTO actividad (documento_numero, dia) VALUES (?,?)", (doc, dia))
     return dia
 
@@ -111,7 +124,7 @@ def encolar(con, evento: dict) -> None:
 def publicar_pendientes(st) -> int:
     """Publica lo pendiente del outbox (ADR-006). Devuelve cuántos se publicaron."""
     with st.lock:
-        filas = st.db.execute("SELECT evento_id, evento FROM outbox WHERE publicado=0 ORDER BY creado_en").fetchall()
+        filas = st.db.execute("SELECT evento_id, evento FROM outbox WHERE publicado=0 ORDER BY rowid").fetchall()
     n = 0
     for f in filas:
         if not st.bus.publicar(json.loads(f["evento"])):
@@ -194,17 +207,27 @@ def rendir_evaluacion(curso_id: str, body: Evaluacion, request: Request):
         "puntos_totales": p["puntos_totales"],
         "nivel": p["nivel"],
         "insignias": p["insignias"],
-        "evento_publicado": nuevo,
-        "mensaje": ("¡Aprobaste el curso!" if nuevo else "Ya habías aprobado este curso; no se suman puntos de nuevo.")
-                   if r["aprobado"] else f"Acertaste {r['correctas']} de {len(curso['preguntas'])}. Necesitas todas correctas para aprobar; repasa las lecciones e inténtalo otra vez.",
+        "evento_publicado": nuevo,  # True = se generó CursoCompletado (outbox: se entrega aunque el bus esté caído un rato)
+        "mensaje": _mensaje(r, nuevo, len(curso["preguntas"]), st.catalogo["nota_minima_aprobacion"]),
     }
 
 
+def _mensaje(r: dict, nuevo: bool, preguntas: int, nota_minima: float) -> str:
+    if r["aprobado"]:
+        return "¡Aprobaste el curso!" if nuevo else "Ya habías aprobado este curso; no se suman puntos de nuevo."
+    return (f"Acertaste {r['correctas']} de {preguntas}. Para aprobar necesitas {d.minimo_correctas(preguntas, nota_minima)} de {preguntas}; "
+            "repasa las lecciones e inténtalo otra vez.")
+
+
 @router.get("/v1/estudiantes/{doc}/progreso")
-def ver_progreso(doc: str, request: Request):
+def ver_progreso(request: Request, doc: str = DocumentoRuta, fecha: str | None = Query(None, description="día del reto semanal (por defecto hoy)")):
     st = request.app.state
+    try:
+        dia = d.dia_de(fecha) if fecha else None
+    except d.ErrorDominio as e:
+        return _err(e)
     with st.lock:
-        return progreso(st.db, doc)
+        return progreso(st.db, doc, dia)
 
 
 def _todos_los_progresos(st) -> list[dict]:
@@ -243,7 +266,7 @@ def ranking_por_zona(request: Request):
 
 
 @router.get("/v1/estudiantes/{doc}/recomendaciones")
-def recomendaciones(doc: str, request: Request):
+def recomendaciones(request: Request, doc: str = DocumentoRuta):
     """A7: cursos sugeridos según los 3 factores de mayor riesgo del último ScoreCalculado."""
     st = request.app.state
     with st.lock:

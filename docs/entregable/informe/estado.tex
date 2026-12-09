@@ -1,12 +1,13 @@
-% Generado por tools/generar_informe.py el 2026-12-08 20:01 (no editar a mano)
-\newcommand{\fechaestado}{08/12/2026 20:01}
+% Generado por tools/generar_informe.py el 2026-12-08 20:08 (no editar a mano)
+\newcommand{\fechaestado}{08/12/2026 20:08}
 \newcommand{\resumenavance}{\begin{center}\begin{tabular}{lrp{8.2cm}}\toprule Integrante & Commits & Tareas mencionadas en los commits \\\midrule
 Jhon (P1) & 0 & \raggedright --- \tabularnewline
-Nicole (P2) & 0 & \raggedright --- \tabularnewline
-Alvaro (P3) & 2 & \raggedright T1, T2, T3, T4, T5, T6, T7, T8, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
-Franco (P4) & 0 & \raggedright --- \tabularnewline
-Juanjo (P5) & 3 & \raggedright A7 \tabularnewline
+Nicole (P2) & 9 & \raggedright T1, T2, T3, T4, T5, T6, A1, A2, A7 \tabularnewline
+Alvaro (P3) & 3 & \raggedright T1, T2, T3, T4, T5, T6, T7, T8, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
+Franco (P4) & 1 & \raggedright T1, T2, T3, T4, T5, T6, T7, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
+Juanjo (P5) & 4 & \raggedright A7 \tabularnewline
 Planificación & 7 & \raggedright --- \tabularnewline
+Coded7Chaos & 3 & \raggedright --- \tabularnewline
 \bottomrule\end{tabular}\end{center}}
 \newcommand{\dailys}{
 \paragraph{Preparación (hasta las 19:15)}
@@ -23,8 +24,26 @@ Alvaro (P3) & 19:25 & T1-T3 + A1-A3: desembolsos (canal/respaldo, consumidor Cre
 Planificación & 19:26 & v1.5: documentaciÃ³n de arquitectura (C4, pipeline de scoring, Event Sourcing, circuit breaker, activo-activo, secuencias), 14 ADRs y guÃa de evidencias \newline\scriptsize\texttt{0c8c343} \\
 Alvaro (P3) & 19:26 & T4-T8 + A3-A7: cobranza (cronograma, pagos, evaluar-cartera, acuerdos/reestructura, burÃ³, outbox, champion/challenger, moratorio, promesas, castigo) \newline\scriptsize\texttt{003dd8a} \\
 Juanjo (P5) & 19:35 & MVP4: auditoria firmada, E2E propio, evidencias y documento final \newline\scriptsize\texttt{7b345e3} \\
+Franco (P4) & 19:37 & T1-T7 + A1-A7: fraude (biometrÃa cifrada, redes, Ãndice, explicaciÃ³n) y portal de inversionistas en tiempo real \newline\scriptsize\texttt{55e04a8} \\
 Juanjo (P5) & 19:37 & Documento final: refleja estado real de los MVPs y enlaza docs/arquitectura \newline\scriptsize\texttt{7f22a91} \\
 Planificación & 19:40 & v1.6: informe LaTeX con la estructura del informe anterior (carÃ¡tula UCB, fases, 13 diagramas TikZ, dailys desde git, tareas, pruebas y capturas automÃ¡ticas) \newline\scriptsize\texttt{6fa4ce6} \\
 Juanjo (P5) & 19:41 & A7: demo activo-activo sin MVP 1 (--eventos-demo) validada en dos regiones \newline\scriptsize\texttt{fbe8924} \\
+Coded7Chaos & 19:43 & Documento\_NeoLend: estado real a las 19:42 (P3, P4 y P5 completos; faltan P1 y P2) \newline\scriptsize\texttt{5545002} \\
+Alvaro (P3) & 19:48 & pruebas manuales: campos pagada/dias\_mora, 200 en POST, formato de montos, tono de mora y sin rutas en reporte burÃ³ \newline\scriptsize\texttt{e69ec20} \\
+\bottomrule\end{longtable}
+\paragraph{Sprint 2 (19:50--20:25)}
+\begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
+Nicole (P2) & 19:52 & T1: pruebas del modelo de referencia contra resultados esperados + adaptadores fake de las 4 fuentes \newline\scriptsize\texttt{097a188} \\
+Coded7Chaos & 19:53 & Iniciaciada la preparacion, iniciadas las tareas, esperando su conclusion \newline\scriptsize\texttt{8de301b} \\
+Nicole (P2) & 19:54 & T2: circuit breaker, rate limiter, cachÃ© 24h/30d con single-flight y cliente SOAP del burÃ³ \newline\scriptsize\texttt{23135a9} \\
+Nicole (P2) & 19:55 & T6: servicio educacion completo (catÃ¡logo, lecciones, quiz, puntos, niveles, insignias, ranking, /academia, CursoCompletado) \newline\scriptsize\texttt{a77ffba} \\
+Nicole (P2) & 19:56 & T3: POST /v1/evaluaciones con fuentes en paralelo, firma Ed25519, persistencia y ScoreCalculado + claves pÃºblicas y dependencias \newline\scriptsize\texttt{d123823} \\
+Coded7Chaos & 19:56 & Documento\_NeoLend: estado real 19:56 (educacion completo; scoring en curso; falta solicitudes) \newline\scriptsize\texttt{791dbe8} \\
+Nicole (P2) & 19:57 & T4: blue/green del modelo con smoke test, activaciÃ³n atÃ³mica, rollback y ModeloActivado \newline\scriptsize\texttt{4ccb85b} \\
+Nicole (P2) & 19:58 & T5: consumidor CursoCompletado -\textgreater{} variable cursos\_educacion (FABIO v2 624 B) \newline\scriptsize\texttt{7e6fa08} \\
+Nicole (P2) & 19:58 & A7: educacion recomienda cursos segÃºn ScoreCalculado, retos semanales y ranking por zona \newline\scriptsize\texttt{2159e4b} \\
+Nicole (P2) & 20:00 & A1: canary determinista por solicitud y comparaciÃ³n por color \newline\scriptsize\texttt{228ed6b} \\
+Nicole (P2) & 20:01 & A2: rollback automÃ¡tico del canary por errores o desvÃo de PD \newline\scriptsize\texttt{cd71627} \\
+Juanjo (P5) & 20:02 & Evidencias PNG reales, informe compilado y DECISIONES\_HUMANAS resueltas \newline\scriptsize\texttt{bc7eb07} \\
 \bottomrule\end{longtable}
 }

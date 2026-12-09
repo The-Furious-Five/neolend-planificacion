@@ -7,6 +7,7 @@ import time
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from neolend_common.bus import ClienteBus
 
@@ -40,6 +41,12 @@ def create_app(config: Config | None = None, bus=None) -> FastAPI:
     def datos_invalidos(request: Request, exc: RequestValidationError):
         detalle = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors())
         return JSONResponse(status_code=422, content={"error": {"codigo": "DATOS_INVALIDOS", "mensaje": detalle}})
+
+    @app.exception_handler(StarletteHTTPException)
+    def error_http(request: Request, exc: StarletteHTTPException):
+        codigo = {404: "NO_ENCONTRADO", 405: "METODO_NO_PERMITIDO"}.get(exc.status_code, "ERROR_HTTP")
+        return JSONResponse(status_code=exc.status_code, content={"error": {"codigo": codigo, "mensaje": str(exc.detail)}},
+                            headers=getattr(exc, "headers", None))
 
     @app.get("/salud")
     def salud():
