@@ -8,14 +8,14 @@
 
 ## Bloqueantes: resolver antes de las 19:10
 
-- [ ] **H1. Permisos de escritura en GitHub (dueño/a de la organización `The-Furious-Five`)**
+- [x] **H1. Permisos de escritura en GitHub (dueño/a de la organización `The-Furious-Five`)**
   Los 5 deben poder hacer `git push` a `The-Furious-Five/neolend-planificacion`.
   Acción: GitHub → organización → *People* → invitar a los 4 y darles rol con permiso **Write** sobre el repo (o *Settings → Collaborators and teams*).
   Prueba: cada persona ejecuta `git push` con un commit de su archivo `docs/estado/<NOMBRE>.md`.
-  Respuesta: **Verificado parcialmente (08/12 23:55).** Álvaro (`alvaro-tc`) y Juanjo (`JJClarosS`)
-  ya tienen commits en `origin/main`, así que su permiso de escritura funciona. Faltan Jhon, Nicole y
-  Franco: deben hacer su primer `git push` de prueba. La API pública de GitHub no expone la lista de
-  miembros de la organización, así que el dueño/a debe confirmar en *People* que los 5 tienen **Write**.
+  Respuesta: **Resuelto y verificado (08/12 20:45).** `git log` de `origin/main` muestra commits de las
+  5 cuentas del equipo: `alvaro-tc`, `Coded7Chaos`, `JJClarosS`, `Robert0h2002` y `SkyWing`; todas
+  pudieron hacer `push`, así que las 5 tienen permiso **Write**. El dueño/a solo debe confirmar en
+  *People* que esas cuentas corresponden a Jhon, Nicole, Álvaro, Franco y Juanjo.
 
 - [ ] **H2. ¿Quiénes asisten hoy de verdad?** Si alguien **no** está, aplica la tabla de respaldo de `docs/plan/02_ASIGNACION.md` (sección "Si falta alguien"). No hay nada más que decidir: la tabla ya dice quién absorbe qué.
   Respuesta: ______
@@ -45,13 +45,14 @@
 - [ ] **H7. Tomar las capturas** de `docs/entregable/EVIDENCIAS.md`. Cada persona toma las de su paquete y las guarda en `docs/entregable/capturas/` con el nombre indicado. Hora límite: 21:00.
   Respuesta: **P5 terminado.** Capturas PNG reales guardadas: `E-4.1_traza_y_firmas.png`,
   `E-4.2_cadena_valida.png`, `E-4.3_manipulacion_detectada.png`, `E-4.4_reporte_firmado.png`,
-  `E-4.4b_acuse_superintendencia.png`, `E-4.5_reporte_sesgo.png`, `E-5.2_pruebas.png`,
-  `E-5.3_ci.png` y la opcional `E-6.1_region_b.png`. `E-5.1` sigue bloqueada por el MVP 1.
+  `E-4.4b_acuse_superintendencia.png`, `E-4.5_reporte_sesgo.png`, `E-5.1_carga.png`,
+  `E-5.2_pruebas.png`, `E-5.3_ci.png` y la opcional `E-6.1_region_b.png`.
   Pendientes: E-1.x (Jhon), E-2.x (Álvaro), E-3.x (Franco/Nicole).
 - [x] **H8. Revisión final honesta (21:00 a 21:05).** Solo se declara "logrado" un MVP cuyas pruebas E2E pasan **y** que tiene captura. Si un MVP quedó parcial, se declara parcial. Esto lo verifica P5 con `python tools/generar_informe.py --pruebas --e2e` (pone los resultados en el informe), y la decisión de cómo declararlo es humana: se escribe en `\estadoMVPuno` … `\estadoMVPcuatro` de `datos.tex`.
-  Respuesta: **Resuelto en `datos.tex`.** MVP 1 no logrado (servicios en esqueleto), MVP 2 parcial
-  (desembolsos y cobranza con 101 pruebas, E2E bloqueado por `solicitudes`), MVP 3 no logrado,
-  MVP 4 completo (30 pruebas de servicio + 2 E2E + capturas PNG).
+  Respuesta: **Resuelto en `datos.tex`** con la corrida real del cierre: MVP 1 con E2E 8/8 (faltan
+  capturas E-1.x), MVP 2 con E2E 2/4 (falla la integración desembolso→cobranza, bug de P3), MVP 3 con
+  E2E 5/5 (faltan capturas E-3.x) y MVP 4 **logrado** (E2E 7/7, 30 pruebas y capturas PNG). Transversal:
+  22/24 E2E y load test con p95 76,31 s (no cumple el SLA de 60 s).
 - [ ] **H9. Subir el documento al LMS antes de las 21:10.** Responsable: **Juanjo**; si no puede, **Jhon**. Incluir los enlaces al repo de GitHub.
 - [ ] **H10. Lista de asistencia.** Estar conectados a Teams **antes de las 18:30** (el docente llama lista).
 
