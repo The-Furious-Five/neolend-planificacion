@@ -21,18 +21,18 @@ sin downtime y un **libro mayor de auditoría inmutable** para la Superintendenc
 
 | MVP | Incisos | Peso | Estado en este entregable | Evidencias |
 |---|---|---|---|---|
-| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **Pendiente**: `scoring` (P2) en curso (120 pruebas en verde, falta su API); `solicitudes` (P1) aún en esqueleto (19:56) | E-1.1 … E-1.8 |
-| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **Parcial**: `desembolsos` (50 pruebas) y `cobranza` (51) completos con nivel avanzado; el E2E necesita `solicitudes` | E-2.1 … E-2.6 |
-| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **Parcial**: `fraude` (47 pruebas), `inversionistas` (35) y `educacion` (25) completos; el E2E necesita `solicitudes` | E-3.1 … E-3.6 |
-| MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado y probado** (30 pruebas + E2E propio; demo activo-activo validada) | E-4.1 … E-4.5 |
-| Transversal | Carga, E2E y CI | — | **Parcial** (load test y E2E de MVP 1–3 esperan a `solicitudes` y `scoring`) | E-5.1 … E-5.3 |
+| MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **Pendiente**: `solicitudes` (P1) sigue en esqueleto; `scoring` (147 pruebas) y `fraude` (47) ya están implementados | E-1.1 … E-1.8 |
+| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **Parcial**: `desembolsos` (50 pruebas) y `cobranza` (52) completos con nivel avanzado; el E2E necesita `solicitudes` | E-2.1 … E-2.6 |
+| MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **Parcial**: `fraude` (47), `inversionistas` (35) y `educacion` (37) completos; el E2E necesita `solicitudes` | E-3.1 … E-3.6 |
+| MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado y probado** (30 pruebas + E2E propio + capturas PNG; demo activo-activo validada) | E-4.1 … E-4.5 |
+| Transversal | Carga, E2E y CI | — | **Parcial** (el load test y los E2E de MVP 1–3 esperan a `solicitudes`; CI y E2E del MVP 4 en verde) | E-5.1 … E-5.3 |
 
-**Declaración honesta (H8), corte 19:56:** en `main` están completos y con pruebas en verde
-`auditoria` (P5), `desembolsos` y `cobranza` (P3), `fraude` e `inversionistas` (P4) y `educacion` (P2), con su
-nivel avanzado (`python tools/test_all.py`: TODO EN VERDE). `scoring` (P2) va avanzado (120 pruebas)
-y falta `solicitudes` (P1), que sigue como esqueleto; por eso los E2E de los MVPs 1–3 todavía no se pueden
-ejecutar. El MVP 4 se declara **logrado**; los MVPs 2 y 3 **parciales** (servicios probados, E2E
-pendiente) y el MVP 1 **pendiente**. Esta tabla se actualiza cada vez que un paquete llega a `main`.
+**Declaración honesta (H8), corte 20:05:** en `main` están completos y con pruebas en verde
+`auditoria` (P5, 30), `desembolsos` (50) y `cobranza` (52) de P3, `fraude` (47) e `inversionistas` (35)
+de P4, `educacion` (37) y `scoring` (147) de P2 (`python tools/test_all.py`: TODO EN VERDE).
+Falta `solicitudes` (P1), que sigue como esqueleto; por eso los E2E de los MVPs 1–3 todavía no se
+pueden ejecutar. El MVP 4 se declara **logrado**; los MVPs 2 y 3 **parciales** (servicios probados,
+E2E pendiente) y el MVP 1 **pendiente**. Esta tabla se actualiza cada vez que un paquete llega a `main`.
 
 ## 2. Contexto y requisitos
 
@@ -269,14 +269,14 @@ Resultado de la última corrida completa (todos los paquetes disponibles):
 ```text
 [OK] lib             29 passed     [OK] bus              8 passed
 [OK] simulador        7 passed     [OK] solicitudes      1 passed (esqueleto)
-[OK] scoring          1 passed     [OK] fraude           1 passed (esqueleto)
-[OK] desembolsos     50 passed     [OK] cobranza        51 passed
-[OK] inversionistas   1 passed     [OK] educacion        1 passed
+[OK] scoring        147 passed     [OK] fraude          47 passed
+[OK] desembolsos     50 passed     [OK] cobranza        52 passed
+[OK] inversionistas  35 passed     [OK] educacion       37 passed
 [OK] auditoria       30 passed
 tests/e2e/test_mvp4_auditoria.py ..   (2 passed)
 ```
 
-`RESUMEN: TODO EN VERDE`. Los E2E de MVP 1–3 no se ejecutan aún porque sus servicios están en
+`RESUMEN: TODO EN VERDE`. Los E2E de MVP 1–3 no se ejecutan aún porque `solicitudes` está en
 esqueleto (ver §9).
 
 ### 7.2 Avanzadas
@@ -341,16 +341,17 @@ dueños cuando sus servicios estén implementados (H7). El listado completo est�
 
 | MVP | Pruebas E2E | Capturas | Declaración |
 |---|---|---|---|
-| MVP 1 | No ejecutables todavía: `solicitudes`/`scoring` en esqueleto | E-1.x pendientes | **Pendiente** |
-| MVP 2 | Servicios con 101 pruebas en verde; E2E espera a `solicitudes` | E-2.x pendientes | **Parcial** |
-| MVP 3 | `fraude` 47, `inversionistas` 35 y `educacion` 25 pruebas en verde; E2E espera a `solicitudes` | E-3.x pendientes | **Parcial** |
-| MVP 4 | `test_mvp4_auditoria.py`: 2 passed + 30 pruebas de servicio | E-4.1 … E-4.5 listas | **Logrado** |
-| Transversal | Load test y E2E esperan al MVP 1 | E-5.2 (pruebas P5) lista; E-5.1/E-5.3 pendientes | **Parcial** |
+| MVP 1 | No ejecutables todavía: `solicitudes` en esqueleto (`scoring` 147 y `fraude` 47 ya verdes) | E-1.x pendientes | **Pendiente** |
+| MVP 2 | Servicios con 102 pruebas en verde; E2E espera a `solicitudes` | E-2.x pendientes | **Parcial** |
+| MVP 3 | `fraude` 47, `inversionistas` 35 y `educacion` 37 pruebas en verde; E2E espera a `solicitudes` | E-3.x pendientes | **Parcial** |
+| MVP 4 | `test_mvp4_auditoria.py`: 2 passed + 30 pruebas de servicio | E-4.1 … E-4.5 PNG listas | **Logrado** |
+| Transversal | Load test y E2E esperan al MVP 1 | E-5.2 y E-5.3 listas; E-5.1 pendiente | **Parcial** |
 
 Justificación: no se declara logrado ningún MVP sin prueba E2E en verde y captura. El MVP 4 es
-el único que cumple ambas condiciones al cierre de este documento; el MVP 2 tiene los servicios
-probados, pero su aceptación de punta a punta depende de que exista el servicio de solicitudes.
-La entrega del documento no se retrasa por los demás paquetes (Plan B de P5).
+el único que cumple ambas condiciones al cierre de este documento; los MVPs 2 y 3 tienen sus
+servicios probados, pero su aceptación de punta a punta depende de que exista el servicio de
+solicitudes. La entrega del documento no se retrasa por los demás paquetes (Plan B de P5).
+El estado que entra al PDF se escribe en `docs/entregable/informe/datos.tex` (H8).
 
 ## 10. Conclusiones y trabajo futuro
 

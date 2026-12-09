@@ -20,19 +20,19 @@ A7 & Trazabilidad técnica: cabecera \texttt{X-Correlacion-Id} (= solicitud\_id)
 {\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
 \paragraph{Nicole (P2)}
 \begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
-T1* & Pruebas de \texttt{modelo\_referencia.py} contra \texttt{resultados\_esperados.json} (8 personas $\times$ v1/v2 $\times$ 0/1 curso) + adaptadores fake de las 4 fuentes & \textcolor{red}{pendiente} \\
-T2* & \texttt{resiliencia.py}: CircuitBreaker (reloj inyectable), RateLimiter, caché 24 h/30 días con single-flight + parser y cliente SOAP del buró & \textcolor{red}{pendiente} \\
-T3* & \texttt{POST /v1/evaluaciones} (fuentes en paralelo, firma Ed25519, persistencia, \texttt{ScoreCalculado}) + \texttt{GET /v1/claves-publicas} + \texttt{GET /v1/dependencias} & \textcolor{red}{pendiente} \\
-T4* & Blue/green: \texttt{registro\_modelos.py} + \texttt{/v1/modelos}, \texttt{/desplegar}, \texttt{/activar}, \texttt{/rollback} + \texttt{ModeloActivado} & \textcolor{red}{pendiente} \\
-T5 & Consumidor \texttt{CursoCompletado} (tabla \texttt{cursos}) $\rightarrow$ variable \texttt{cursos\_educacion} & \textcolor{red}{pendiente} \\
-T6 & Servicio \texttt{educacion} completo según su SPEC (catálogo, lecciones, quiz, puntos, niveles, insignias, ranking, \texttt{/academia}, \texttt{CursoCompletado}) & \textcolor{red}{pendiente} \\
-A1 & Canary: \texttt{POST /v1/modelos/canary \{"porcentaje": 10\}} $\rightarrow$ ese \% de evaluaciones (determinista con \texttt{int(sha256(solicitud\_id),16) \% 100}) va a la ranura inactiva; \texttt{modelo.color} lo refleja; \texttt{GET...} & \textcolor{red}{pendiente} \\
-A2 & Rollback automático: durante el canary, si la ranura nueva tiene \textgreater{} 5 \% de errores o su PD media se desvía \textgreater{} 0,15 de la activa (en las últimas 50) $\rightarrow$ rollback, canary 0 y \texttt{ModeloActivado} con motivo... & \textcolor{red}{pendiente} \\
+T1* & Pruebas de \texttt{modelo\_referencia.py} contra \texttt{resultados\_esperados.json} (8 personas $\times$ v1/v2 $\times$ 0/1 curso) + adaptadores fake de las 4 fuentes & \textbf{hecha} \\
+T2* & \texttt{resiliencia.py}: CircuitBreaker (reloj inyectable), RateLimiter, caché 24 h/30 días con single-flight + parser y cliente SOAP del buró & \textbf{hecha} \\
+T3* & \texttt{POST /v1/evaluaciones} (fuentes en paralelo, firma Ed25519, persistencia, \texttt{ScoreCalculado}) + \texttt{GET /v1/claves-publicas} + \texttt{GET /v1/dependencias} & \textbf{hecha} \\
+T4* & Blue/green: \texttt{registro\_modelos.py} + \texttt{/v1/modelos}, \texttt{/desplegar}, \texttt{/activar}, \texttt{/rollback} + \texttt{ModeloActivado} & \textbf{hecha} \\
+T5 & Consumidor \texttt{CursoCompletado} (tabla \texttt{cursos}) $\rightarrow$ variable \texttt{cursos\_educacion} & \textbf{hecha} \\
+T6 & Servicio \texttt{educacion} completo según su SPEC (catálogo, lecciones, quiz, puntos, niveles, insignias, ranking, \texttt{/academia}, \texttt{CursoCompletado}) & \textbf{hecha} \\
+A1 & Canary: \texttt{POST /v1/modelos/canary \{"porcentaje": 10\}} $\rightarrow$ ese \% de evaluaciones (determinista con \texttt{int(sha256(solicitud\_id),16) \% 100}) va a la ranura inactiva; \texttt{modelo.color} lo refleja; \texttt{GET...} & \textbf{hecha} \\
+A2 & Rollback automático: durante el canary, si la ranura nueva tiene \textgreater{} 5 \% de errores o su PD media se desvía \textgreater{} 0,15 de la activa (en las últimas 50) $\rightarrow$ rollback, canary 0 y \texttt{ModeloActivado} con motivo... & \textbf{hecha} \\
 A3 & Control de sesgo al desplegar (IA no discriminatoria): el smoke test de \texttt{/desplegar} puntúa 500 documentos sintéticos (\texttt{perfil\_externo} de "20000000" a "20000499") y calcula la tasa A/B por \texttt{genero} y por... & \textcolor{red}{pendiente} \\
 A4 & Monitoreo de deriva: \texttt{GET /v1/monitoreo/psi} = PSI de la distribución de puntajes (10 cubetas de 300 a 850) entre la referencia (los 500 sintéticos) y las últimas N evaluaciones; alerta si PSI \textgreater{} 0,25 & \textcolor{red}{pendiente} \\
 A5 & Refresh-ahead de la caché: si la entrada tiene entre 20 y 24 h y el CB está CERRADO, se responde con la caché y se refresca en segundo plano & \textcolor{red}{pendiente} \\
 A6 & Métricas tipo Prometheus \texttt{GET /metrics} (texto): \texttt{scoring\_evaluaciones\_total\{color\}}, histograma de latencia, \texttt{scoring\_circuito\_estado} (0, 1 o 2), \texttt{scoring\_cache\_aciertos\_total} & \textcolor{red}{pendiente} \\
-A7 & Educación, nivel avanzado: consume \texttt{ScoreCalculado} (ya está en \texttt{suscripciones.json}) y guarda los 3 factores de mayor riesgo por documento $\rightarrow$ \texttt{GET /v1/estudiantes/\{doc\}/recomendaciones} (por ejemplo,... & \textcolor{red}{pendiente} \\
+A7 & Educación, nivel avanzado: consume \texttt{ScoreCalculado} (ya está en \texttt{suscripciones.json}) y guarda los 3 factores de mayor riesgo por documento $\rightarrow$ \texttt{GET /v1/estudiantes/\{doc\}/recomendaciones} (por ejemplo,... & \textbf{hecha} \\
 \bottomrule\end{longtable}
 {\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
 \paragraph{Alvaro (P3)}
@@ -56,20 +56,20 @@ A7 & Castigo (write-off) a los 180 días de mora (estado \texttt{CASTIGADO}) + r
 {\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
 \paragraph{Franco (P4)}
 \begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
-T1* & fraude: dominio (similitud coseno, reglas, puntaje de riesgo) + carga cifrada de identidades robadas & \textcolor{red}{pendiente} \\
-T2* & fraude: \texttt{POST /v1/verificaciones} (fake/http) + \texttt{FraudeEvaluado} + \texttt{GET} & \textcolor{red}{pendiente} \\
-T3 & fraude: velocidad, ilegible, \texttt{/v1/identidades-robadas}, \texttt{/v1/estadisticas} & \textcolor{red}{pendiente} \\
-T4* & inversionistas: proyección por eventos (idempotente) + asignación de fondo & \textcolor{red}{pendiente} \\
-T5* & inversionistas: métricas (TIR por bisección, PAR30 por segmento, flujo proyectado, exposición y pérdida esperada) + \texttt{GET /v1/metricas} & \textcolor{red}{pendiente} \\
-T6* & inversionistas: SSE \texttt{/v1/stream} + página \texttt{/portal} & \textcolor{red}{pendiente} \\
-T7 & inversionistas: métricas por fondo \texttt{/v1/fondos/\{id\}/metricas} & \textcolor{red}{pendiente} \\
-A1 & Detección de redes de fraude (grafo): grafo documento $\leftrightarrow$ teléfono $\leftrightarrow$ dispositivo construido con las verificaciones; si un teléfono o dispositivo conecta $\geq$ 3 documentos distintos $\rightarrow$ regla \texttt{RED\_DE\_FRAUDE} (ya está... & \textcolor{red}{pendiente} \\
-A2 & Índice vectorial para escalar la base de identidades robadas: opción \texttt{FRAUDE\_SINTETICAS=10000} que genera 10.000 plantillas sintéticas al iniciar; índice por cubetas (LSH con 8 hiperplanos aleatorios con... & \textcolor{red}{pendiente} \\
-A3 & Explicación del riesgo de fraude para el analista: \texttt{GET /v1/verificaciones/\{id\}/explicacion} $\rightarrow$ reglas, similitud, identidad robada más cercana (solo su documento enmascarado y la fuente, nunca la plantilla) & \textcolor{red}{pendiente} \\
-A4 & Inversionistas: análisis de cosechas (vintages): por mes de desembolso, \% de capital en PAR30 en cada mes posterior $\rightarrow$ \texttt{GET /v1/cosechas} & \textcolor{red}{pendiente} \\
-A5 & Inversionistas: pruebas de estrés \texttt{POST /v1/escenarios \{"multiplicador\_pd": 1.5, "lgd": 0.7\}} $\rightarrow$ pérdida esperada, TIR ajustada y flujo bajo el escenario (sin modificar el estado real) & \textcolor{red}{pendiente} \\
-A6 & Inversionistas: límites por fondo (máximo 25 \% de la cartera del fondo en banda C y máximo 5 \% en un solo deudor); si un crédito rompe un límite $\rightarrow$ siguiente fondo elegible; \texttt{GET /v1/fondos/\{id\}} muestra la... & \textcolor{red}{pendiente} \\
-A7 & Inversionistas: historia de métricas (snapshot en cada evento, tabla \texttt{historia\_metricas}) + gráfico de línea de cartera y PAR30 en \texttt{/portal} (\texttt{\textless{}canvas\textgreater{}} sin librerías) & \textcolor{red}{pendiente} \\
+T1* & fraude: dominio (similitud coseno, reglas, puntaje de riesgo) + carga cifrada de identidades robadas & \textbf{hecha} \\
+T2* & fraude: \texttt{POST /v1/verificaciones} (fake/http) + \texttt{FraudeEvaluado} + \texttt{GET} & \textbf{hecha} \\
+T3 & fraude: velocidad, ilegible, \texttt{/v1/identidades-robadas}, \texttt{/v1/estadisticas} & \textbf{hecha} \\
+T4* & inversionistas: proyección por eventos (idempotente) + asignación de fondo & \textbf{hecha} \\
+T5* & inversionistas: métricas (TIR por bisección, PAR30 por segmento, flujo proyectado, exposición y pérdida esperada) + \texttt{GET /v1/metricas} & \textbf{hecha} \\
+T6* & inversionistas: SSE \texttt{/v1/stream} + página \texttt{/portal} & \textbf{hecha} \\
+T7 & inversionistas: métricas por fondo \texttt{/v1/fondos/\{id\}/metricas} & \textbf{hecha} \\
+A1 & Detección de redes de fraude (grafo): grafo documento $\leftrightarrow$ teléfono $\leftrightarrow$ dispositivo construido con las verificaciones; si un teléfono o dispositivo conecta $\geq$ 3 documentos distintos $\rightarrow$ regla \texttt{RED\_DE\_FRAUDE} (ya está... & \textbf{hecha} \\
+A2 & Índice vectorial para escalar la base de identidades robadas: opción \texttt{FRAUDE\_SINTETICAS=10000} que genera 10.000 plantillas sintéticas al iniciar; índice por cubetas (LSH con 8 hiperplanos aleatorios con... & \textbf{hecha} \\
+A3 & Explicación del riesgo de fraude para el analista: \texttt{GET /v1/verificaciones/\{id\}/explicacion} $\rightarrow$ reglas, similitud, identidad robada más cercana (solo su documento enmascarado y la fuente, nunca la plantilla) & \textbf{hecha} \\
+A4 & Inversionistas: análisis de cosechas (vintages): por mes de desembolso, \% de capital en PAR30 en cada mes posterior $\rightarrow$ \texttt{GET /v1/cosechas} & \textbf{hecha} \\
+A5 & Inversionistas: pruebas de estrés \texttt{POST /v1/escenarios \{"multiplicador\_pd": 1.5, "lgd": 0.7\}} $\rightarrow$ pérdida esperada, TIR ajustada y flujo bajo el escenario (sin modificar el estado real) & \textbf{hecha} \\
+A6 & Inversionistas: límites por fondo (máximo 25 \% de la cartera del fondo en banda C y máximo 5 \% en un solo deudor); si un crédito rompe un límite $\rightarrow$ siguiente fondo elegible; \texttt{GET /v1/fondos/\{id\}} muestra la... & \textbf{hecha} \\
+A7 & Inversionistas: historia de métricas (snapshot en cada evento, tabla \texttt{historia\_metricas}) + gráfico de línea de cartera y PAR30 en \texttt{/portal} (\texttt{\textless{}canvas\textgreater{}} sin librerías) & \textbf{hecha} \\
 \bottomrule\end{longtable}
 {\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
 \paragraph{Juanjo (P5)}
