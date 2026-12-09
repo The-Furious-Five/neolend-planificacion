@@ -317,15 +317,21 @@ CSV en Excel. Resultado: **pendiente de la revisión humana (H7/H8)**.
 
 ## 8. Evidencias
 
-Capturas generadas con la salida real del sistema (`python tools/generar_capturas.py`):
+Capturas de pantalla reales (PNG) tomadas del sistema levantado:
 
 | Evidencia | Archivo | Contenido |
 |---|---|---|
-| E-4.1 | `capturas/E-4.1_traza_completa.svg` | Traza completa con variables, pesos, SHAP, decisión y firmas |
-| E-4.2 | `capturas/E-4.2_cadena_valida.svg` | `GET /v1/verificacion/cadena` con `valida: true` |
-| E-4.3 | `capturas/E-4.3_manipulacion_detectada.svg` | Manipulación detectada en la secuencia exacta y restauración |
-| E-4.4 | `capturas/E-4.4_reporte_superintendencia_firmado.svg` | Reporte firmado y acuse `SUP-ACK-…` |
-| E-4.5 | `capturas/E-4.5_reporte_sesgo.svg` | Reporte de sesgo (4/5 + z) |
+| E-4.1 | `capturas/E-4.1_traza_y_firmas.png` | Consola con traza, variables, pesos, SHAP, decisión y firmas |
+| E-4.2 | `capturas/E-4.2_cadena_valida.png` | `GET /v1/verificacion/cadena` con `valida: true` |
+| E-4.3 | `capturas/E-4.3_manipulacion_detectada.png` | Consola con `Cadena inválida · primer error en #21` |
+| E-4.4 | `capturas/E-4.4_reporte_firmado.png` y `E-4.4b_acuse_superintendencia.png` | Reporte firmado y acuse `SUP-ACK-…` |
+| E-4.5 | `capturas/E-4.5_reporte_sesgo.png` | Reporte de sesgo (4/5 + z) |
+| E-5.2 | `capturas/E-5.2_pruebas.png` | `tools/test_all.py` + E2E del MVP 4 en verde |
+| E-5.3 | `capturas/E-5.3_ci.png` | Workflow `CI NeoLend` en verde |
+| E-6.1 | `capturas/E-6.1_region_b.png` | Eventos de la región A visibles en la auditoría de la región B |
+
+El estado final de cada MVP se declara en `docs/entregable/informe/datos.tex` (H8), que es lo que
+entra al PDF; este Markdown queda como respaldo legible.
 
 Las capturas E-1.x, E-2.x, E-3.x y E-5.x dependen de los paquetes P1–P4 y deben tomarlas sus
 dueños cuando sus servicios estén implementados (H7). El listado completo está en

@@ -31,12 +31,16 @@
 - CP3 (20:45): `tests/e2e/test_mvp4_auditoria.py .. 2 passed` (E2E de P5 contra bus+simulador+auditoría reales)
 
 ## Evidencias generadas
-- `docs/entregable/capturas/E-4.1_traza_completa.svg`
-- `docs/entregable/capturas/E-4.2_cadena_valida.svg`
-- `docs/entregable/capturas/E-4.3_manipulacion_detectada.svg`
-- `docs/entregable/capturas/E-4.4_reporte_superintendencia_firmado.svg`
-- `docs/entregable/capturas/E-4.5_reporte_sesgo.svg`
-- Generadas desde el sistema real con `python tools/generar_capturas.py`.
+- **Capturas de pantalla reales (PNG)** tomadas del sistema levantado (`bus`, `simulador`, `auditoria`):
+  - `E-4.1_traza_y_firmas.png` — consola del regulador con la traza, SHAP, dictamen y firmas
+  - `E-4.2_cadena_valida.png` — `GET /v1/verificacion/cadena` con `valida: true` y 40 registros
+  - `E-4.3_manipulacion_detectada.png` — consola con `Cadena inválida · primer error en #21`
+  - `E-4.4_reporte_firmado.png` y `E-4.4b_acuse_superintendencia.png` — reporte con firma Ed25519 y acuse `SUP-ACK-A7F7FEB3`
+  - `E-4.5_reporte_sesgo.png` — reporte de sesgo (regla 4/5 + z)
+  - `E-5.2_pruebas.png` — salida real de `tools/test_all.py` + E2E del MVP 4
+  - `E-5.3_ci.png` — workflow `CI NeoLend` en verde
+  - `E-6.1_region_b.png` — los 5 eventos de la región A visibles en la auditoría de la región B (`:9008`)
+- Los SVG de `tools/generar_capturas.py` se conservan como respaldo generado automáticamente.
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
 - E2E de MVP 1–3 y load test real (E-5.1) **bloqueados**: al cierre de P5, `solicitudes`, `scoring`,
