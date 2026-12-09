@@ -29,7 +29,7 @@
 - CP1 (19:50): `[OK] auditoria 30 passed`
 - CP2 (20:25): `RESUMEN: TODO EN VERDE` — lib 29, bus 8, simulador 7, desembolsos 50, cobranza 51 y auditoria 30
 - CP3 (20:45): `tests/e2e/test_mvp4_auditoria.py .. 2 passed` (E2E de P5 contra bus+simulador+auditoría reales)
-- Cierre (20:07): `RESUMEN: TODO EN VERDE` — lib 29, bus 8, simulador 7, solicitudes 1, scoring 147, fraude 47, desembolsos 50, cobranza 52, inversionistas 35, educacion 37, auditoria 30
+- Cierre (20:15): `RESUMEN: TODO EN VERDE` - lib 29, bus 8, simulador 7, solicitudes 1, scoring 168, fraude 47, desembolsos 50, cobranza 52, inversionistas 35, educacion 63, auditoria 30
 
 ## Evidencias generadas
 - **Capturas de pantalla reales (PNG)** tomadas del sistema levantado (`bus`, `simulador`, `auditoria`):
@@ -45,8 +45,8 @@
 
 ## Bloqueos o diferencias con la SPEC o los diagramas
 - E2E de MVP 1–3 y load test real (E-5.1) **bloqueados**: al cierre de P5 solo `solicitudes` (P1)
-  sigue como esqueleto. Los demás servicios ya están implementados y en verde (`scoring` 147,
-  `fraude` 47, `inversionistas` 35, `educacion` 37, `desembolsos` 50, `cobranza` 52), pero sus E2E
+  sigue como esqueleto. Los demás servicios ya están implementados y en verde (`scoring` 168,
+  `fraude` 47, `inversionistas` 35, `educacion` 63, `desembolsos` 50, `cobranza` 52), pero sus E2E
   de aceptación llaman a `POST /v1/solicitudes`. Se implementó un E2E propio del MVP 4
   (`tests/e2e/test_mvp4_auditoria.py`) que no depende de ellos y pasa con el bus real.
 - Con `scoring` levantado, la auditoría valida `ScoreCalculado` contra la clave pública real de
