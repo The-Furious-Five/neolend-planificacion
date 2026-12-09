@@ -28,6 +28,41 @@
 - CP2 (20:25): T1–T5 scoring `138 passed`
 - CP3 (20:45):
 
+- Revisión final (sesión A): scoring `169 passed`, educacion `63 passed`; E2E de scoring (3) en verde
+
 ## Bloqueos o diferencias con la SPEC o los diagramas
 - educacion (A7): el reto semanal suma +30 a quien complete 2 lecciones en la misma semana, así que el total al terminar un curso en un día es 110 (80 de la SPEC + 30 del reto). Ajusté los valores esperados de 4 pruebas de T6 (sumando el reto de forma explícita); no se borró ni saltó ninguna. El evento `CursoCompletado` sigue con `puntos_obtenidos = 80`. La zona del ranking sale de `neolend_common.personas` (mismos datos que el simulador).
 - educacion (revisión de T6 y A7): corregí 6 errores, cada uno con su prueba de regresión: (1) una fecha imposible (`2026-13-45`) daba 500; (2) se aceptaban fechas con texto extra; (3) se aceptaban opciones de respuesta inexistentes y contaban como intento; (4) una fecha imposible en la evaluación contaba como día para `RACHA_3_DIAS`; (5) `/progreso` y `/recomendaciones` aceptaban documentos inválidos; (6) 404/405 no usaban el formato de error de AGENTS.md §3. Además: el consumidor compara `calculado_en` como fecha (no como texto), el outbox publica en orden de inserción, `/progreso` incluye el reto de la semana y la página lo muestra al entrar y conserva las respuestas del quiz. Flujo de la prueba manual 5 recorrido en Chrome sin errores de consola. `63 passed`
+
+## Traspaso (para continuar con otra IA o en otra sesión) — actualizado 2026-12-08
+**Qué está hecho (servicio `scoring`, sesión A):** T1–T5 y A1–A6 completas, con commit y push por tarea.
+`python tools/test_all.py --solo scoring` → ver la última línea de "Resultado de pruebas". Las E2E de scoring de
+`tests/e2e/test_mvp1.py` (contrato/SHAP/firma, circuit breaker, blue/green) pasan con
+`python tools/run_all.py --solo bus,simulador,scoring` (modo `http`, SOAP real contra el simulador).
+Educación (T6 y A7) la hizo la sesión B (commits `a77ffba`, `2159e4b`, `a698398`).
+
+**Mapa del código (`services/scoring/scoring/`):** `adaptadores.py` (buró SOAP + fuentes REST, modos fake/http) ·
+`resiliencia.py` (CircuitBreaker, RateLimiter, CacheBuro, ProtectorBuro con single-flight y refresh-ahead) ·
+`servicio.py` (pipeline de evaluación, firma, persistencia, eventos, canary/rollback automático, PSI, métricas) ·
+`registro_modelos.py` (blue/green, smoke test, canary) · `sesgo.py` (A3) · `monitoreo.py` (estadísticas por color, PSI, Prometheus) ·
+`api.py` (endpoints) · `consumidor.py` (CursoCompletado) · `modelo_referencia.py` (NO cambiar números).
+
+**Revisión final (hecha):** se corrigieron 2 defectos: (1) la caché del buró usaba un lock distinto sobre la misma conexión
+SQLite que el resto del servicio → ahora comparten `db_lock`; (2) un error al publicar un evento podía devolver error en
+`POST /v1/evaluaciones` → ahora `publicar` nunca tumba la petición (se registra en el log). Prueba nueva:
+`test_falla_del_bus_no_tumba_la_evaluacion`.
+
+**Pendiente (lo hace una PERSONA o la siguiente sesión):**
+- [ ] Pruebas manuales de la sección 8 de `docs/equipo/NICOLE.md` (CB en vivo, modo lento, blue/green, academia, FABIO 590→624).
+- [ ] Capturas E-1.6, E-1.7, E-1.8, E-3.5, E-3.6 en `docs/entregable/capturas/` (nombres en `docs/entregable/EVIDENCIAS.md`).
+- [ ] CP3: `python tools/run_all.py` + `python tools/test_all.py --e2e` con TODO el sistema (depende de P1, P3, P4 y P5).
+
+**Limitaciones conocidas (no bloquean; mejoras posibles):**
+- Sin *outbox* (ADR-006): si el bus está caído, el `ScoreCalculado` se pierde (queda en el log). Mejora: tabla outbox + reintento.
+- La publicación al bus (httpx síncrono, timeout 3 s) se hace en un hilo para la evaluación, pero `ModeloActivado` del
+  rollback automático (A2) se publica dentro del event loop: con el bus lento puede frenar unos segundos esa petición.
+- Estadísticas del canary, métricas y contadores de caché viven en memoria (se pierden al reiniciar; normal en Prometheus).
+- A3 usa el campo opcional `pesos_segmento` solo para simular un modelo discriminatorio (ver "Bloqueos").
+
+**Cómo continuar:** `git pull --rebase`, leer `AGENTS.md`, este archivo y `services/scoring/SPEC.md`; correr
+`python tools/test_all.py --solo scoring` (debe estar en verde) y seguir con la lista "Pendiente".

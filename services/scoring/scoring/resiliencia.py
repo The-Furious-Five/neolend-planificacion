@@ -165,14 +165,15 @@ class RateLimiter:
 class CacheBuro:
     """Tabla cache_buro(documento, respuesta_json, obtenida_en). `ahora` = reloj de pared (epoch s) inyectable."""
 
-    def __init__(self, con, ahora=time.time, fresca_s: float = 24 * 3600, maxima_s: float = 30 * 24 * 3600):
+    def __init__(self, con, ahora=time.time, fresca_s: float = 24 * 3600, maxima_s: float = 30 * 24 * 3600,
+                 lock=None):
         self.con = con
         self.ahora = ahora
         self.fresca_s = fresca_s
         self.maxima_s = maxima_s
         self.aciertos = 0
         self.fallos = 0
-        self._lock = threading.Lock()
+        self._lock = lock or threading.Lock()   # usar el MISMO lock que el resto de la conexión SQLite
 
     def obtener(self, documento: str) -> tuple[dict, float] | None:
         """(datos, edad_s) o None."""

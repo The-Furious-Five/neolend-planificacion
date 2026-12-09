@@ -31,7 +31,7 @@ class ServicioScoring:
         self.buro = AdaptadorBuroSOAP(config.modo_externos, config.simulador_url, config.timeout_buro_s)
         self.fuentes = AdaptadorFuentes(config.modo_externos, config.simulador_url, config.timeout_fuentes_s)
         self.cb = CircuitBreaker(espera_s=config.cb_espera_s)
-        self.cache = CacheBuro(db)
+        self.cache = CacheBuro(db, lock=self.db_lock)
         self.rate_limiter = RateLimiter(tasa_por_s=config.buro_tokens_por_s, rafaga=int(config.buro_tokens_por_s))
         self.protector = ProtectorBuro(self.buro, self.cache, self.cb, self.rate_limiter, timeout_s=config.timeout_buro_s)
         self.registro = RegistroModelos(config.modelo_inicial, config.dir_modelos)
@@ -134,10 +134,15 @@ class ServicioScoring:
             fila = self.db.execute("SELECT json FROM evaluaciones WHERE id = ?", (evaluacion_id,)).fetchone()
         return json.loads(fila[0]) if fila else None
 
-    def publicar(self, tipo: str, datos: dict, correlacion_id: str) -> None:
-        evento = nuevo_evento(tipo, "scoring", datos, correlacion_id, region=self.config.region)
-        validar_evento(evento)
-        self.bus.publicar(evento)
+    def publicar(self, tipo: str, datos: dict, correlacion_id: str) -> bool:
+        """Nunca tumba la petición de negocio (ver neolend_common.bus); el error queda en el log."""
+        try:
+            evento = nuevo_evento(tipo, "scoring", datos, correlacion_id, region=self.config.region)
+            validar_evento(evento)
+            return bool(self.bus.publicar(evento))
+        except Exception:
+            log.exception("no se pudo publicar %s (%s)", tipo, correlacion_id)
+            return False
 
     def _publicar_score(self, e: dict) -> None:
         self.publicar("ScoreCalculado", e, e["solicitud_id"])

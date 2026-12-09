@@ -111,3 +111,12 @@ def test_dependencias_formato(cliente):
     assert set(dep["buro"]) >= {"estado_circuito", "fallos_ventana", "tokens_disponibles",
                                 "cache_entradas", "cache_aciertos", "cache_fallos"}
     assert dep["buro"]["estado_circuito"] == "CERRADO"
+
+
+def test_falla_del_bus_no_tumba_la_evaluacion(cliente):
+    def explota(evento):
+        raise RuntimeError("bus caído")
+    cliente.app.state.servicio.bus.publicar = explota
+    r = evaluar(cliente, "10000001")
+    assert r.status_code == 200 and r.json()["puntaje"] == 792
+    assert cliente.get(f"/v1/evaluaciones/{r.json()['evaluacion_id']}").status_code == 200
