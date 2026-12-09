@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 
 from neolend_common.contratos import ContratoInvalido
 
-from .registro_modelos import COLORES, ErrorSmokeTest, RanuraVacia
+from .registro_modelos import COLORES, ErrorSesgo, ErrorSmokeTest, RanuraVacia
 
 RE_VERSION = re.compile(r"^v\d+$")
 
@@ -66,7 +66,11 @@ def desplegar(request: Request, cuerpo: dict = Body(...)):
         return error(404, "MODELO_NO_ENCONTRADO", f"no existe modelo_{version}.json")
     except ErrorSmokeTest as e:
         return error(422, "SMOKE_TEST_FALLIDO", str(e))
-    return {**svc.registro.resumen(), "smoke_test": smoke}
+    except ErrorSesgo as e:
+        return JSONResponse(status_code=422, content={"error": {"codigo": "SESGO_DETECTADO", "mensaje": str(e),
+                                                                "detalle": e.auditoria}})
+    auditoria = smoke.pop("auditoria_sesgo")
+    return {**svc.registro.resumen(), "smoke_test": smoke, "auditoria_sesgo": auditoria}
 
 
 @router.post("/v1/modelos/activar")

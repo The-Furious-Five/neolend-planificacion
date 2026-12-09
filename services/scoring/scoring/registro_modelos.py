@@ -8,12 +8,21 @@ from neolend_common.personas import cargar_personas
 from neolend_common.tiempo import ahora_iso
 
 from .modelo_referencia import VARIABLES, calcular_variables, cargar_modelo, puntuar
+from .sesgo import auditar_sesgo
 
 COLORES = ("BLUE", "GREEN")
 
 
 class ErrorSmokeTest(Exception):
     """El modelo no pasó el smoke test; no se despliega."""
+
+
+class ErrorSesgo(Exception):
+    """El modelo no pasó el control de sesgo (impacto dispar < 0,8)."""
+
+    def __init__(self, auditoria: dict):
+        super().__init__(f"impacto dispar por debajo del umbral: {auditoria['impacto_dispar']}")
+        self.auditoria = auditoria
 
 
 class RanuraVacia(Exception):
@@ -81,11 +90,15 @@ class RegistroModelos:
             self.cargado_en[color] = ahora_iso()
 
     def desplegar(self, version: str) -> dict:
-        """Carga `version` en la ranura inactiva tras pasar el smoke test. FileNotFoundError / ErrorSmokeTest."""
+        """Carga `version` en la ranura inactiva tras pasar el smoke test y el control de sesgo.
+        Lanza FileNotFoundError, ErrorSmokeTest o ErrorSesgo (la ranura queda como estaba)."""
         modelo = cargar_modelo(version, self.dir_modelos)
         resultado = smoke_test(modelo)
+        auditoria = auditar_sesgo(modelo)
+        if not auditoria["aprobado"]:
+            raise ErrorSesgo(auditoria)
         self.cargar(self.inactivo, modelo)
-        return resultado
+        return {**resultado, "auditoria_sesgo": auditoria}
 
     def tomar(self, solicitud_id: str | None = None) -> tuple[str, dict]:
         """(color, modelo) para esta evaluación (referencia estable hasta que termine).
