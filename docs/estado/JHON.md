@@ -11,6 +11,7 @@
 - [x] T4 **(OBLIGATORIA)** revisión manual: cola por prioridad, paquete de evidencia con SHAP, asignar y decidir (MANUAL + `CreditoAprobado`)
 - [x] T5 `POST /v1/admin/proyecciones/reconstruir`, `GET /v1/eventos-store/verificar`, `GET /v1/solicitudes/{id}/eventos`, consumidor idempotente
 - [x] T6 **(OBLIGATORIA para capturas)** `/app` (cronómetro, pasos en vivo por SSE, documento de prueba), `/analista` (barras SHAP, fuentes, fraude, documento) y `/pos`
+  - Rediseño de las interfaces (Franco, 08/12): paleta «Altiplano» (pino, esmeralda y oro) en `estilos.css`. `/app` pasó a un flujo guiado de 4 pasos (simulador de cuota en vivo, documento, contacto y desembolso, revisión con «Editar»), guarda un borrador si se recarga y muestra el desembolso en vivo. `/analista` pone primero el resumen y la decisión (con confirmación en línea), con búsqueda, «Solo las mías», evidencia en pestañas, historial legible del event store y paso automático a la siguiente pendiente. `/pos` va por monto, cuotas con su valor y cliente; recuerda el comercio y lista las ventas del turno. Sin cambios en la API ni en los contratos; recorrido automático en Chrome 44/44.
 - [x] T7 modo asíncrono (202 + saga en segundo plano), publicador del outbox (hilo cada 0,5 s + `POST /v1/admin/outbox/publicar`), `GET /v1/metricas`
 
 ## Nivel avanzado

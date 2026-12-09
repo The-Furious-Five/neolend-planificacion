@@ -3,143 +3,424 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e3a32">
   <title>NeoLend · Caja del comercio</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/estilos.css">
   <style>
-    .barra { background: var(--tinta); color: #fff; padding: .85rem 1.5rem; display: flex; align-items: center; gap: .65rem; }
-    .logo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #18a874, #0b6e4f); display: grid; place-items: center; font-weight: 800; }
-    .barra small { display: block; color: #b7cdc3; font-size: .78rem; }
-    .pagina { max-width: 980px; margin: 0 auto; padding: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-    @media (max-width: 820px) { .pagina { grid-template-columns: 1fr; } }
-    .panel { padding: 1.25rem; }
-    .panel h1 { font-size: 1.3rem; margin-bottom: .3rem; }
-    .panel > p { color: var(--suave); margin: 0 0 1.1rem; }
-    .fila { display: grid; grid-template-columns: 1.3fr 1fr; gap: .75rem; }
-    .prefijo { position: relative; }
-    .prefijo span { position: absolute; left: .8rem; top: 50%; transform: translateY(-50%); color: var(--suave); font-weight: 700; font-size: .85rem; }
-    .prefijo input { padding-left: 3.1rem; font-size: 1.2rem; font-weight: 700; }
-    .rapidos { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
-    .rapidos button { font: inherit; font-size: .78rem; border: 1px solid var(--borde); background: var(--superficie-2); border-radius: 999px; padding: .25rem .65rem; cursor: pointer; }
-    .comercio { background: var(--superficie-2); border-radius: 12px; padding: .75rem .9rem; font-size: .88rem; margin-bottom: 1rem; }
-    .resultado { text-align: center; padding: 1.5rem 1.25rem; }
-    .resultado .icono { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 1rem; display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; }
-    .icono.ok { background: var(--ok-tenue); color: var(--ok); } .icono.revision { background: var(--revision-tenue); color: var(--revision); } .icono.rechazo { background: var(--rechazo-tenue); color: var(--rechazo); }
-    .resultado h2 { font-size: 1.35rem; margin-bottom: .4rem; }
-    .resultado p { color: var(--suave); }
-    .grande { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: .25rem 0 .75rem; }
-    .detalle { text-align: left; background: var(--superficie-2); border-radius: 12px; padding: .25rem 1rem; margin: 1rem 0; }
-    .detalle div { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid var(--borde); }
-    .detalle div:last-child { border-bottom: 0; }
-    .detalle dt { color: var(--suave); } .detalle dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .espera { color: var(--suave); padding: 3rem 1rem; text-align: center; }
+    /* Marco: el comercio es la configuración de la caja, va arriba y se recuerda */
+    .barra { justify-content: space-between; flex-wrap: wrap; row-gap: .6rem; }
+    .marca { display: flex; align-items: center; gap: .75rem; }
+    .barra :focus-visible { outline-color: var(--promesa); }
+    .comercio { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+    .comercio label { margin: 0; color: var(--sobre-marco-suave); }
+    .comercio select { width: auto; max-width: 70vw; min-height: 40px; padding: .4rem .7rem; color-scheme: dark; background-color: var(--marco-2); color: var(--sobre-marco); border-color: var(--marco-pista); }
+    .comercio select:hover { border-color: var(--sobre-marco-suave); }
+    .comercio select:focus-visible { border-color: var(--promesa); box-shadow: none; outline: 3px solid var(--promesa); outline-offset: 2px; }
+    #info-comercio { max-width: 1100px; margin: 0 auto; padding: .8rem 1.5rem 0; font-size: var(--t-s); color: var(--suave); }
+
+    .pagina { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem 3rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .panel { padding: 1.5rem; }
+    .panel h1 { font-size: var(--t-xl); margin-bottom: 1.25rem; }
+    .lateral { display: grid; gap: 1.5rem; }
+
+    /* 1. Monto: lo primero que la caja conoce */
+    .monto-campo { position: relative; }
+    .monto-campo > span { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-weight: 700; color: var(--suave); pointer-events: none; }
+    .monto-campo input { min-height: 64px; padding: .5rem 1rem .5rem 3.8rem; font-size: 2rem; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+
+    /* 2. Cuotas con su valor */
+    .cuotas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+    .cuotas .opcion > span { border-radius: var(--radio-s); min-height: 56px; }
+    .nota-cuotas { font-size: var(--t-xs); color: var(--suave); margin-top: .5rem; }
+
+    /* 3. Cliente */
+    .rapidos-titulo { font-size: var(--t-xs); color: var(--suave); margin: .7rem 0 .4rem; }
+    #rapidos { gap: .4rem; }
+    #rapidos .opcion { min-height: 40px; padding: .3rem .8rem; }
+    #error-general { margin-bottom: 1rem; }
+    #btn-cobrar { min-height: 56px; font-size: var(--t-m); }
+
+    /* Resultado */
+    #resultado { min-height: 320px; }
+    .espera { display: grid; justify-items: center; gap: .5rem; text-align: center; color: var(--suave); padding: 4rem 1.5rem; }
+    .espera svg { width: 36px; height: 36px; color: var(--borde-control); margin-bottom: .25rem; }
+    .espera strong { color: var(--texto); font-size: var(--t-l); }
+    .giro { width: 36px; height: 36px; border-radius: 50%; border: 3px solid var(--accion-tenue); border-top-color: var(--accion); animation: girar .8s linear infinite; margin-bottom: .25rem; }
+    .resultado { text-align: center; padding: 1.75rem 1.5rem 1.5rem; }
+    .resultado h2 { font-size: var(--t-xl); margin-bottom: .5rem; }
+    .resultado > p { color: var(--suave); max-width: 40ch; margin: 0 auto 1rem; }
+    .resultado .chip-tiempo { margin-bottom: .5rem; }
+    .grande { font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--marco); font-variant-numeric: tabular-nums; margin: .15rem 0 .2rem; }
+    .en-cuotas { font-weight: 650; margin-bottom: 1.1rem; }
+    .resultado .detalle, .resultado .etapas { text-align: left; margin-bottom: 1.1rem; }
+    .entrega { display: flex; gap: .6rem; align-items: flex-start; text-align: left; font-weight: 650; padding: .8rem .95rem; border-radius: var(--radio); margin-bottom: 1rem; }
+    .entrega svg { flex: none; width: 22px; height: 22px; }
+    .entrega.si { background: var(--ok-tenue); color: var(--accion-hover); }
+    .entrega.no { background: var(--revision-tenue); color: var(--revision); }
+    .resultado .ref { font-size: var(--t-xs); color: var(--suave); overflow-wrap: anywhere; margin-top: .9rem; }
+
+    /* Ventas del turno */
+    .ventas { padding: 1.25rem 1.25rem .75rem; }
+    .ventas-cab { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .5rem; }
+    .ventas h2 { font-size: var(--t-m); }
+    .ventas-cab .vivo { font-size: var(--t-xs); color: var(--suave); }
+    .lista-ventas { list-style: none; margin: 0 -.5rem; padding: 0; }
+    .lista-ventas li + li { border-top: 1px solid var(--borde); }
+    .venta {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem; width: 100%; text-align: left; font: inherit; font-size: var(--t-s);
+      color: var(--texto); background: none; border: 0; border-radius: var(--radio-s); padding: .65rem .5rem; cursor: pointer; transition: background-color var(--dur) var(--salida);
+    }
+    .venta:hover { background: var(--superficie-2); }
+    .venta[aria-current="true"] { background: var(--accion-tenue); }
+    .venta b { overflow-wrap: anywhere; }
+    .venta .monto { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+    .venta .sub { color: var(--suave); font-variant-numeric: tabular-nums; }
+    .venta .chip { justify-self: end; }
+    .sin-ventas { color: var(--suave); font-size: var(--t-s); padding: .5rem .5rem .75rem; }
+
+    @media (prefers-reduced-motion: reduce) { .giro { animation-duration: 2.4s; } }
+    @media (max-width: 860px) {
+      .barra { padding: .9rem 1rem; }
+      #info-comercio { padding: .6rem 1rem 0; }
+      .pagina { grid-template-columns: minmax(0, 1fr); padding: .75rem .75rem 2.5rem; gap: 1rem; }
+      .lateral { gap: 1rem; }
+      .panel { padding: 1.25rem; }
+      #resultado { min-height: 0; }
+      .espera { padding: 2rem 1rem; }
+    }
+    @media (max-width: 380px) { .cuotas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
-<header class="barra"><div class="logo" aria-hidden="true">N</div><div><strong>Caja del comercio</strong><small>Paga en cuotas con NeoLend · decisión al instante</small></div></header>
+<header class="barra">
+  <div class="marca">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18V6l10 12V6"/></svg></div>
+    <div><span class="titulo-barra">Caja del comercio</span><span class="bajada-barra">Paga en cuotas con NeoLend, con decisión al instante</span></div>
+  </div>
+  <div class="comercio"><label for="comercio">Comercio</label><select id="comercio" aria-describedby="info-comercio"></select></div>
+</header>
+<p id="info-comercio"></p>
+
 <main class="pagina">
-  <section class="tarjeta panel">
-    <h1>Nueva venta a crédito</h1>
-    <p>Ingresa el monto de la compra y el documento del cliente.</p>
+  <section class="tarjeta panel" aria-labelledby="t-venta">
+    <h1 id="t-venta" tabindex="-1">Nueva venta a crédito</h1>
     <form id="formulario" novalidate>
-      <div class="campo"><label for="comercio">Comercio afiliado</label><select id="comercio"></select></div>
-      <div class="comercio pequeno" id="info-comercio"></div>
+      <div class="campo">
+        <label for="monto">Monto de la compra <span class="sr">en dólares</span></label>
+        <div class="monto-campo"><span aria-hidden="true">USD</span><input id="monto" type="number" inputmode="decimal" min="50" max="5000" step="0.01" value="250" placeholder="0" aria-describedby="ayuda-monto error-monto"></div>
+        <p class="ayuda" id="ayuda-monto">Entre USD 50 y USD 5.000.</p>
+        <div class="error-campo" id="error-monto"></div>
+      </div>
+      <fieldset class="campo">
+        <legend>¿En cuántas cuotas?</legend>
+        <div class="cuotas opciones" id="cuotas"></div>
+        <p class="nota-cuotas" id="nota-cuotas"></p>
+      </fieldset>
       <div class="campo">
         <label for="documento">Documento del cliente</label>
         <input id="documento" inputmode="numeric" autocomplete="off" placeholder="Número de cédula" aria-describedby="error-documento">
-        <div class="rapidos" id="rapidos" aria-label="Clientes de prueba"></div>
-        <div class="error-campo" id="error-documento" role="alert"></div>
-      </div>
-      <div class="fila">
-        <div class="campo"><label for="monto">Monto de la compra</label>
-          <div class="prefijo"><span>USD</span><input id="monto" type="number" inputmode="decimal" min="50" max="5000" step="1" value="250" aria-describedby="error-monto"></div>
-          <div class="error-campo" id="error-monto" role="alert"></div></div>
-        <div class="campo"><label for="plazo">Cuotas</label><select id="plazo"></select></div>
+        <p class="rapidos-titulo oculto" id="rapidos-titulo">Clientes de prueba</p>
+        <div class="opciones" id="rapidos" role="group" aria-labelledby="rapidos-titulo"></div>
+        <div class="error-campo" id="error-documento"></div>
       </div>
       <div id="error-general" class="aviso aviso-error oculto" role="alert"></div>
       <button type="submit" id="btn-cobrar" class="boton boton-primario boton-bloque">Cobrar con crédito NeoLend</button>
     </form>
   </section>
-  <section class="tarjeta" id="resultado" aria-live="polite"><div class="espera">La decisión aparecerá aquí en segundos.</div></section>
+
+  <div class="lateral">
+    <section class="tarjeta" id="resultado" aria-live="polite" aria-label="Decisión de crédito"></section>
+    <section class="tarjeta ventas" aria-labelledby="t-ventas">
+      <div class="ventas-cab"><h2 id="t-ventas">Ventas de este turno</h2><span class="vivo oculto" id="vivo-ventas">Actualizando</span></div>
+      <ul class="lista-ventas" id="ventas"></ul>
+    </section>
+  </div>
 </main>
+
 <script src="/static/comun.js"></script>
 <script>
 "use strict";
 (() => {
   const $ = (id) => document.getElementById(id);
+  const e = NL.escapar;
+  const PLAZOS = [3, 6, 9, 12, 18, 24];
+  const CLAVE_COMERCIO = "neolend.pos.comercio";
+  const CLAVE_VENTAS = "neolend.pos.ventas";
+  const EN_PROCESO = new Set(["RECIBIDA", "EN_EVALUACION"]);
+  const ABIERTAS = new Set(["RECIBIDA", "EN_EVALUACION", "EN_REVISION", "APROBADA"]);   // todavía pueden cambiar
+  const ESTADOS = {
+    APROBADA: ["Aprobada", "chip-ok"], DESEMBOLSADA: ["Aprobada", "chip-ok"], EN_REVISION: ["En revisión", "chip-revision"],
+    RECHAZADA: ["No aprobada", "chip-rechazo"], DESEMBOLSO_FALLIDO: ["Pago pendiente", "chip-revision"],
+    RECIBIDA: ["Evaluando", "chip-revision"], EN_EVALUACION: ["Evaluando", "chip-revision"],
+  };
+  const ESPERA = `<div class="espera">${NL.icono("caja")}<strong>Lista para cobrar</strong><span>La decisión de crédito aparece aquí en segundos.</span></div>`;
+
   let comercios = [];
   let clave = null;
+  let mostrada = null, ultimoPintado = null;   // la venta que se ve en el panel de resultado
+  let seguimiento = null, cadena = 0;
 
-  [3, 6, 9, 12, 18, 24].forEach((m) => $("plazo").add(new Option(`${m} cuotas`, String(m), false, m === 6)));
+  $("resultado").innerHTML = ESPERA;
 
+  // ================================================================ comercio (se recuerda en esta caja)
+  const comercio = () => comercios.find((x) => x.comercio_id === $("comercio").value);
   function mostrarComercio() {
-    const c = comercios.find((x) => x.comercio_id === $("comercio").value);
-    $("info-comercio").textContent = c ? `${c.rubro} · el dinero se acredita en la cuenta ${c.cuenta} del comercio` : "";
+    const c = comercio();
+    $("info-comercio").textContent = c ? `${c.nombre}, rubro ${c.rubro.toLowerCase()}. Cada venta aprobada se abona en la cuenta ${c.cuenta}.` : "";
+    try { if (c) localStorage.setItem(CLAVE_COMERCIO, c.comercio_id); } catch (err) { /* opcional */ }
+    pintarVentas();
   }
-  $("comercio").addEventListener("change", mostrarComercio);
+  $("comercio").addEventListener("change", () => { clave = null; mostrarComercio(); });
 
-  (async () => {
-    try {
-      comercios = (await NL.api("/v1/comercios")).datos;
-      comercios.forEach((c) => $("comercio").add(new Option(`${c.nombre} (${c.comercio_id})`, c.comercio_id)));
-      mostrarComercio();
-      const personas = (await NL.api("/v1/datos-prueba/personas")).datos;
-      personas.forEach((p) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = `${p.alias} · ${p.documento_numero}`;
-        b.addEventListener("click", () => { $("documento").value = p.documento_numero; $("error-documento").textContent = ""; });
-        $("rapidos").appendChild(b);
-      });
-    } catch (err) { NL.toast(err.message); }
-  })();
+  // ================================================================ monto y cuotas
+  $("cuotas").innerHTML = PLAZOS.map((m) => `<label class="opcion"><input type="radio" name="plazo" value="${m}"${m === 6 ? " checked" : ""}><span>${m} cuotas<small id="cuota-${m}">—</small></span></label>`).join("");
+  const plazo = () => Number(document.querySelector('input[name="plazo"]:checked').value);
+  const montoValido = () => { const v = $("monto").value, m = Number(v); return v !== "" && m >= 50 && m <= 5000; };
 
-  ["documento", "monto", "plazo", "comercio"].forEach((id) => $(id).addEventListener("input", () => { clave = null; }));
+  function actualizarCuotas() {
+    const ok = montoValido(), m = Number($("monto").value);
+    PLAZOS.forEach((n) => { $(`cuota-${n}`).textContent = ok ? NL.dinero(NL.cuota(m, NL.TASA_MEJOR, n)) : "—"; });
+    $("nota-cuotas").textContent = ok
+      ? `Cuotas estimadas con la mejor tasa (${NL.tasa(NL.TASA_MEJOR)}); la final depende de la evaluación del cliente.${m > NL.LIMITE_AUTOMATICO_USD ? " Por compras mayores a USD 500 decide un analista y puede tardar." : ""}`
+      : "Ingresa el monto para ver el valor de cada cuota.";
+    if (!$("btn-cobrar").disabled) $("btn-cobrar").textContent = ok ? `Cobrar ${NL.dinero(m)} en ${plazo()} cuotas` : "Cobrar con crédito NeoLend";
+  }
 
-  function filas(pares) { return `<dl class="detalle">${pares.map(([k, v]) => `<div><dt>${NL.escapar(k)}</dt><dd>${NL.escapar(v)}</dd></div>`).join("")}</dl>`; }
+  // ================================================================ validación
+  const REGLAS = {
+    documento: () => (/^\d{6,12}$/.test($("documento").value.trim()) ? "" : "Ingresa un número de documento válido (6 a 12 dígitos)."),
+    monto: () => (montoValido() ? "" : "El monto debe estar entre USD 50 y USD 5.000."),
+  };
+  function marcarError(campo, texto) {
+    $(`error-${campo}`).textContent = texto;
+    $(campo).setAttribute("aria-invalid", texto ? "true" : "false");
+  }
+  function errorGeneral(texto) {
+    $("error-general").textContent = texto || "";
+    $("error-general").classList.toggle("oculto", !texto);
+  }
+  function marcarRapidos() {
+    const doc = $("documento").value.trim();
+    document.querySelectorAll("#rapidos button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.documento === doc)));
+  }
+  ["monto", "documento"].forEach((id) => $(id).addEventListener("input", () => {
+    clave = null;   // otra venta = otra clave de idempotencia
+    if ($(id).getAttribute("aria-invalid") === "true") marcarError(id, REGLAS[id]());
+    if (id === "monto") actualizarCuotas();
+    if (id === "documento") marcarRapidos();
+  }));
+  document.querySelectorAll('input[name="plazo"]').forEach((r) => r.addEventListener("change", () => { clave = null; actualizarCuotas(); }));
 
-  function pintar(s) {
+  // ================================================================ resultado
+  function filas(pares) { return `<dl class="detalle">${pares.map(([k, v]) => `<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join("")}</dl>`; }
+  const entrega = (si, texto) => `<p class="entrega ${si ? "si" : "no"}">${NL.icono(si ? "ok" : "alerta")}<span>${e(texto)}</span></p>`;
+
+  function pintar(s, { enfocar = true } = {}) {
+    mostrada = s.solicitud_id;
+    ultimoPintado = s.estado;
+    const teniaFoco = document.activeElement && document.activeElement.id === "btn-nueva";
+    const cliente = s.nombre_completo || `CI ${s.documento_numero}`;
+    const tiempo = s.segundos_hasta_decision !== null && s.segundos_hasta_decision !== undefined && s.tipo_decision === "AUTOMATICA"
+      ? `<p><span class="chip chip-tiempo">Respuesta en ${e(NL.segundos(s.segundos_hasta_decision))}</span></p>` : "";
+    const titulo = (t) => `<h2 id="t-resultado" tabindex="-1">${t}</h2>`;
     let html;
     if (s.estado === "APROBADA" || s.estado === "DESEMBOLSADA") {
-      html = `<div class="icono ok" aria-hidden="true">✓</div><h2>Crédito aprobado</h2><div class="grande">${NL.dinero(s.monto_usd)}</div>
-        ${filas([["Cliente", s.nombre_completo || s.documento_numero], ["Cuotas", `${s.plazo_meses} × ${NL.dinero(s.cuota_mensual)}`], ["Tasa", NL.tasa(s.tasa_mensual)], ["Respuesta en", NL.segundos(s.segundos_hasta_decision)]])}
-        <p>Entrega el producto: NeoLend acredita el monto en la cuenta del comercio.</p>`;
+      const abonado = s.estado === "DESEMBOLSADA";
+      html = `<div class="icono-estado ok">${NL.icono("ok")}</div>${titulo("Crédito aprobado")}${tiempo}
+        <div class="grande">${e(NL.dinero(s.monto_usd))}</div>
+        <p class="en-cuotas">${e(s.plazo_meses)} cuotas de ${e(NL.dinero(s.cuota_mensual))}</p>
+        ${entrega(true, "Entrega el producto al cliente.")}
+        ${filas([["Cliente", cliente], ["Tasa", NL.tasa(s.tasa_mensual)]])}
+        <ol class="etapas">
+          <li class="hecho">Crédito aprobado<small>${e(NL.hora(s.decidida_en))}</small></li>
+          <li class="${abonado ? "hecho" : "activo"}">${abonado ? "Monto abonado en la cuenta del comercio" : "Abonando el monto al comercio"}</li>
+        </ol>`;
     } else if (s.estado === "EN_REVISION") {
-      html = `<div class="icono revision" aria-hidden="true">⏳</div><h2>En revisión</h2>
-        <p>Un analista revisará la solicitud y avisaremos al cliente. Por ahora no entregues el producto a crédito.</p>`;
+      html = `<div class="icono-estado revision">${NL.icono("reloj")}</div>${titulo("En revisión")}
+        <p>Un analista de NeoLend revisará la compra de ${e(cliente)} por ${e(NL.dinero(s.monto_usd))} y le avisará al cliente.</p>
+        ${entrega(false, "Todavía no entregues el producto a crédito.")}
+        <p class="pequeno vivo">El estado se actualiza solo, aquí y en las ventas del turno.</p>`;
+    } else if (s.estado === "DESEMBOLSO_FALLIDO") {
+      html = `<div class="icono-estado revision">${NL.icono("alerta")}</div>${titulo("Crédito aprobado, pago pendiente")}
+        <p>El crédito fue aprobado, pero el abono a la cuenta del comercio falló.</p>
+        ${entrega(false, "No entregues el producto hasta que NeoLend confirme el pago.")}`;
+    } else if (EN_PROCESO.has(s.estado)) {
+      html = `<div class="icono-estado revision">${NL.icono("reloj")}</div>${titulo("Evaluación en curso")}
+        <p>La decisión todavía no está lista. Te la mostramos aquí apenas llegue.</p>`;
     } else {
-      html = `<div class="icono rechazo" aria-hidden="true">✕</div><h2>No se pudo aprobar</h2>
-        <p>Por el momento NeoLend no puede financiar esta compra. Ofrece al cliente otro medio de pago.</p>`;
+      html = `<div class="icono-estado rechazo">${NL.icono("rechazo")}</div>${titulo("No se pudo aprobar")}
+        <p>Por el momento NeoLend no puede financiar esta compra.</p>
+        ${entrega(false, "Ofrece al cliente otro medio de pago.")}`;
     }
-    $("resultado").innerHTML = `<div class="resultado">${html}<p class="pequeno">Solicitud ${NL.escapar(s.solicitud_id)}</p></div>`;
+    $("resultado").innerHTML = `<div class="resultado">${html}
+      <button type="button" class="boton boton-primario boton-bloque" id="btn-nueva">Nueva venta</button>
+      <p class="ref">Solicitud ${e(s.solicitud_id)}</p></div>`;
+    $("btn-nueva").addEventListener("click", nuevaVenta);
+    marcarVentaActual();
+    if (enfocar) $("t-resultado").focus();
+    else if (teniaFoco) $("btn-nueva").focus();
+    if (ABIERTAS.has(s.estado)) seguir(s.solicitud_id, s.estado === "EN_REVISION" ? 10000 : 1500);
+  }
+
+  /** Sigue la venta mostrada mientras pueda cambiar (abono al comercio o decisión del analista). */
+  function seguir(id, ms) {
+    const mia = ++cadena;
+    clearTimeout(seguimiento);
+    seguimiento = setTimeout(async () => {
+      if (mia !== cadena || mostrada !== id) return;
+      let s = null;
+      try { s = (await NL.api(`/v1/solicitudes/${encodeURIComponent(id)}`)).datos; } catch (err) { /* se reintenta */ }
+      if (mia !== cadena || mostrada !== id) return;
+      if (!s) { seguir(id, Math.max(ms, 5000)); return; }
+      registrarVenta(s);
+      if (s.estado !== ultimoPintado) pintar(s, { enfocar: false });   // vuelve a seguir si todavía puede cambiar
+      else seguir(id, ms);
+    }, ms);
+  }
+
+  function nuevaVenta() {
+    cadena++;
+    clearTimeout(seguimiento);
+    mostrada = null;
+    ultimoPintado = null;
+    clave = null;
+    $("monto").value = "";
+    $("documento").value = "";
+    document.querySelector('input[name="plazo"][value="6"]').checked = true;
+    ["monto", "documento"].forEach((c) => marcarError(c, ""));
+    errorGeneral("");
+    marcarRapidos();
+    actualizarCuotas();
+    $("resultado").innerHTML = ESPERA;
+    marcarVentaActual();
+    $("monto").focus();
+  }
+
+  // ================================================================ ventas del turno (sessionStorage, por comercio)
+  function leerVentas() {
+    try { return JSON.parse(sessionStorage.getItem(CLAVE_VENTAS) || "[]"); } catch (err) { return []; }
+  }
+  function registrarVenta(s) {
+    const todas = leerVentas();
+    const previa = todas.find((v) => v.solicitud_id === s.solicitud_id);
+    const ventas = todas.filter((v) => v.solicitud_id !== s.solicitud_id);
+    ventas.push({
+      solicitud_id: s.solicitud_id, comercio_id: s.comercio_id || (previa && previa.comercio_id) || $("comercio").value,
+      cliente: s.nombre_completo || `CI ${s.documento_numero}`, monto_usd: s.monto_usd, plazo_meses: s.plazo_meses,
+      estado: s.estado, hora: (previa && previa.hora) || s.recibida_en || new Date().toISOString(),
+    });
+    ventas.sort((a, b) => String(b.hora).localeCompare(String(a.hora)));
+    try { sessionStorage.setItem(CLAVE_VENTAS, JSON.stringify(ventas.slice(0, 30))); } catch (err) { /* opcional */ }
+    pintarVentas();
+  }
+  function pintarVentas() {
+    const propias = leerVentas().filter((v) => v.comercio_id === $("comercio").value).slice(0, 8);
+    $("vivo-ventas").classList.toggle("oculto", !propias.some((v) => ABIERTAS.has(v.estado)));
+    const activo = document.activeElement && $("ventas").contains(document.activeElement) ? document.activeElement.dataset.id : null;
+    $("ventas").innerHTML = propias.length ? propias.map((v) => {
+      const [texto, clase] = ESTADOS[v.estado] || [v.estado, ""];
+      return `<li><button type="button" class="venta" data-id="${e(v.solicitud_id)}"${v.solicitud_id === mostrada ? ' aria-current="true"' : ""}>
+        <b>${e(v.cliente)}</b><span class="monto">${e(NL.dinero(v.monto_usd))}</span>
+        <span class="sub">${e(NL.hora(v.hora))}, ${e(v.plazo_meses)} cuotas</span><span class="chip ${clase}">${e(texto)}</span></button></li>`;
+    }).join("") : '<li class="sin-ventas">Todavía no hay ventas a crédito en este turno.</li>';
+    if (activo) { const b = $("ventas").querySelector(`.venta[data-id="${CSS.escape(activo)}"]`); if (b) b.focus({ preventScroll: true }); }
+  }
+  function marcarVentaActual() {
+    document.querySelectorAll("#ventas .venta").forEach((b) => { if (b.dataset.id === mostrada) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  }
+  $("ventas").addEventListener("click", async (ev) => {
+    const b = ev.target.closest(".venta");
+    if (!b) return;
+    try {
+      const s = (await NL.api(`/v1/solicitudes/${encodeURIComponent(b.dataset.id)}`)).datos;
+      cadena++;
+      registrarVenta(s);
+      pintar(s);
+    } catch (err) { NL.toast(err.message); }
+  });
+  /** Las ventas que todavía pueden cambiar se consultan solas cada 15 s. */
+  async function refrescarVentas() {
+    const abiertas = leerVentas().filter((v) => ABIERTAS.has(v.estado) && v.solicitud_id !== mostrada);
+    for (const v of abiertas) {
+      try { registrarVenta((await NL.api(`/v1/solicitudes/${encodeURIComponent(v.solicitud_id)}`)).datos); } catch (err) { /* próximo ciclo */ }
+    }
+  }
+  setInterval(refrescarVentas, 15000);
+
+  // ================================================================ cobrar
+  function ocupado(si) {
+    const b = $("btn-cobrar");
+    b.disabled = si;
+    if (si) { b.setAttribute("aria-busy", "true"); b.textContent = "Evaluando…"; } else { b.removeAttribute("aria-busy"); actualizarCuotas(); }
   }
 
   $("formulario").addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    const documento = $("documento").value.trim(), monto = Number($("monto").value);
-    $("error-documento").textContent = /^\d{6,12}$/.test(documento) ? "" : "Ingresa un número de documento válido (6 a 12 dígitos).";
-    $("error-monto").textContent = monto >= 50 && monto <= 5000 ? "" : "El monto debe estar entre USD 50 y USD 5.000.";
-    $("error-general").classList.add("oculto");
-    if ($("error-documento").textContent || $("error-monto").textContent || $("btn-cobrar").disabled) return;
-    $("btn-cobrar").disabled = true;
-    $("btn-cobrar").textContent = "Evaluando…";
-    $("resultado").innerHTML = '<div class="espera">Evaluando al cliente…</div>';
+    if ($("btn-cobrar").disabled) return;
+    errorGeneral("");
+    if (!$("comercio").value) { errorGeneral("Elige arriba el comercio de esta caja para cobrar."); $("comercio").focus(); return; }
+    let primero = null;
+    ["monto", "documento"].forEach((c) => { const t = REGLAS[c](); marcarError(c, t); if (t && !primero) primero = c; });
+    if (primero) { $(primero).focus(); return; }
+    cadena++;
+    clearTimeout(seguimiento);
+    mostrada = null;
+    ocupado(true);
+    $("resultado").innerHTML = '<div class="espera"><div class="giro" aria-hidden="true"></div><strong>Evaluando al cliente…</strong><span>Suele tardar unos segundos.</span></div>';
     clave = clave || NL.uuid();
+    const venta = clave;
     try {
       const { datos } = await NL.api(`/v1/comercios/${encodeURIComponent($("comercio").value)}/solicitudes`, {
-        metodo: "POST", cabeceras: { "Idempotency-Key": clave },
-        cuerpo: { documento_numero: documento, monto_usd: monto, plazo_meses: Number($("plazo").value) } });
+        metodo: "POST", cabeceras: { "Idempotency-Key": venta },
+        cuerpo: { documento_numero: $("documento").value.trim(), monto_usd: Number($("monto").value), plazo_meses: plazo() } });
+      registrarVenta(datos);
       pintar(datos);
-      clave = null;
+      if (!EN_PROCESO.has(datos.estado) && clave === venta) clave = null;
     } catch (err) {
-      $("error-general").textContent = err.codigo === "SOLICITUD_EN_CURSO" ? "Este cliente ya tiene una solicitud en curso. Espera unos segundos." : err.message;
-      $("error-general").classList.remove("oculto");
-      $("resultado").innerHTML = '<div class="espera">La decisión aparecerá aquí en segundos.</div>';
+      errorGeneral(err.codigo === "SOLICITUD_EN_CURSO" ? "Este cliente ya tiene una solicitud en curso. Espera unos segundos y vuelve a intentar." : err.message);
+      $("resultado").innerHTML = ESPERA;
     } finally {
-      $("btn-cobrar").disabled = false;
-      $("btn-cobrar").textContent = "Cobrar con crédito NeoLend";
+      ocupado(false);
     }
   });
+
+  // ================================================================ arranque
+  actualizarCuotas();
+  (async () => {
+    try {
+      comercios = (await NL.api("/v1/comercios")).datos;
+      comercios.forEach((c) => $("comercio").add(new Option(c.nombre, c.comercio_id)));
+      let guardado = null;
+      try { guardado = localStorage.getItem(CLAVE_COMERCIO); } catch (err) { guardado = null; }
+      if (comercios.some((c) => c.comercio_id === guardado)) $("comercio").value = guardado;
+      mostrarComercio();
+    } catch (err) {
+      errorGeneral(`No pudimos cargar los comercios afiliados. ${err.message}`);
+      pintarVentas();
+      return;
+    }
+    refrescarVentas();
+    try {
+      const personas = (await NL.api("/v1/datos-prueba/personas")).datos;
+      personas.forEach((p) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opcion";
+        b.dataset.documento = p.documento_numero;
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = `${e(p.alias)}<small>${e(p.documento_numero)}</small>`;
+        b.addEventListener("click", () => {
+          $("documento").value = p.documento_numero;
+          clave = null;
+          marcarError("documento", "");
+          marcarRapidos();
+        });
+        $("rapidos").appendChild(b);
+      });
+      $("rapidos-titulo").classList.toggle("oculto", !personas.length);
+    } catch (err) { /* los clientes de prueba son opcionales */ }
+  })();
 })();
 </script>
 </body>

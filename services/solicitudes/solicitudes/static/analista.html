@@ -3,112 +3,269 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e3a32">
   <title>NeoLend · Consola del analista</title>
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/static/estilos.css">
   <style>
-    .barra { background: var(--tinta); color: #fff; padding: .85rem 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .marca { display: flex; align-items: center; gap: .65rem; }
-    .logo { width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, #18a874, #0b6e4f); display: grid; place-items: center; font-weight: 800; }
-    .marca small { display: block; color: #b7cdc3; font-size: .78rem; }
-    .analista { display: flex; align-items: center; gap: .5rem; font-size: .88rem; }
-    .analista label { margin: 0; font-weight: 500; color: #b7cdc3; }
-    .analista select { width: auto; min-height: 38px; padding: .35rem .6rem; background: #1b3229; color: #fff; border-color: #2d4a3e; }
-    .pagina { max-width: 1440px; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
-    .metricas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
-    .metrica { padding: .9rem 1.1rem; }
-    .metrica span { display: block; font-size: .78rem; color: var(--suave); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-    .metrica strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
-    .metrica.alerta strong { color: var(--rechazo); }
-    .rejilla { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-    @media (max-width: 1080px) { .rejilla { grid-template-columns: 1fr; } .metricas { grid-template-columns: repeat(2, 1fr); } }
-    .panel { padding: 1rem 1.1rem; }
-    .panel h2 { font-size: 1.05rem; margin-bottom: .75rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-    .pestanas { display: flex; gap: .35rem; }
-    .pestanas button { font: inherit; font-size: .82rem; font-weight: 700; border: 1px solid var(--borde); background: var(--superficie); border-radius: 999px; padding: .3rem .75rem; cursor: pointer; color: var(--suave); }
-    .pestanas button[aria-pressed="true"] { background: var(--tinta); color: #fff; border-color: var(--tinta); }
-    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-    th { text-align: left; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); font-weight: 700; padding: .5rem .5rem; border-bottom: 1px solid var(--borde); }
-    td { padding: .65rem .5rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
-    tbody tr { cursor: pointer; }
-    tbody tr:hover { background: var(--superficie-2); }
-    tbody tr[aria-selected="true"] { background: var(--marca-tenue); }
-    .der { text-align: right; }
-    .chips { display: flex; flex-wrap: wrap; gap: .25rem; }
-    .vacio { text-align: center; color: var(--suave); padding: 2rem 1rem; }
-    .cabecera-detalle { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
-    .cabecera-detalle h3 { font-size: 1.25rem; }
-    .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem .9rem; margin: 0 0 1rem; }
-    .datos div { background: var(--superficie-2); border-radius: 10px; padding: .55rem .7rem; }
-    .datos dt { font-size: .72rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
-    .datos dd { margin: .1rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-    .seccion { margin-top: 1.1rem; }
-    .seccion h4 { margin: 0 0 .5rem; font-size: .92rem; }
-    .shap { display: grid; gap: .3rem; }
-    .shap-fila { display: grid; grid-template-columns: 190px 1fr 64px; gap: .6rem; align-items: center; font-size: .82rem; }
-    .shap-fila .var { color: var(--texto); }
-    .shap-fila .var small { display: block; color: var(--suave); }
-    .eje { position: relative; height: 18px; background: linear-gradient(to right, transparent calc(50% - 1px), var(--borde) calc(50% - 1px), var(--borde) calc(50% + 1px), transparent calc(50% + 1px)); }
-    .eje i { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
-    .eje i.aumenta { left: 50%; background: var(--riesgo); }
-    .eje i.reduce { right: 50%; background: var(--reduce); }
-    .shap-fila .val { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
-    .val.aumenta { color: var(--riesgo); } .val.reduce { color: var(--reduce); }
-    .leyenda { display: flex; gap: 1rem; font-size: .78rem; color: var(--suave); margin-top: .4rem; }
-    .leyenda b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: .3rem; vertical-align: -1px; }
-    .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    @media (max-width: 640px) { .dos, .datos { grid-template-columns: 1fr; } .shap-fila { grid-template-columns: 120px 1fr 56px; } }
-    .lista-simple { list-style: none; margin: 0; padding: 0; font-size: .86rem; }
-    .lista-simple li { display: flex; justify-content: space-between; gap: .5rem; padding: .4rem 0; border-bottom: 1px dashed var(--borde); }
-    .documento-img { width: 100%; max-height: 190px; object-fit: contain; background: var(--superficie-2); border-radius: 10px; border: 1px solid var(--borde); }
-    .acciones { display: grid; gap: .6rem; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--borde); }
-    .acciones .botones { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-    .reasignar { display: flex; gap: .5rem; align-items: center; }
-    .reasignar select { flex: 1; min-height: 40px; }
-    .reasignar .boton { min-height: 40px; padding: .4rem .8rem; }
+    /* Marco */
+    .barra { justify-content: space-between; flex-wrap: wrap; row-gap: .6rem; }
+    .marca { display: flex; align-items: center; gap: .75rem; }
+    .barra :focus-visible { outline-color: var(--promesa); }
+    .analista { display: flex; align-items: center; gap: .6rem; }
+    .analista label { margin: 0; color: var(--sobre-marco-suave); }
+    .analista select { width: auto; min-height: 40px; padding: .4rem .7rem; color-scheme: dark; background-color: var(--marco-2); color: var(--sobre-marco); border-color: var(--marco-pista); }
+    .analista select:hover { border-color: var(--sobre-marco-suave); }
+    .analista select:focus-visible { border-color: var(--promesa); box-shadow: none; outline: 3px solid var(--promesa); outline-offset: 2px; }
+
+    .pagina { max-width: 1440px; margin: 0 auto; padding: 1.5rem 1.5rem 3rem; }
+
+    /* Métricas: una sola tira */
+    .metricas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 1.5rem; }
+    .metricas > div { padding: 1rem 1.25rem; border-left: 1px solid var(--borde); }
+    .metricas > div:first-child { border-left: 0; }
+    .metricas dt { font-size: var(--t-s); font-weight: 600; color: var(--suave); }
+    .metricas dd { margin: .2rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: .3rem .6rem; }
+    .metricas dd > span:first-child { font-size: var(--t-xl); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .metricas small { font-size: var(--t-xs); color: var(--suave); }
+    .metricas .alerta dd > span:first-child { color: var(--rechazo); }
+
+    .rejilla { display: grid; grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .panel { padding: 1.25rem; }
+
+    /* Cola */
+    .cola-panel { position: sticky; top: 1rem; }
+    .cola-cab { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; margin-bottom: .9rem; }
+    .cola-cab h2 { font-size: var(--t-l); }
+    #conteo { font-size: var(--t-xs); color: var(--suave); }
+    .herramientas { display: grid; gap: .6rem; margin-bottom: .75rem; }
+    .buscar { position: relative; }
+    .buscar svg { position: absolute; left: .85rem; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--suave); pointer-events: none; }
+    .buscar input { min-height: 44px; padding-left: 2.5rem; }
+    .fila-filtros { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; }
+    .casilla { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; margin: 0; font-weight: 600; font-size: var(--t-s); cursor: pointer; }
+    .casilla input { width: 18px; height: 18px; margin: 0; accent-color: var(--accion); cursor: pointer; }
+
+    .lista-cola { list-style: none; margin: 0 -.5rem; padding: 0; max-height: calc(100dvh - 330px); min-height: 220px; overflow-y: auto; overscroll-behavior: contain; }
+    .lista-cola > li + li { border-top: 1px solid var(--borde); }
+    .item {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .75rem; width: 100%; text-align: left;
+      font: inherit; font-size: var(--t-s); color: var(--texto); background: none; border: 0; border-radius: var(--radio-s); padding: .75rem .75rem .85rem; cursor: pointer;
+      transition: background-color var(--dur) var(--salida);
+    }
+    .item:hover { background: var(--superficie-2); }
+    .item[aria-current="true"] { background: var(--accion-tenue); }
+    .item .nombre { font-size: var(--t-m); font-weight: 700; overflow-wrap: anywhere; }
+    .item[aria-current="true"] .nombre { color: var(--accion-hover); }
+    .item .monto { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+    .item .sub { color: var(--suave); font-variant-numeric: tabular-nums; }
+    .item .sla-texto { text-align: right; white-space: nowrap; }
+    .item .chips { grid-column: 1 / -1; }
+    .sla-barra { grid-column: 1 / -1; height: 3px; border-radius: 99px; background: var(--borde); overflow: hidden; margin-top: .15rem; }
+    .sla-barra i { display: block; height: 100%; background: var(--accion); transform-origin: left center; }
+    .sla-barra.poco i { background: var(--promesa); }
+    .sla-barra.vencido i { background: var(--rechazo); }
+    .chips { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .vacio { display: grid; justify-items: center; gap: .6rem; text-align: center; color: var(--suave); padding: 2.5rem 1rem; }
+    .nota { margin-top: .75rem; font-size: var(--t-xs); color: var(--suave); }
+    kbd { font: inherit; font-size: .75rem; font-weight: 650; padding: 0 .35rem; border: 1px solid var(--borde-control); border-bottom-width: 2px; border-radius: 4px; background: var(--superficie); }
+
+    /* Detalle */
+    #detalle { min-height: 420px; }
+    .detalle-vacio { display: grid; justify-items: center; gap: .5rem; text-align: center; color: var(--suave); padding: 4rem 1.5rem; }
+    .detalle-vacio svg { width: 36px; height: 36px; color: var(--borde-control); margin-bottom: .35rem; }
+    .detalle-vacio strong { color: var(--texto); font-size: var(--t-l); }
+    .detalle-vacio .boton { margin-top: .5rem; }
+    #detalle[aria-busy="true"] > * { opacity: .55; transition: opacity var(--dur) var(--salida); }
+    .volver { display: none; margin: -.4rem 0 .5rem -.1rem; }
+    .cab-detalle { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .6rem 1rem; }
+    .cab-detalle h2 { font-size: var(--t-xl); margin-bottom: .3rem; }
+    .cab-detalle p { font-size: var(--t-s); color: var(--suave); }
+    .cab-detalle .chips { justify-content: flex-end; }
+    .motivos-linea { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; margin-top: .75rem; font-size: var(--t-s); color: var(--suave); }
+
+    .cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 1.25rem 0 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); }
+    .cifras > div { padding: .85rem 1rem .9rem; border-left: 1px solid var(--borde); }
+    .cifras > div:first-child { border-left: 0; padding-left: 0; }
+    .cifras dt { font-size: var(--t-xs); color: var(--suave); }
+    .cifras dd { margin: .2rem 0 0; font-size: var(--t-l); font-weight: 750; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .cifras dd small { display: block; margin-top: .1rem; font-size: var(--t-xs); font-weight: 500; color: var(--suave); }
+    .cifras .chip { font-size: var(--t-s); }
+
+    .factores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin-top: 1.1rem; }
+    .factores h3 { display: flex; align-items: center; gap: .45rem; font-size: var(--t-s); margin-bottom: .4rem; }
+    .factores h3 b { width: 10px; height: 10px; border-radius: 2px; }
+    .factores .aumenta b { background: var(--riesgo); }
+    .factores .reduce b { background: var(--reduce); }
+    .factores ul { margin: 0; padding-left: 1.05rem; font-size: var(--t-s); display: grid; gap: .2rem; }
+    .factores .suave { font-size: var(--t-s); }
+
+    /* Decisión: lo que el analista vino a hacer, justo después del resumen */
+    .decision { margin-top: 1.5rem; padding: 1.1rem 1.2rem 1.2rem; background: var(--superficie-2); border-radius: var(--radio); display: grid; gap: .85rem; }
+    .decision h3 { font-size: var(--t-l); }
+    .decision p { font-size: var(--t-s); }
+    .decision textarea { min-height: 72px; resize: vertical; }
+    .decision label { margin-bottom: .3rem; }
+    .si-apruebas { color: var(--suave); }
+    .si-apruebas strong { color: var(--texto); }
+    .asignada { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; }
+    .botones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+    .confirmar { display: grid; gap: .75rem; padding: .9rem 1rem; border-radius: var(--radio-s); background: var(--superficie); border: 1.5px solid var(--borde-control); }
+    .confirmar.peligro { border-color: var(--rechazo-borde); background: var(--rechazo-tenue); }
+    .confirmar p { font-weight: 650; font-size: var(--t-m); }
+    .razon { font-size: var(--t-s); color: var(--revision); }
+    .reasignar summary { cursor: pointer; font-size: var(--t-s); font-weight: 650; color: var(--accion); width: max-content; min-height: 32px; display: flex; align-items: center; }
+    .reasignar summary:hover { color: var(--accion-hover); }
+    .reasignar > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .6rem; margin-top: .5rem; }
+    .reasignar select, .reasignar .boton { min-height: 44px; }
+    .reasignar .boton { padding: .5rem 1rem; }
+    .resuelta { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; }
+
+    /* Evidencia en pestañas */
+    .evidencia { margin-top: 1.75rem; }
+    .evidencia h3 { font-size: var(--t-m); margin-bottom: .75rem; }
+    .evidencia h3 small { font-size: var(--t-xs); font-weight: 500; color: var(--suave); margin-left: .4rem; }
+    .pestanas [role="tab"] .marca-tab { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--rechazo); margin-left: .4rem; vertical-align: 2px; }
+
+    /* SHAP: el lado del eje dice la dirección, el color la refuerza y el signo la confirma */
+    .shap { display: grid; gap: .35rem; }
+    .shap-fila, .leyenda-shap { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr) 72px; gap: .75rem; align-items: center; }
+    .shap-fila { font-size: var(--t-s); }
+    .shap-fila .var small { display: block; font-size: var(--t-xs); color: var(--suave); }
+    .eje { position: relative; height: 20px; }
+    .eje::before { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--borde-control); }
+    .eje i { position: absolute; top: 3px; bottom: 3px; }
+    .eje i.aumenta { left: 50%; background: var(--riesgo); border-radius: 0 3px 3px 0; }
+    .eje i.reduce { right: 50%; background: var(--reduce); border-radius: 3px 0 0 3px; }
+    .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .val.aumenta { color: var(--riesgo); }
+    .val.reduce { color: var(--reduce); }
+    .val.neutro { color: var(--suave); }
+    .leyenda-shap { margin-top: .6rem; font-size: var(--t-xs); color: var(--suave); }
+    .leyenda-shap .lados { grid-column: 2 / -1; display: flex; justify-content: space-between; gap: .75rem; white-space: nowrap; }
+    .leyenda-shap b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; }
+    .leyenda-shap .reduce b { background: var(--reduce); margin-right: .35rem; }
+    .leyenda-shap .aumenta b { background: var(--riesgo); margin-left: .35rem; }
+
+    .lista-simple { list-style: none; margin: 0; padding: 0; font-size: var(--t-s); }
+    .lista-simple li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--borde); }
+    .lista-simple li:first-child { border-top: 1px solid var(--borde); }
+    .resultado-fraude { margin-bottom: .75rem; }
+
+    .ver-documento { display: block; width: 100%; padding: 0; border: 1px solid var(--borde); border-radius: var(--radio-s); background: var(--superficie-2); cursor: zoom-in; overflow: hidden; }
+    .ver-documento img { display: block; width: 100%; max-height: 260px; object-fit: contain; }
+    .ver-documento:hover { border-color: var(--accion); }
+    .pie-documento { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; font-size: var(--t-xs); color: var(--suave); }
+
+    /* Historial legible */
+    .historial { list-style: none; margin: 0; padding: 0; position: relative; }
+    .historial::before { content: ""; position: absolute; left: 5px; top: .6rem; bottom: .6rem; width: 2px; background: var(--borde); }
+    .historial li { position: relative; display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: .75rem; padding: .45rem 0 .45rem 1.5rem; font-size: var(--t-s); }
+    .historial li::before { content: ""; position: absolute; left: 0; top: .78rem; width: 12px; height: 12px; border-radius: 50%; background: var(--superficie); border: 2px solid var(--borde-control); }
+    .historial li.ok::before { background: var(--ok); border-color: var(--ok); }
+    .historial li.alerta::before { background: var(--revision-tenue); border-color: var(--revision); }
+    .historial li.mal::before { background: var(--rechazo-tenue); border-color: var(--rechazo); }
+    .historial time { color: var(--suave); font-variant-numeric: tabular-nums; }
+    .historial small { display: block; color: var(--suave); }
+    .historial q { font-style: italic; }
+
+    /* Visor del documento */
+    dialog { border: 0; border-radius: var(--radio-l); padding: 1rem 1rem 1.25rem; width: min(94vw, 960px); box-shadow: var(--sombra-2); color: var(--texto); }
+    dialog::backdrop { background: rgb(14 58 50 / .62); }
+    .visor-cab { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+    .visor-cab h2 { font-size: var(--t-l); }
+    dialog img { display: block; width: 100%; max-height: 76dvh; object-fit: contain; background: var(--superficie-2); border-radius: var(--radio-s); }
+
+    @media (max-width: 1100px) {
+      .rejilla { grid-template-columns: minmax(0, 1fr); }
+      .cola-panel { position: static; }
+      .lista-cola { max-height: none; overflow: visible; }
+      /* Maestro y detalle: en pantallas angostas se ve uno a la vez */
+      .rejilla.con-detalle .cola-panel, .rejilla:not(.con-detalle) #detalle { display: none; }
+      .volver { display: inline-flex; }
+    }
+    @media (max-width: 720px) {
+      .barra { padding: .9rem 1rem; }
+      .pagina { padding: 1rem .75rem 2.5rem; }
+      .metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metricas > div:nth-child(3) { border-left: 0; }
+      .metricas > div:nth-child(n+3) { border-top: 1px solid var(--borde); }
+      .panel { padding: 1rem; }
+      .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cifras > div:nth-child(3) { border-left: 0; padding-left: 0; }
+      .cifras > div:nth-child(n+3) { border-top: 1px solid var(--borde); }
+      .factores { grid-template-columns: minmax(0, 1fr); }
+      .shap-fila { grid-template-columns: minmax(0, 1fr) 72px; row-gap: .2rem; }
+      .shap-fila .eje { grid-column: 1 / -1; grid-row: 2; }
+      .leyenda-shap { grid-template-columns: minmax(0, 1fr); }
+      .leyenda-shap .lados { grid-column: 1; }
+      .historial li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    }
   </style>
 </head>
 <body>
 <header class="barra">
-  <div class="marca"><div class="logo" aria-hidden="true">N</div><div><strong>Consola del analista</strong><small>NeoLend · Riesgo de crédito · Política POL-2026-12</small></div></div>
-  <div class="analista"><label for="yo">Analista</label><select id="yo"></select></div>
+  <div class="marca">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18V6l10 12V6"/></svg></div>
+    <div><h1 class="titulo-barra">Consola del analista</h1><span class="bajada-barra">NeoLend: riesgo de crédito, política POL-2026-12</span></div>
+  </div>
+  <div class="analista"><label for="yo">Trabajas como</label><select id="yo"></select></div>
 </header>
 
 <main class="pagina">
-  <section class="metricas" aria-label="Métricas de la cola">
-    <div class="tarjeta metrica"><span>Pendientes</span><strong id="m-pendientes">—</strong></div>
-    <div class="tarjeta metrica" id="caja-vencidas"><span>SLA vencido (4 h)</span><strong id="m-vencidas">—</strong></div>
-    <div class="tarjeta metrica"><span>Resueltas</span><strong id="m-resueltas">—</strong></div>
-    <div class="tarjeta metrica"><span>Tiempo medio de resolución</span><strong id="m-tiempo">—</strong></div>
-  </section>
+  <dl class="tarjeta metricas" aria-label="Métricas de la cola">
+    <div><dt>Pendientes</dt><dd><span id="m-pendientes">—</span><small id="m-mias"></small></dd></div>
+    <div id="caja-vencidas"><dt>SLA vencido (4 h)</dt><dd><span id="m-vencidas">—</span><span class="chip chip-rechazo oculto" id="aviso-vencidas">Atender primero</span></dd></div>
+    <div><dt>Resueltas</dt><dd><span id="m-resueltas">—</span></dd></div>
+    <div><dt>Tiempo medio de resolución</dt><dd><span id="m-tiempo">—</span></dd></div>
+  </dl>
 
-  <div class="rejilla">
-    <section class="tarjeta panel" aria-labelledby="t-cola">
-      <h2><span id="t-cola">Cola de revisión</span>
-        <span class="pestanas" role="group" aria-label="Filtrar">
-          <button type="button" data-estado="PENDIENTE" aria-pressed="true">Pendientes</button>
-          <button type="button" data-estado="RESUELTA" aria-pressed="false">Resueltas</button>
-          <button type="button" data-estado="" aria-pressed="false">Todas</button>
-        </span>
-      </h2>
-      <table>
-        <thead><tr><th>Solicitante</th><th class="der">Monto</th><th>Puntaje</th><th>Motivos</th><th>Analista</th><th>SLA</th></tr></thead>
-        <tbody id="cola"></tbody>
-      </table>
-      <p class="pequeno suave" style="margin:.75rem 0 0">Ordenada por prioridad = monto × (1 − puntaje/850). Se actualiza cada 5 s.</p>
+  <div class="rejilla" id="rejilla">
+    <section class="tarjeta panel cola-panel" aria-labelledby="t-cola">
+      <div class="cola-cab">
+        <h2 id="t-cola">Cola de revisión</h2>
+        <p id="conteo" aria-live="polite"></p>
+      </div>
+      <div class="herramientas">
+        <div class="buscar">
+          <label class="sr" for="buscar">Buscar por nombre o documento</label>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input id="buscar" type="search" placeholder="Buscar por nombre o documento" autocomplete="off">
+        </div>
+        <div class="fila-filtros">
+          <div class="segmentos" id="filtros" role="group" aria-label="Estado de la revisión">
+            <button type="button" data-estado="PENDIENTE" aria-pressed="true">Pendientes</button>
+            <button type="button" data-estado="RESUELTA" aria-pressed="false">Resueltas</button>
+            <button type="button" data-estado="" aria-pressed="false">Todas</button>
+          </div>
+          <label class="casilla"><input type="checkbox" id="solo-mias">Solo las mías</label>
+        </div>
+      </div>
+      <ul class="lista-cola" id="cola" aria-labelledby="t-cola"><li class="vacio">Cargando la cola…</li></ul>
+      <p class="nota">Ordenada por prioridad: monto × (1 − puntaje / 850). Se actualiza cada 5 segundos. Usa <kbd>↑</kbd> <kbd>↓</kbd> para recorrerla.</p>
     </section>
 
-    <section class="tarjeta panel" id="detalle" aria-live="polite">
-      <div class="vacio">Selecciona una solicitud de la cola para ver su paquete de evidencia.</div>
+    <section class="tarjeta panel" id="detalle" aria-label="Paquete de evidencia">
+      <div class="detalle-vacio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>
+        <strong>Ninguna solicitud abierta</strong>
+        <span>Elige una solicitud de la cola para ver su resumen, la evidencia y decidir.</span>
+      </div>
     </section>
   </div>
 </main>
+
+<dialog id="visor" aria-labelledby="t-visor">
+  <div class="visor-cab"><h2 id="t-visor">Documento de identidad</h2><button type="button" class="boton boton-secundario" id="cerrar-visor">Cerrar</button></div>
+  <div id="visor-cuerpo"></div>
+</dialog>
 
 <script src="/static/comun.js"></script>
 <script>
 "use strict";
 (() => {
   const ANALISTAS = ["ana.risk", "beto.risk", "caro.risk"];
+  const SLA_MS = 4 * 3600 * 1000;
   const VARIABLES = {
     buro_puntaje_norm: "Puntaje del buró", sin_historial_buro: "Sin historial en buró", buro_moras_12m: "Moras en buró (12 m)",
     servicios_puntualidad: "Puntualidad en servicios básicos", servicios_antiguedad_anios: "Antigüedad en servicios (años)",
@@ -116,100 +273,226 @@
     ecommerce_devoluciones: "Devoluciones en e-commerce", carga_cuota_ingreso: "Carga cuota / ingreso", cursos_educacion: "Cursos de educación financiera",
   };
   const FUENTES = { BURO: "Buró de crédito", SERVICIOS_PUBLICOS: "Servicios públicos", BILLETERAS: "Billeteras móviles", ECOMMERCE: "E-commerce", EDUCACION: "Educación financiera" };
-  const ESTADO_FUENTE = { OK: ["OK", "chip-ok"], CACHE: ["Caché", "chip-revision"], CACHE_VENCIDA: ["Caché vencida", "chip-revision"], NO_DISPONIBLE: ["No disponible", "chip-rechazo"] };
+  const ESTADO_FUENTE = { OK: ["Disponible", "chip-ok"], CACHE: ["Caché", "chip-revision"], CACHE_VENCIDA: ["Caché vencida", "chip-revision"], NO_DISPONIBLE: ["No disponible", "chip-rechazo"] };
   const REGLAS = {
     DOCUMENTO_REPORTADO_ROBADO: "Documento reportado como robado", BIOMETRIA_COINCIDE_IDENTIDAD_ROBADA: "Biometría coincide con identidad robada",
     BIOMETRIA_SIMILAR_IDENTIDAD_ROBADA: "Biometría similar a identidad robada", VELOCIDAD_SOLICITUDES: "Muchas solicitudes en poco tiempo",
     DOCUMENTO_ILEGIBLE: "Documento ilegible", RED_DE_FRAUDE: "Red de fraude",
   };
-  const CHIP_FRAUDE = { LIMPIO: "chip-ok", SOSPECHOSO: "chip-revision", FRAUDE: "chip-rechazo" };
+  const FRAUDE = { LIMPIO: ["Sin alertas", "chip-ok"], SOSPECHOSO: ["Sospechoso", "chip-revision"], FRAUDE: ["Fraude", "chip-rechazo"] };
+  const CANALES = { BILLETERA: "Billetera móvil", BANCO: "Cuenta bancaria", CORRESPONSAL: "Efectivo en agente" };
+  const PROVEEDORES = { BILLETERA_A: "Billetera A", BILLETERA_B: "Billetera B", BANCO_UNION: "Banco Unión", CORRESPONSAL_RED_1: "Red de agentes 1" };
+  const RESULTADO = {
+    APROBADA: ["Aprobada", "chip-ok"], DESEMBOLSADA: ["Aprobada y desembolsada", "chip-ok"], RECHAZADA: ["Rechazada", "chip-rechazo"],
+    DESEMBOLSO_FALLIDO: ["Aprobada, desembolso fallido", "chip-revision"], EN_REVISION: ["En revisión", "chip-revision"],
+  };
+  const PESTANAS = [["shap", "Explicación del puntaje"], ["fraude", "Antifraude"], ["fuentes", "Fuentes de datos"], ["documento", "Documento"], ["historial", "Historial"]];
   const $ = (id) => document.getElementById(id);
   const e = NL.escapar;
+  const angosta = window.matchMedia("(max-width: 1100px)");
 
-  let filtro = "PENDIENTE";
-  let seleccion = null;
+  let filtro = "PENDIENTE", soloMias = false, busqueda = "";
+  let lista = [], visibles = [], errorCola = false, cargada = false;
+  let seleccion = null, actual = null, pedidoDetalle = 0;
+  let pestana = "shap";
+  const historiales = new Map();
 
-  // Analista actual (persistente)
+  // ================================================================ analista actual (persistente)
   ANALISTAS.forEach((a) => $("yo").add(new Option(a, a)));
-  $("yo").value = localStorage.getItem("neolend.analista") || ANALISTAS[0];
-  $("yo").addEventListener("change", () => localStorage.setItem("neolend.analista", $("yo").value));
+  const guardado = localStorage.getItem("neolend.analista");
+  $("yo").value = ANALISTAS.includes(guardado) ? guardado : ANALISTAS[0];
+  const yo = () => $("yo").value;
+  $("yo").addEventListener("change", () => {
+    localStorage.setItem("neolend.analista", yo());
+    pintarCola(true);
+    cargarMetricas();
+    if (actual) pintarDetalle(actual, { enfocar: false });
+  });
 
-  document.querySelectorAll(".pestanas button").forEach((b) => b.addEventListener("click", () => {
+  // ================================================================ filtros y búsqueda
+  document.querySelectorAll("#filtros button").forEach((b) => b.addEventListener("click", () => {
     filtro = b.dataset.estado;
-    document.querySelectorAll(".pestanas button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("#filtros button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    lista = [];
+    cargada = false;
+    pintarCola(true);
     cargarCola();
   }));
+  $("solo-mias").addEventListener("change", () => { soloMias = $("solo-mias").checked; pintarCola(true); });
+  const normalizar = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  let espera = null;
+  $("buscar").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(() => { busqueda = normalizar($("buscar").value); pintarCola(true); }, 120); });
+  $("buscar").addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && $("buscar").value) { $("buscar").value = ""; busqueda = ""; pintarCola(true); }
+    if (ev.key === "ArrowDown") { const p = $("cola").querySelector(".item"); if (p) { ev.preventDefault(); p.focus(); } }
+  });
 
-  function textoSla(r) {
-    if (r.estado !== "PENDIENTE") return '<span class="chip chip-ok">Resuelta</span>';
-    if (r.sla_vencido) return '<span class="chip chip-rechazo">Vencido</span>';
-    const min = Math.max(Math.round((Date.parse(r.vence_sla_en) - Date.now()) / 60000), 0);
-    return `<span class="chip">${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min</span>`;
+  // ================================================================ SLA
+  function sla(r) {
+    if (r.estado !== "PENDIENTE") return { texto: "Resuelta", clase: "chip-ok", resto: null };
+    const resto = Date.parse(r.vence_sla_en) - Date.now();
+    if (r.sla_vencido || resto <= 0) return { texto: "SLA vencido", clase: "chip-rechazo", resto: 0, barra: "vencido" };
+    const min = Math.max(Math.floor(resto / 60000), 0);
+    const texto = min >= 60 ? `${Math.floor(min / 60)} h ${String(min % 60).padStart(2, "0")} min` : `${min} min`;
+    const poco = resto < SLA_MS / 4;
+    return { texto, clase: poco ? "chip-revision" : "chip-tiempo", resto, barra: poco ? "poco" : "", sr: " restantes" };
   }
+  const chipSla = (r) => { const s = sla(r); return `<span class="chip ${s.clase}">${e(s.texto)}${s.sr ? `<span class="sr">${s.sr}</span>` : ""}</span>`; };
 
+  // ================================================================ métricas
   async function cargarMetricas() {
     try {
       const { datos } = await NL.api("/v1/revisiones/metricas");
       $("m-pendientes").textContent = datos.pendientes;
+      const mias = (datos.pendientes_por_analista || {})[yo()] || 0;
+      $("m-mias").textContent = datos.pendientes ? `${mias} asignada${mias === 1 ? "" : "s"} a ti` : "";
       $("m-vencidas").textContent = datos.vencidas;
       $("caja-vencidas").classList.toggle("alerta", datos.vencidas > 0);
+      $("aviso-vencidas").classList.toggle("oculto", !(datos.vencidas > 0));
       $("m-resueltas").textContent = datos.resueltas;
       const t = datos.tiempo_medio_segundos;
-      $("m-tiempo").textContent = t === null ? "—" : (t < 60 ? `${NL.decimal(t, 0)} s` : `${NL.decimal(t / 60, 1)} min`);
+      $("m-tiempo").textContent = t === null || t === undefined ? "—" : (t < 60 ? `${NL.decimal(t, 0)} s` : `${NL.decimal(t / 60, 1)} min`);
     } catch (err) { /* se reintenta en el próximo ciclo */ }
   }
 
+  // ================================================================ cola
   async function cargarCola() {
+    const pedido = filtro;
     try {
       const { datos } = await NL.api(`/v1/revisiones${filtro ? `?estado=${filtro}` : ""}`);
-      const cuerpo = $("cola");
-      if (!datos.length) {
-        cuerpo.innerHTML = `<tr><td colspan="6" class="vacio">${filtro === "PENDIENTE" ? "No hay solicitudes pendientes. ¡Cola al día!" : "Sin resultados."}</td></tr>`;
-        return;
-      }
-      cuerpo.innerHTML = datos.map((r) => `
-        <tr data-id="${e(r.solicitud_id)}" aria-selected="${r.solicitud_id === seleccion}" tabindex="0">
-          <td><strong>${e(r.nombre_completo || "Documento no identificado")}</strong><br><span class="pequeno suave">${e(r.documento_numero || "—")}</span></td>
-          <td class="der num">${NL.dinero(r.monto_usd)}<br><span class="pequeno suave">${e(r.plazo_meses)} m</span></td>
-          <td class="num">${r.puntaje ?? "—"}${r.banda ? ` <span class="chip">${e(r.banda)}</span>` : ""}</td>
-          <td><div class="chips">${r.motivos.map((m) => `<span class="chip chip-revision">${e(NL.motivo(m))}</span>`).join("")}</div></td>
-          <td class="pequeno">${e(r.analista_id || "—")}</td>
-          <td>${textoSla(r)}</td>
-        </tr>`).join("");
-      cuerpo.querySelectorAll("tr[data-id]").forEach((tr) => {
-        tr.addEventListener("click", () => abrir(tr.dataset.id));
-        tr.addEventListener("keydown", (ev) => { if (ev.key === "Enter") abrir(tr.dataset.id); });
-      });
-    } catch (err) { NL.toast(err.message); }
+      if (pedido !== filtro) return;   // cambió el filtro mientras llegaba
+      lista = datos;
+      errorCola = false;
+      cargada = true;
+    } catch (err) {
+      errorCola = true;
+    }
+    pintarCola();
+    if (actual && seleccion === actual.solicitud_id) {   // si la abierta cambió en otro puesto (p. ej. la resolvió otro analista), se refresca sola
+      const fila = lista.find((r) => r.solicitud_id === actual.solicitud_id);
+      const cambio = fila ? fila.estado !== actual.estado || fila.analista_id !== actual.analista_id
+        : filtro === "PENDIENTE" && actual.estado === "PENDIENTE";
+      if (cambio && !errorCola) abrir(actual.solicitud_id, { enfocar: false, silencioso: true });
+    }
   }
 
+  function filtrar() {
+    return lista.filter((r) => (!soloMias || r.analista_id === yo())
+      && (!busqueda || normalizar(r.nombre_completo).includes(busqueda) || String(r.documento_numero || "").includes(busqueda)));
+  }
+
+  function itemCola(r) {
+    const s = sla(r);
+    const elegida = r.solicitud_id === seleccion;
+    const resultado = r.estado !== "PENDIENTE" && RESULTADO[r.estado_solicitud];
+    const asignada = r.analista_id === yo() ? '<span class="chip chip-ok">Asignada a ti</span>' : r.analista_id ? `<span class="chip">${e(r.analista_id)}</span>` : "";
+    return `<li><button type="button" class="item" data-id="${e(r.solicitud_id)}"${elegida ? ' aria-current="true"' : ""}>
+      <span class="nombre">${e(r.nombre_completo || "Documento no identificado")}</span>
+      <span class="monto">${e(NL.dinero(r.monto_usd))}</span>
+      <span class="sub">CI ${e(r.documento_numero || "—")}, ${e(NL.meses(r.plazo_meses))}</span>
+      <span class="sla-texto">${resultado ? `<span class="chip ${resultado[1]}">${e(resultado[0])}</span>` : chipSla(r)}</span>
+      <span class="chips">${r.puntaje !== null && r.puntaje !== undefined ? `<span class="chip">Puntaje ${e(r.puntaje)}${r.banda ? `, banda ${e(r.banda)}` : ""}</span>` : '<span class="chip">Sin puntaje</span>'}
+        ${(r.motivos || []).map((m) => `<span class="chip chip-revision">${e(NL.motivo(m))}</span>`).join("")}${asignada}</span>
+      ${s.resto !== null ? `<span class="sla-barra ${s.barra}" aria-hidden="true"><i style="transform:scaleX(${Math.max(Math.min(s.resto / SLA_MS, 1), 0.02).toFixed(3)})"></i></span>` : ""}
+    </button></li>`;
+  }
+
+  let ultimaCola = "";
+  /** Repinta solo si algo cambió y devuelve el foco a la misma solicitud. */
+  function pintarCola(forzar = false) {
+    visibles = filtrar();
+    let html;
+    if (!cargada && errorCola) html = '<li class="vacio">No pudimos cargar la cola. Reintentamos en 5 segundos.<button type="button" class="boton boton-secundario" data-accion="reintentar">Reintentar ahora</button></li>';
+    else if (!cargada) html = '<li class="vacio">Cargando la cola…</li>';
+    else if (visibles.length) html = visibles.map(itemCola).join("");
+    else if (busqueda) html = `<li class="vacio">Ninguna solicitud coincide con «${e($("buscar").value.trim())}».<button type="button" class="boton boton-secundario" data-accion="limpiar">Limpiar la búsqueda</button></li>`;
+    else if (soloMias && lista.length) html = '<li class="vacio">No tienes solicitudes asignadas con este filtro.<button type="button" class="boton boton-secundario" data-accion="todas">Ver las de todo el equipo</button></li>';
+    else html = `<li class="vacio">${filtro === "PENDIENTE" ? "La cola está al día: no hay solicitudes pendientes." : "No hay revisiones con este filtro."}</li>`;
+    const total = lista.length;
+    $("conteo").textContent = !cargada ? "" : visibles.length === total ? `${total} ${total === 1 ? "solicitud" : "solicitudes"}` : `${visibles.length} de ${total}`;
+    if (!forzar && html === ultimaCola) return;
+    ultimaCola = html;
+    const cuerpo = $("cola");
+    const activo = document.activeElement;
+    const enfocada = activo && cuerpo.contains(activo) ? activo.dataset.id : null;
+    cuerpo.innerHTML = html;
+    if (enfocada) { const b = cuerpo.querySelector(`.item[data-id="${CSS.escape(enfocada)}"]`); if (b) b.focus({ preventScroll: true }); }
+  }
+
+  $("cola").addEventListener("click", (ev) => {
+    const accion = ev.target.closest("[data-accion]");
+    if (accion) {
+      if (accion.dataset.accion === "limpiar") { $("buscar").value = ""; busqueda = ""; pintarCola(true); $("buscar").focus(); }
+      if (accion.dataset.accion === "todas") { $("solo-mias").checked = soloMias = false; pintarCola(true); }
+      if (accion.dataset.accion === "reintentar") cargarCola();
+      return;
+    }
+    const b = ev.target.closest(".item");
+    if (b) abrir(b.dataset.id);
+  });
+  // ↑ ↓ Inicio Fin recorren la cola y abren la solicitud sin sacar el foco de la lista
+  $("cola").addEventListener("keydown", (ev) => {
+    const b = ev.target.closest(".item");
+    if (!b || !["ArrowDown", "ArrowUp", "Home", "End"].includes(ev.key)) return;
+    const items = [...$("cola").querySelectorAll(".item")];
+    const i = items.indexOf(b);
+    const destino = ev.key === "Home" ? items[0] : ev.key === "End" ? items[items.length - 1] : items[i + (ev.key === "ArrowDown" ? 1 : -1)];
+    ev.preventDefault();
+    if (!destino) { if (ev.key === "ArrowUp") $("buscar").focus(); return; }
+    destino.focus();
+    destino.scrollIntoView({ block: "nearest" });
+    if (!angosta.matches) abrir(destino.dataset.id, { enfocar: false });
+  });
+
+  function marcarSeleccion() {
+    document.querySelectorAll("#cola .item").forEach((b) => {
+      if (b.dataset.id === seleccion) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+  }
+
+  // ================================================================ detalle
   function barrasShap(shap) {
     if (!shap || !shap.length) return '<p class="suave pequeno">Sin explicación disponible (scoring no disponible).</p>';
     const orden = [...shap].sort((a, b) => Math.abs(b.contribucion) - Math.abs(a.contribucion));
     const max = Math.max(...orden.map((s) => Math.abs(s.contribucion)), 1e-9);
     return `<div class="shap">${orden.map((s) => {
-      const clase = s.efecto === "AUMENTA_RIESGO" ? "aumenta" : "reduce";
+      const aumenta = s.efecto === "AUMENTA_RIESGO";
+      const nulo = Math.abs(s.contribucion) < 0.0005;   // se mostraría como 0: sin color de dirección
+      const clase = nulo ? "neutro" : aumenta ? "aumenta" : "reduce";
       const ancho = (Math.abs(s.contribucion) / max) * 50;
       return `<div class="shap-fila" title="${e(s.variable)}">
         <span class="var">${e(VARIABLES[s.variable] || s.variable)}<small>valor ${e(NL.decimal(s.valor, 4))}</small></span>
-        <span class="eje"><i class="${clase}" style="width:${ancho.toFixed(2)}%"></i></span>
-        <span class="val ${clase}">${s.contribucion > 0 ? "+" : ""}${e(NL.decimal(s.contribucion, 3))}</span></div>`;
+        <span class="eje" aria-hidden="true"><i class="${clase}" style="width:${ancho.toFixed(2)}%"></i></span>
+        <span class="val ${clase}">${s.contribucion > 0 ? "+" : ""}${e(NL.decimal(s.contribucion, 3))}<span class="sr">, ${nulo ? "sin efecto" : aumenta ? "aumenta el riesgo" : "reduce el riesgo"}</span></span></div>`;
     }).join("")}</div>
-    <div class="leyenda"><span><b style="background:var(--riesgo)"></b>Aumenta el riesgo</span><span><b style="background:var(--reduce)"></b>Reduce el riesgo</span></div>`;
+    <div class="leyenda-shap" aria-hidden="true"><span class="lados"><span class="reduce"><b></b>Reduce el riesgo</span><span class="aumenta">Aumenta el riesgo<b></b></span></span></div>`;
   }
 
-  function tarjetaFraude(f) {
-    if (!f) return '<p class="suave pequeno">El servicio antifraude no estuvo disponible.</p>';
-    const reglas = (f.reglas_activadas || []).map((r) => `<li><span>${e(REGLAS[r] || r)}</span></li>`).join("") || '<li><span class="suave">Ninguna regla activada</span></li>';
-    return `<p style="margin:0 0 .5rem"><span class="chip ${CHIP_FRAUDE[f.resultado] || ""}">${e(f.resultado)}</span></p>
+  /** Los tres factores que más empujan hacia cada lado, en palabras. */
+  function factores(shap) {
+    if (!shap || !shap.length) return '<p class="suave">Sin explicación del puntaje: el servicio de scoring no respondió.</p>';
+    const top = (efecto) => shap.filter((s) => s.efecto === efecto && Math.abs(s.contribucion) >= 0.0005)
+      .sort((a, b) => Math.abs(b.contribucion) - Math.abs(a.contribucion)).slice(0, 3)
+      .map((s) => `<li>${e(VARIABLES[s.variable] || s.variable)}</li>`).join("") || '<li class="suave">Ninguno relevante</li>';
+    return `<div class="factores">
+      <div class="aumenta"><h3><b aria-hidden="true"></b>Lo que aumenta el riesgo</h3><ul>${top("AUMENTA_RIESGO")}</ul></div>
+      <div class="reduce"><h3><b aria-hidden="true"></b>Lo que reduce el riesgo</h3><ul>${top("REDUCE_RIESGO")}</ul></div></div>`;
+  }
+
+  function panelFraude(f) {
+    if (!f) return '<p class="suave pequeno">El servicio antifraude no estuvo disponible para esta solicitud.</p>';
+    const [texto, clase] = FRAUDE[f.resultado] || [f.resultado, ""];
+    const reglas = (f.reglas_activadas || []).map((r) => `<li><span>${e(REGLAS[r] || r)}</span><span class="chip chip-revision">Regla activada</span></li>`).join("")
+      || '<li><span class="suave">Ninguna regla de fraude activada</span></li>';
+    return `<p class="resultado-fraude"><span class="chip ${clase}">${e(texto)}</span></p>
       <ul class="lista-simple">
-        <li><span>Riesgo</span><strong class="num">${f.puntaje_riesgo === null || f.puntaje_riesgo === undefined ? "—" : `${NL.decimal(f.puntaje_riesgo * 100, 1)} %`}</strong></li>
-        <li><span>Similitud biométrica máx.</span><strong class="num">${f.similitud_maxima ?? "—"}</strong></li>
+        <li><span>Riesgo de fraude</span><strong class="num">${typeof f.puntaje_riesgo === "number" ? `${e(NL.decimal(f.puntaje_riesgo * 100, 1))} %` : "—"}</strong></li>
+        <li><span>Similitud biométrica máxima con identidades robadas</span><strong class="num">${typeof f.similitud_maxima === "number" ? e(NL.decimal(f.similitud_maxima, 3)) : "—"}</strong></li>
         ${reglas}
       </ul>`;
   }
 
-  function listaFuentes(fuentes) {
+  function panelFuentes(fuentes) {
     if (!fuentes || !fuentes.length) return '<p class="suave pequeno">Sin datos de fuentes.</p>';
     return `<ul class="lista-simple">${fuentes.map((f) => {
       const [texto, clase] = ESTADO_FUENTE[f.estado] || [f.estado, ""];
@@ -217,86 +500,294 @@
     }).join("")}</ul>`;
   }
 
-  async function abrir(id) {
+  function panelDocumento(ev, sol) {
+    if (!ev.documento_imagen) return '<p class="suave pequeno">La solicitud no incluye imagen del documento.</p>';
+    return `<button type="button" class="ver-documento" id="btn-ver-documento" aria-label="Ampliar el documento de identidad">
+        <img src="${e(ev.documento_imagen.url)}" alt="Documento de identidad del solicitante"></button>
+      <p class="pie-documento"><span>${sol.documento_legible === false ? "El lector no pudo leer el documento." : "Documento leído correctamente."}</span><span>Toca la imagen para ampliarla.</span></p>`;
+  }
+
+  const canal = (c) => (c ? `${CANALES[c.tipo] || c.tipo} (${PROVEEDORES[c.proveedor] || c.proveedor})` : "—");
+  const pct = (x, d = 1) => (typeof x === "number" ? `${NL.decimal(x * 100, d)} %` : "—");
+
+  async function abrir(id, { enfocar = true, silencioso = false } = {}) {
+    if (seleccion !== id) historiales.delete(id);
     seleccion = id;
-    document.querySelectorAll("#cola tr[data-id]").forEach((tr) => tr.setAttribute("aria-selected", String(tr.dataset.id === id)));
+    marcarSeleccion();
+    const url = new URL(location.href);
+    url.searchParams.set("revision", id);
+    history.replaceState(null, "", url);
+    const mio = ++pedidoDetalle;   // si se abre otra antes de que llegue la respuesta, esta se descarta
+    if (!silencioso) $("detalle").setAttribute("aria-busy", "true");
     let r;
-    try { r = (await NL.api(`/v1/revisiones/${encodeURIComponent(id)}`)).datos; } catch (err) { NL.toast(err.message); return; }
+    try {
+      r = (await NL.api(`/v1/revisiones/${encodeURIComponent(id)}`)).datos;
+    } catch (err) {
+      if (mio === pedidoDetalle) { $("detalle").removeAttribute("aria-busy"); if (!silencioso) NL.toast(err.message); }
+      return;
+    }
+    if (mio !== pedidoDetalle) return;
+    actual = r;
+    pintarDetalle(r, { enfocar });
+  }
+
+  function pintarDetalle(r, { enfocar }) {
     const ev = r.evidencia, sol = ev.solicitud, eva = ev.evaluacion;
     const pendiente = r.estado === "PENDIENTE";
-    $("detalle").innerHTML = `
-      <div class="cabecera-detalle">
-        <div><h3>${e(sol.nombre_completo || "Documento no identificado")}</h3>
-          <span class="pequeno suave">${e(r.solicitud_id)} · recibida ${e(new Date(sol.recibida_en).toLocaleString("es-BO"))}</span></div>
-        <div class="chips">${ev.motivos.map((m) => `<span class="chip chip-revision">${e(NL.motivo(m))}</span>`).join("")}</div>
-      </div>
-      <dl class="datos">
-        <div><dt>Monto</dt><dd>${NL.dinero(sol.monto_usd)}</dd></div>
-        <div><dt>Plazo</dt><dd>${e(sol.plazo_meses)} meses</dd></div>
-        <div><dt>Documento</dt><dd>${e(sol.documento_numero || "—")}</dd></div>
-        <div><dt>Puntaje / banda</dt><dd>${eva ? `${e(eva.puntaje)} · ${e(eva.banda)}` : "—"}</dd></div>
-        <div><dt>Prob. de incumplimiento</dt><dd>${eva ? `${NL.decimal(eva.probabilidad_incumplimiento * 100, 2)} %` : "—"}</dd></div>
-        <div><dt>Modelo</dt><dd>${eva ? `${e(eva.modelo_version || "—")}${eva.datos_degradados ? ' <span class="chip chip-revision">datos degradados</span>' : ""}` : "—"}</dd></div>
-        <div><dt>Desembolso</dt><dd>${e(sol.canal_desembolso ? `${sol.canal_desembolso.tipo} · ${sol.canal_desembolso.proveedor}` : "—")}</dd></div>
-        <div><dt>Contacto</dt><dd>${e(sol.telefono || "—")}</dd></div>
-        <div><dt>Comercio</dt><dd>${e(sol.comercio_id || "—")}</dd></div>
-      </dl>
-      <div class="seccion"><h4>Explicación del puntaje (SHAP)${eva && eva.shap_valor_base !== null && eva.shap_valor_base !== undefined ? ` <span class="pequeno suave">· valor base ${e(NL.decimal(eva.shap_valor_base, 3))}</span>` : ""}</h4>${barrasShap(eva && eva.explicacion_shap)}</div>
-      <div class="seccion dos">
-        <div><h4>Fuentes de datos</h4>${listaFuentes(eva && eva.fuentes)}</div>
-        <div><h4>Verificación antifraude</h4>${tarjetaFraude(ev.fraude)}</div>
-      </div>
-      <div class="seccion dos">
-        <div><h4>Documento de identidad</h4>${ev.documento_imagen ? `<img class="documento-img" src="${e(ev.documento_imagen.url)}" alt="Documento de identidad del solicitante">` : '<p class="suave pequeno">Sin imagen.</p>'}</div>
-        <div><h4>Revisión</h4><ul class="lista-simple">
-          <li><span>Estado</span><strong>${e(r.estado === "PENDIENTE" ? "Pendiente" : "Resuelta")}</strong></li>
-          <li><span>Asignada a</span><strong>${e(r.analista_id || "—")}</strong></li>
-          <li><span>Prioridad</span><strong class="num">${e(NL.decimal(r.prioridad, 2))}</strong></li>
-          <li><span>SLA</span>${textoSla(r)}</li>
-          <li><span>Historial</span><a href="/v1/solicitudes/${encodeURIComponent(r.solicitud_id)}/eventos" target="_blank" rel="noopener">Ver eventos</a></li>
-        </ul></div>
-      </div>
-      ${pendiente ? `<div class="acciones">
-        <label for="comentario">Comentario de la decisión</label>
-        <textarea id="comentario" rows="2" maxlength="1000" placeholder="Justificación (queda en la traza de auditoría)"></textarea>
-        <div class="botones">
-          <button type="button" class="boton boton-aprobar" id="btn-aprobar">Aprobar</button>
-          <button type="button" class="boton boton-rechazar" id="btn-rechazar">Rechazar</button>
+    const nombre = sol.nombre_completo || "Documento no identificado";
+    const identificable = Boolean(sol.documento_numero && sol.nombre_completo);
+    const [txtFraude, clsFraude] = ev.fraude ? (FRAUDE[ev.fraude.resultado] || [ev.fraude.resultado, ""]) : ["No disponible", "chip-revision"];
+    const tasaBanda = eva && NL.TASAS_BANDA[eva.banda];
+    const cuota = tasaBanda ? NL.cuota(sol.monto_usd, tasaBanda, sol.plazo_meses) : null;
+    const comentarioPrevio = $("comentario") && actual && $("comentario").dataset.id === r.solicitud_id ? $("comentario").value : "";
+    const resultado = RESULTADO[r.estado_solicitud] || [r.estado_solicitud, ""];
+    const alertaFraude = ev.fraude && ev.fraude.resultado !== "LIMPIO";
+
+    const decision = pendiente ? `
+      <section class="decision" aria-labelledby="t-decision">
+        <h3 id="t-decision">Tu decisión</h3>
+        ${cuota ? `<p class="si-apruebas">Si apruebas, la cuota sería de <strong>${e(NL.dinero(cuota))} al mes</strong> durante ${e(NL.meses(sol.plazo_meses))} (tasa de la banda ${e(eva.banda)}: ${e(NL.tasa(tasaBanda))}, antes de bonificaciones por cursos).</p>`
+          : eva ? "" : '<p class="si-apruebas">Sin evaluación de riesgo: al aprobar se vuelve a pedir el puntaje antes de fijar la cuota.</p>'}
+        <p class="asignada">${r.analista_id === yo() ? "Asignada a ti." : `Asignada a ${e(r.analista_id || "nadie")}; igual puedes decidirla.<button type="button" class="enlace" id="btn-tomar">Tomarla para mí</button>`}</p>
+        <div><label for="comentario">Comentario <span class="suave">(opcional, queda en la auditoría)</span></label>
+          <textarea id="comentario" rows="2" maxlength="1000" data-id="${e(r.solicitud_id)}" placeholder="Por qué apruebas o rechazas">${e(comentarioPrevio)}</textarea></div>
+        ${identificable ? "" : '<p class="razon">No se puede aprobar: el documento no se pudo identificar. Puedes rechazarla.</p>'}
+        <div class="botones" id="botones-decision">
+          <button type="button" class="boton boton-primario" id="btn-aprobar"${identificable ? "" : " disabled"}>Aprobar</button>
+          <button type="button" class="boton boton-peligro" id="btn-rechazar">Rechazar</button>
         </div>
-        <div class="reasignar"><select id="reasignar" aria-label="Reasignar a">${ANALISTAS.map((a) => `<option ${a === r.analista_id ? "selected" : ""}>${e(a)}</option>`).join("")}</select>
-          <button type="button" class="boton boton-secundario" id="btn-reasignar">Reasignar</button></div>
-      </div>` : ""}`;
-    if (pendiente) {
-      $("btn-aprobar").addEventListener("click", () => decidir(id, "APROBAR"));
-      $("btn-rechazar").addEventListener("click", () => decidir(id, "RECHAZAR"));
-      $("btn-reasignar").addEventListener("click", () => reasignar(id));
+        <div class="confirmar oculto" id="confirmar" role="group" aria-labelledby="texto-confirmar">
+          <p id="texto-confirmar"></p>
+          <div class="botones"><button type="button" class="boton" id="btn-confirmar"></button><button type="button" class="boton boton-secundario" id="btn-cancelar">Cancelar</button></div>
+        </div>
+        <div id="error-decision" class="aviso aviso-error oculto" role="alert"></div>
+        <details class="reasignar"><summary>Reasignar a otro analista</summary>
+          <div><div><label for="reasignar">Analista</label><select id="reasignar">${ANALISTAS.map((a) => `<option value="${e(a)}"${a === r.analista_id ? " selected" : ""}>${e(a)}</option>`).join("")}</select></div>
+          <button type="button" class="boton boton-secundario" id="btn-reasignar">Reasignar</button></div></details>
+      </section>` : `
+      <section class="decision" aria-labelledby="t-decision">
+        <h3 id="t-decision">Revisión resuelta</h3>
+        <p class="resuelta"><span class="chip ${resultado[1]}">${e(resultado[0])}</span><span>${r.resuelta_en ? `El ${e(NL.fechaHora(r.resuelta_en))}` : ""}${r.analista_id ? `${r.resuelta_en ? ", por" : "Por"} ${e(r.analista_id)}` : ""}</span></p>
+        <p class="suave">El detalle de la decisión está en la pestaña Historial.</p>
+      </section>`;
+
+    $("detalle").innerHTML = `
+      <button type="button" class="enlace enlace-icono volver" id="btn-volver">${NL.icono("atras")}Volver a la cola</button>
+      <div class="cab-detalle">
+        <div><h2 id="t-detalle" tabindex="-1">${e(nombre)}</h2>
+          <p>CI ${e(sol.documento_numero || "—")}${sol.comercio_id ? `, venta en el comercio ${e(sol.comercio_id)}` : ""}</p>
+          <p>Recibida el ${e(NL.fechaHora(sol.recibida_en))}</p>
+          <p class="ident">Solicitud ${e(r.solicitud_id)}</p></div>
+        <div class="chips">${pendiente ? `<span class="chip chip-revision">Pendiente</span>${chipSla(r)}` : `<span class="chip ${resultado[1]}">${e(resultado[0])}</span>`}</div>
+      </div>
+      <p class="motivos-linea">Enviada a revisión por: ${(ev.motivos || []).map((m) => `<span class="chip chip-revision">${e(NL.motivo(m))}</span>`).join("") || "—"}</p>
+      <dl class="cifras">
+        <div><dt>Monto</dt><dd>${e(NL.dinero(sol.monto_usd))}<small>a ${e(NL.meses(sol.plazo_meses))}, por ${e(canal(sol.canal_desembolso))}</small></dd></div>
+        <div><dt>Puntaje</dt><dd>${eva ? e(eva.puntaje) : "—"}<small>${eva ? `Banda ${e(eva.banda)}${eva.datos_degradados ? ", datos degradados" : ""}` : "Scoring no disponible"}</small></dd></div>
+        <div><dt>Probabilidad de incumplimiento</dt><dd>${eva ? e(pct(eva.probabilidad_incumplimiento, 2)) : "—"}<small>${eva ? `Modelo ${e(eva.modelo_version || "—")}` : ""}</small></dd></div>
+        <div><dt>Antifraude</dt><dd><span class="chip ${clsFraude}">${e(txtFraude)}</span><small>${ev.fraude ? `Riesgo ${e(pct(ev.fraude.puntaje_riesgo))}` : ""}</small></dd></div>
+      </dl>
+      ${factores(eva && eva.explicacion_shap)}
+      ${decision}
+      <section class="evidencia" aria-label="Evidencia">
+        <div class="pestanas" role="tablist" aria-label="Evidencia">${PESTANAS.map(([clave, texto]) => `<button type="button" role="tab" id="tab-${clave}" aria-controls="panel-${clave}"
+          aria-selected="${clave === pestana}" tabindex="${clave === pestana ? 0 : -1}">${e(texto)}${clave === "fraude" && alertaFraude ? '<span class="marca-tab" aria-hidden="true"></span><span class="sr"> (con alertas)</span>' : ""}</button>`).join("")}</div>
+        <div role="tabpanel" id="panel-shap" aria-labelledby="tab-shap" tabindex="0"${pestana === "shap" ? "" : " hidden"}>
+          <h3>Explicación del puntaje (SHAP)${eva && eva.shap_valor_base !== null && eva.shap_valor_base !== undefined ? `<small>Valor base ${e(NL.decimal(eva.shap_valor_base, 3))}</small>` : ""}</h3>${barrasShap(eva && eva.explicacion_shap)}</div>
+        <div role="tabpanel" id="panel-fraude" aria-labelledby="tab-fraude" tabindex="0"${pestana === "fraude" ? "" : " hidden"}><h3>Verificación antifraude</h3>${panelFraude(ev.fraude)}</div>
+        <div role="tabpanel" id="panel-fuentes" aria-labelledby="tab-fuentes" tabindex="0"${pestana === "fuentes" ? "" : " hidden"}><h3>Fuentes de datos del puntaje</h3>${panelFuentes(eva && eva.fuentes)}</div>
+        <div role="tabpanel" id="panel-documento" aria-labelledby="tab-documento" tabindex="0"${pestana === "documento" ? "" : " hidden"}><h3>Documento de identidad</h3>${panelDocumento(ev, sol)}</div>
+        <div role="tabpanel" id="panel-historial" aria-labelledby="tab-historial" tabindex="0"${pestana === "historial" ? "" : " hidden"}><h3>Historial de la solicitud</h3><div id="historial"><p class="suave pequeno">Cargando…</p></div></div>
+      </section>`;
+    $("detalle").removeAttribute("aria-busy");
+    $("rejilla").classList.add("con-detalle");
+    conectarDetalle(r, nombre, cuota, tasaBanda);
+    if (pestana === "historial") cargarHistorial(r.solicitud_id);
+    if (enfocar) {
+      if (angosta.matches) window.scrollTo({ top: $("rejilla").offsetTop - 8 });
+      $("t-detalle").focus({ preventScroll: true });
     }
   }
 
-  async function decidir(id, decision) {
-    const botones = [$("btn-aprobar"), $("btn-rechazar")];
-    botones.forEach((b) => { b.disabled = true; });
+  function conectarDetalle(r, nombre, cuota, tasaBanda) {
+    const id = r.solicitud_id;
+    $("btn-volver").addEventListener("click", volverALaCola);
+    // pestañas (patrón ARIA: flechas, Inicio y Fin)
+    const tabs = [...document.querySelectorAll('#detalle [role="tab"]')];
+    const activar = (tab, enfocarTab) => {
+      tabs.forEach((t) => { const si = t === tab; t.setAttribute("aria-selected", String(si)); t.tabIndex = si ? 0 : -1; $(t.getAttribute("aria-controls")).hidden = !si; });
+      pestana = tab.id.replace("tab-", "");
+      if (enfocarTab) tab.focus();
+      if (pestana === "historial") cargarHistorial(id);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => activar(t, false));
+      t.addEventListener("keydown", (ev) => {
+        const destino = { ArrowRight: tabs[(i + 1) % tabs.length], ArrowLeft: tabs[(i - 1 + tabs.length) % tabs.length], Home: tabs[0], End: tabs[tabs.length - 1] }[ev.key];
+        if (destino) { ev.preventDefault(); activar(destino, true); }
+      });
+    });
+    const ver = $("btn-ver-documento");
+    if (ver) ver.addEventListener("click", () => {
+      $("visor-cuerpo").innerHTML = `<img src="${e(ver.querySelector("img").getAttribute("src"))}" alt="Documento de identidad de ${e(nombre)}">`;
+      $("visor").showModal();
+    });
+    if (r.estado !== "PENDIENTE") return;
+
+    const pedir = (decision) => {
+      const aprobar = decision === "APROBAR";
+      $("texto-confirmar").textContent = aprobar
+        ? `¿Aprobar el crédito de ${NL.dinero(r.evidencia.solicitud.monto_usd)} para ${nombre}?${cuota ? ` Cuota estimada de ${NL.dinero(cuota)} al mes.` : ""} El dinero se envía de inmediato.`
+        : `¿Rechazar la solicitud de ${nombre} por ${NL.dinero(r.evidencia.solicitud.monto_usd)}? El solicitante recibe la respuesta de inmediato.`;
+      $("btn-confirmar").textContent = aprobar ? "Sí, aprobar" : "Sí, rechazar";
+      $("btn-confirmar").className = `boton ${aprobar ? "boton-primario" : "boton-peligro"}`;
+      $("btn-confirmar").dataset.decision = decision;
+      $("confirmar").classList.toggle("peligro", !aprobar);
+      $("botones-decision").classList.add("oculto");
+      $("confirmar").classList.remove("oculto");
+      errorDecision("");
+      $("btn-confirmar").focus();
+    };
+    const cancelar = () => {
+      const decision = $("btn-confirmar").dataset.decision;
+      $("confirmar").classList.add("oculto");
+      $("botones-decision").classList.remove("oculto");
+      $(decision === "APROBAR" ? "btn-aprobar" : "btn-rechazar").focus();
+    };
+    $("btn-aprobar").addEventListener("click", () => pedir("APROBAR"));
+    $("btn-rechazar").addEventListener("click", () => pedir("RECHAZAR"));
+    $("btn-cancelar").addEventListener("click", cancelar);
+    $("confirmar").addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.preventDefault(); cancelar(); } });
+    $("btn-confirmar").addEventListener("click", (x) => decidir(r, nombre, x.currentTarget));
+    $("btn-reasignar").addEventListener("click", (x) => reasignar(id, $("reasignar").value, x.currentTarget));
+    const tomar = $("btn-tomar");
+    if (tomar) tomar.addEventListener("click", (x) => reasignar(id, yo(), x.currentTarget));
+  }
+
+  function volverALaCola() {
+    $("rejilla").classList.remove("con-detalle");
+    const b = seleccion && $("cola").querySelector(`.item[data-id="${CSS.escape(seleccion)}"]`);
+    if (b) { b.scrollIntoView({ block: "center" }); b.focus({ preventScroll: true }); } else $("buscar").focus();
+  }
+
+  function errorDecision(texto) {
+    const el = $("error-decision");
+    if (!el) return;
+    el.textContent = texto || "";
+    el.classList.toggle("oculto", !texto);
+  }
+
+  /** Siguiente pendiente de la vista actual (respeta búsqueda y "solo las mías"). */
+  const siguientePendiente = (excepto) => visibles.find((x) => x.estado === "PENDIENTE" && x.solicitud_id !== excepto);
+
+  async function decidir(r, nombre, boton) {
+    const decision = boton.dataset.decision;
+    const id = r.solicitud_id;
+    boton.disabled = true;
+    $("btn-cancelar").disabled = true;
+    boton.setAttribute("aria-busy", "true");
     try {
       const { datos } = await NL.api(`/v1/revisiones/${encodeURIComponent(id)}/decision`, {
-        metodo: "POST", cuerpo: { analista_id: $("yo").value, decision, comentario: $("comentario").value.trim() || null } });
-      NL.toast(datos.estado === "APROBADA" ? `Aprobada · cuota ${NL.dinero(datos.cuota_mensual)} · ${NL.tasa(datos.tasa_mensual)}` : "Solicitud rechazada");
-      await Promise.all([cargarCola(), cargarMetricas(), abrir(id)]);
+        metodo: "POST", cuerpo: { analista_id: yo(), decision, comentario: $("comentario").value.trim() || null } });
+      const hecho = ["APROBADA", "DESEMBOLSADA", "DESEMBOLSO_FALLIDO"].includes(datos.estado)
+        ? `Aprobaste el crédito de ${nombre}: cuota de ${NL.dinero(datos.cuota_mensual)} a ${NL.tasa(datos.tasa_mensual)}.`
+        : `Rechazaste la solicitud de ${nombre}.`;
+      historiales.delete(id);
+      await Promise.all([cargarCola(), cargarMetricas()]);
+      const siguiente = siguientePendiente(id);
+      if (siguiente) {
+        NL.toast(`${hecho} Abrimos la siguiente: ${siguiente.nombre_completo || "documento no identificado"}.`, 6000);
+        abrir(siguiente.solicitud_id);
+      } else {
+        NL.toast(`${hecho} No quedan pendientes en esta vista.`, 6000);
+        abrir(id);
+      }
     } catch (err) {
-      NL.toast(err.message, 5000);
-      botones.forEach((b) => { b.disabled = false; });
+      errorDecision(err.message);
+      boton.disabled = false;
+      $("btn-cancelar").disabled = false;
+      boton.removeAttribute("aria-busy");
     }
   }
 
-  async function reasignar(id) {
+  async function reasignar(id, destino, boton) {
+    boton.disabled = true;
+    boton.setAttribute("aria-busy", "true");
     try {
-      await NL.api(`/v1/revisiones/${encodeURIComponent(id)}/asignar`, { metodo: "POST", cuerpo: { analista_id: $("reasignar").value } });
-      NL.toast(`Reasignada a ${$("reasignar").value}`);
-      await Promise.all([cargarCola(), cargarMetricas(), abrir(id)]);
-    } catch (err) { NL.toast(err.message, 5000); }
+      await NL.api(`/v1/revisiones/${encodeURIComponent(id)}/asignar`, { metodo: "POST", cuerpo: { analista_id: destino } });
+      NL.toast(destino === yo() ? "Tomaste esta revisión." : `Revisión reasignada a ${destino}.`);
+      historiales.delete(id);
+      await Promise.all([cargarCola(), cargarMetricas(), abrir(id, { enfocar: false, silencioso: true })]);
+      $("t-detalle").focus({ preventScroll: true });
+    } catch (err) {
+      errorDecision(err.message);
+      boton.disabled = false;
+      boton.removeAttribute("aria-busy");
+    }
   }
 
+  // ================================================================ historial legible (event store)
+  function textoEvento(ev) {
+    const d = ev.datos || {};
+    const motivos = (d.motivos || []).map(NL.motivo).join(", ");
+    const comentario = d.comentario ? `<small>Comentario: <q>${e(d.comentario)}</q></small>` : "";
+    switch (ev.tipo) {
+      case "SolicitudRecibida": return ["", `Solicitud recibida: ${e(NL.dinero(d.monto_usd))} a ${e(NL.meses(d.plazo_meses))}<small>Desembolso por ${e(canal(d.canal_desembolso))}${d.comercio_id ? `, venta en el comercio ${e(d.comercio_id)}` : ""}</small>`];
+      case "DocumentoProcesado": return d.legible === false ? ["alerta", "El documento no se pudo leer"] : ["", `Documento leído: ${e(d.nombre_completo || d.documento_numero || "")}`];
+      case "VerificacionFraudeRegistrada": {
+        const [t] = FRAUDE[d.resultado] || [d.resultado];
+        return [d.resultado === "LIMPIO" ? "" : d.resultado === "FRAUDE" ? "mal" : "alerta", `Antifraude: ${e(t)} (riesgo ${e(pct(d.puntaje_riesgo))})${(d.reglas_activadas || []).length ? `<small>${e(d.reglas_activadas.map((x) => REGLAS[x] || x).join(", "))}</small>` : ""}`];
+      }
+      case "EvaluacionRegistrada": return ["", `Evaluación de riesgo: puntaje ${e(d.puntaje)}, banda ${e(d.banda)}<small>Probabilidad de incumplimiento ${e(pct(d.probabilidad_incumplimiento, 2))}${d.datos_degradados ? ", con datos degradados" : ""}</small>`];
+      case "SolicitudEscaladaARevision": return ["alerta", `Enviada a revisión manual${motivos ? `: ${e(motivos)}` : ""}`];
+      case "RevisionAsignada": return ["", `Asignada a ${e(d.analista_id)}${d.automatica ? " (reparto automático)" : ""}`];
+      case "SolicitudAprobada": return ["ok", `${d.tipo === "AUTOMATICA" ? "Aprobada automáticamente" : `Aprobada por ${e(d.analista_id || "un analista")}`}<small>Cuota de ${e(NL.dinero(d.cuota_mensual))} a ${e(NL.tasa(d.tasa_mensual))}</small>${comentario}`];
+      case "SolicitudRechazada": return ["mal", `${d.tipo === "AUTOMATICA" ? "Rechazada automáticamente" : `Rechazada por ${e(d.analista_id || "un analista")}`}${motivos && d.tipo === "AUTOMATICA" ? `<small>${e(motivos)}</small>` : ""}${comentario}`];
+      case "DesembolsoConfirmado": return ["ok", `Dinero enviado por ${e(CANALES[d.canal] || d.canal || "")} (${e(PROVEEDORES[d.proveedor] || d.proveedor || "")})<small>Referencia ${e(d.referencia_externa || "—")}${d.uso_canal_respaldo ? ", por el canal de respaldo" : ""}</small>`];
+      case "DesembolsoNoRealizado": return ["mal", `No se pudo enviar el dinero${d.motivo || d.error ? `<small>${e(d.motivo || d.error)}</small>` : ""}`];
+      default: return ["", e(ev.tipo)];
+    }
+  }
+
+  async function cargarHistorial(id) {
+    const caja = $("historial");
+    if (!caja) return;
+    let eventos = historiales.get(id);
+    if (!eventos) {
+      try { eventos = (await NL.api(`/v1/solicitudes/${encodeURIComponent(id)}/eventos`)).datos; historiales.set(id, eventos); } catch (err) {
+        if (seleccion === id && $("historial")) $("historial").innerHTML = `<p class="aviso aviso-error">No pudimos cargar el historial. ${e(err.message)}</p>`;
+        return;
+      }
+    }
+    if (seleccion !== id || !$("historial")) return;
+    $("historial").innerHTML = `<ol class="historial">${eventos.map((ev) => {
+      const [clase, texto] = textoEvento(ev);
+      return `<li class="${clase}"><time datetime="${e(ev.ocurrido_en)}">${e(NL.hora(ev.ocurrido_en))}</time><span>${texto}</span></li>`;
+    }).join("")}</ol>
+    <p class="nota"><a href="/v1/solicitudes/${encodeURIComponent(id)}/eventos" target="_blank" rel="noopener">Ver la traza técnica con hashes<span class="sr"> (se abre en otra pestaña)</span></a></p>`;
+  }
+
+  // ================================================================ visor del documento
+  $("cerrar-visor").addEventListener("click", () => $("visor").close());
+  $("visor").addEventListener("click", (ev) => { if (ev.target === $("visor")) $("visor").close(); });   // clic fuera de la imagen
+
+  // ================================================================ arranque y refresco
   const refrescar = () => { cargarCola(); cargarMetricas(); };
-  refrescar();
+  (async () => {
+    cargarMetricas();
+    await cargarCola();
+    const pedida = new URL(location.href).searchParams.get("revision");
+    if (pedida) abrir(pedida, { enfocar: false });
+    else if (!angosta.matches) {
+      const primera = siguientePendiente(null);   // en escritorio se abre la más prioritaria: un clic menos
+      if (primera) abrir(primera.solicitud_id, { enfocar: false });
+      else pintarVacio();
+    }
+  })();
+  function pintarVacio() {
+    if (!cargada || seleccion) return;
+    $("detalle").querySelector("span").textContent = "La cola está al día. Cuando llegue una solicitud la verás a la izquierda.";
+  }
   setInterval(refrescar, 5000);
 })();
 </script>
