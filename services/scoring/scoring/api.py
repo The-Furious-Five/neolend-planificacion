@@ -4,13 +4,31 @@ import re
 from fastapi import APIRouter, Body, Query, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 
-from neolend_common.contratos import ContratoInvalido
+from neolend_common.contratos import ContratoInvalido, cargar_json
 
 from .registro_modelos import COLORES, ErrorSesgo, ErrorSmokeTest, RanuraVacia
 
 RE_VERSION = re.compile(r"^v\d+$")
 
 router = APIRouter()
+
+
+def _ejemplos_evaluacion() -> dict:
+    """Ejemplos para Swagger (Try it out), uno por persona de contracts/datos-prueba (ANA primero).
+    solicitud_id = 'SOL-' + documento con ceros a la izquierda: 12 dígitos, que también son hexadecimales válidos."""
+    ejemplos = {}
+    for doc, p in cargar_json("datos-prueba/resultados_esperados.json")["personas"].items():
+        demo, v1 = p["solicitud_demo"], p["scoring_v1"]
+        ejemplos[p["alias"]] = {
+            "summary": f"{p['alias']} ({doc}): v1 {v1['puntaje']} {v1['banda']}" + (", datos degradados" if v1["datos_degradados"] else ""),
+            "value": {"solicitud_id": f"SOL-{int(doc):012d}", "documento_numero": doc,
+                      "monto_usd": demo["monto_usd"], "plazo_meses": demo["plazo_meses"]},
+        }
+    return ejemplos
+
+
+# Esquema que muestra Swagger: el del contrato (sin $schema/$id). La validación real sigue en servicio.evaluar.
+_ESQUEMA_SOLICITUD = {k: v for k, v in cargar_json("apis/schemas/scoring.evaluacion.solicitud.json").items() if not k.startswith("$")}
 
 
 def error(status: int, codigo: str, mensaje: str) -> JSONResponse:
@@ -21,8 +39,17 @@ def _svc(request: Request):
     return request.app.state.servicio
 
 
-@router.post("/v1/evaluaciones")
-async def crear_evaluacion(request: Request, cuerpo: dict = Body(...)):
+@router.post("/v1/evaluaciones", summary="Evaluar una solicitud (score explicable y firmado)",
+             openapi_extra={"requestBody": {"content": {"application/json": {"schema": _ESQUEMA_SOLICITUD}}}})
+async def crear_evaluacion(request: Request, cuerpo: dict = Body(..., openapi_examples=_ejemplos_evaluacion())):
+    """Cuerpo (contracts/apis/schemas/scoring.evaluacion.solicitud.json), los 4 campos obligatorios y sin campos extra:
+
+    - `solicitud_id`: `SOL-` + 12 caracteres hexadecimales en minúscula (p. ej. `SOL-000010000001`)
+    - `documento_numero`: texto de 6 a 12 dígitos
+    - `monto_usd`: número de 50 a 5000
+    - `plazo_meses`: entero de 1 a 24
+
+    En **Examples** elige una persona de prueba. Si el cuerpo no cumple el contrato: 422 `SOLICITUD_INVALIDA`."""
     try:
         return await _svc(request).evaluar(cuerpo)
     except ContratoInvalido as e:
