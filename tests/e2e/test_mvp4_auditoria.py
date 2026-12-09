@@ -33,9 +33,26 @@ def _refirmar_scoring(datos: dict) -> None:
     datos["firma"] = firmador.firmar(sin_firma(datos))
 
 
-def _preparar_eventos(correlacion: str) -> list[dict]:
+def _evaluacion_real(http, correlacion: str) -> dict | None:
+    """Pide al scoring real una evaluación firmada; None si no está levantado.
+
+    Con el scoring levantado, la auditoría valida contra la clave pública real del servicio, así que
+    el `ScoreCalculado` sintético firmado con `contracts/firma` solo sirve cuando scoring no responde.
+    """
+    try:
+        r = http.post(f"{U['scoring']}/v1/evaluaciones", json={
+            "solicitud_id": correlacion, "documento_numero": "10000001",
+            "monto_usd": 300, "plazo_meses": 6}, timeout=45)
+        return r.json() if r.status_code == 200 else None
+    except Exception:  # conexión rechazada: scoring no está levantado
+        return None
+
+
+def _preparar_eventos(correlacion: str, omitir_score: bool = False) -> list[dict]:
     eventos = []
     for tipo in TIPOS:
+        if tipo == "ScoreCalculado" and omitir_score:
+            continue  # lo publica el scoring real, ya firmado con su clave
         evento = deepcopy(ejemplo(tipo))
         evento["evento_id"] = str(uuid.uuid4())
         evento["correlacion_id"] = correlacion
@@ -69,7 +86,8 @@ def _esperar_traza(http, correlacion: str) -> dict:
 
 def test_mvp4_auditoria_independiente_de_punta_a_punta(http):
     correlacion = _nueva_correlacion()
-    _publicar(http, _preparar_eventos(correlacion))
+    evaluacion = _evaluacion_real(http, correlacion)
+    _publicar(http, _preparar_eventos(correlacion, omitir_score=evaluacion is not None))
     traza = _esperar_traza(http, correlacion)
 
     # Contrato y contenido de la traza.

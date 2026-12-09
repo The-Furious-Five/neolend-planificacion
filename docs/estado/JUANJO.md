@@ -9,7 +9,7 @@
 - [x] T4 **(OBLIGATORIA)** — reporte de superintendencia JSON/CSV firmado, envío al regulador y reporte de sesgo
 - [x] T5 — `/consola-regulador` + `tools/demo_manipulacion.py` (captura E-4.3 generada)
 - [x] T6 **(OBLIGATORIA, sesión B)** — `docs/entregable/caratula.md`, `EVIDENCIAS.md`, `PLANTILLA_DOCUMENTO.md` y documento final; pruebas de todos los servicios disponibles en verde
-- [x] T7 **(OBLIGATORIA)** — `tools/load_test.py` y `tools/split_repos.sh` listos (la corrida real del load test depende del MVP 1)
+- [x] T7 **(OBLIGATORIA)** — `tools/load_test.py` ejecutado con el sistema completo (n=50: p95 76,31 s, SLA de 60 s no cumplido, evidencia E-5.1 honesta) y `tools/split_repos.sh` listo
 - [x] T8 **(OBLIGATORIA)** — documento final ensamblado en `docs/entregable/Documento_NeoLend.md`; exportación a PDF y subida al LMS son acciones humanas (H6/H9)
 
 ## Nivel avanzado
@@ -38,7 +38,8 @@
   - `E-4.3_manipulacion_detectada.png` — consola con `Cadena inválida · primer error en #21`
   - `E-4.4_reporte_firmado.png` y `E-4.4b_acuse_superintendencia.png` — reporte con firma Ed25519 y acuse `SUP-ACK-A7F7FEB3`
   - `E-4.5_reporte_sesgo.png` — reporte de sesgo (regla 4/5 + z)
-  - `E-5.2_pruebas.png` — salida real de `tools/test_all.py` + E2E del MVP 4
+  - `E-5.1_carga.png` — `tools/load_test.py --n 50` (p95 76,31 s; SLA de 60 s **no cumplido**, 38/50 rechazos 409)
+  - `E-5.2_pruebas.png` — componentes en verde + E2E de aceptación/MVP 4 (22/24)
   - `E-5.3_ci.png` — workflow `CI NeoLend` en verde
   - `E-6.1_region_b.png` — los 5 eventos de la región A visibles en la auditoría de la región B (`:9008`)
 - Los SVG de `tools/generar_capturas.py` se conservan como respaldo generado automáticamente.

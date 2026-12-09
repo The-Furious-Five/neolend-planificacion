@@ -22,17 +22,18 @@ sin downtime y un **libro mayor de auditoría inmutable** para la Superintendenc
 | MVP | Incisos | Peso | Estado en este entregable | Evidencias |
 |---|---|---|---|---|
 | MVP 1 | I. Solicitud, II. Scoring, III. Aprobación automática | 60 % | **E2E en verde (8/8)**: `solicitudes` 192 pruebas, `scoring` 169, `fraude` 47; faltan las capturas E-1.x | E-1.1 … E-1.8 |
-| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **E2E en verde (4/4)**: `desembolsos` 50 y `cobranza` 52 pruebas; faltan las capturas E-2.x | E-2.1 … E-2.6 |
+| MVP 2 | IV. Desembolso multicanal, V. Cobranza | 10 % | **E2E 2/4**: `desembolsos` 50 y `cobranza` 52 pruebas; el desembolso se crea pero no aparece en cobranza (bug de integración de P3); faltan las capturas E-2.x | E-2.1 … E-2.6 |
 | MVP 3 | VI. Inversionistas, VII. Fraude, VIII. Educación | 10 % | **E2E en verde (5/5)**: `fraude` 47, `inversionistas` 35 y `educacion` 63 pruebas; faltan las capturas E-3.x | E-3.1 … E-3.6 |
-| MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado** (E2E 5/5 + consola; 30 pruebas; capturas PNG). La E2E propia `test_mvp4_auditoria::punta` falla por una prueba desactualizada (bug P0 abierto, 20:09) | E-4.1 … E-4.5 |
-| Transversal | Carga, E2E y CI | — | **E2E 23/24** (20:15); falta el load test (E-5.1) | E-5.1 … E-5.3 |
+| MVP 4 | Trazabilidad auditada con firma digital | 20 % | **Logrado** (E2E 7/7: 5 de aceptación + 2 propias; 30 pruebas; capturas PNG). El bug P0 de la E2E propia (clave de scoring real) quedó corregido | E-4.1 … E-4.5 |
+| Transversal | Carga, E2E y CI | — | **E2E 22/24** (20:37); load test medido: p95 76,31 s (NO cumple 60 s; 38/50 rechazos 409) | E-5.1 … E-5.3 |
 
-**Declaración honesta (H8), corte 20:15 (verificado con `python tools/test_all.py --e2e`):** todos los
-servicios están en `main` y sus pruebas pasan. De las 24 pruebas E2E pasan 23: las 22 de aceptación de
-los 4 MVP y la consola del regulador. La que falla es la E2E propia de auditoría, porque firma con la clave
-de prueba y el scoring real ya publica su propia clave (bug P0 reportado a P5 a las 20:09; el servicio se
-comporta bien). Un MVP se declara **logrado** solo con E2E en verde **y** capturas: hoy el MVP 4 cumple
-ambas; los MVPs 1–3 tienen sus E2E en verde y les faltan las capturas E-1.x, E-2.x y E-3.x.
+**Declaración honesta (H8), corte 20:37 (verificado con `python tools/test_all.py --e2e`):** todos los
+servicios están en `main` y sus pruebas de componente pasan. De las 24 pruebas E2E pasan 22: el MVP 1
+(8/8), el MVP 3 (5/5), el MVP 4 (7/7, incluidas las 2 propias de auditoría) y 2 del MVP 2. Fallan 2 del
+MVP 2 porque el crédito desembolsado no aparece en cobranza (bug de integración de P3). El bug P0 de la
+E2E propia de auditoría (firmaba con la semilla de prueba en vez de usar una evaluación del scoring real)
+quedó **corregido**. Un MVP se declara **logrado** solo con E2E en verde **y** capturas: hoy el MVP 4
+cumple ambas; a los MVPs 1–3 les faltan las capturas E-1.x, E-2.x y E-3.x.
 
 ## 2. Contexto y requisitos
 
@@ -344,8 +345,8 @@ dueños cuando sus servicios estén implementados (H7). El listado completo est�
 | MVP 1 | 8/8 en verde | E-1.x pendientes | **E2E logrado; faltan capturas** |
 | MVP 2 | 4/4 en verde | E-2.x pendientes | **E2E logrado; faltan capturas** |
 | MVP 3 | 5/5 en verde | E-3.x pendientes | **E2E logrado; faltan capturas** |
-| MVP 4 | 5/5 + consola en verde; `test_mvp4_auditoria::punta` falla (prueba desactualizada, bug P0) | E-4.1 … E-4.5 PNG listas | **Logrado** |
-| Transversal | 23/24 E2E (20:15) | E-5.2 y E-5.3 listas; E-5.1 pendiente | **Parcial** (falta load test) |
+| MVP 4 | 7/7 en verde (5 de aceptación + 2 propias); bug P0 corregido | E-4.1 … E-4.5 PNG listas | **Logrado** |
+| Transversal | 22/24 E2E (20:37) | E-5.1, E-5.2 y E-5.3 listas | **Parcial** (load test: p95 76,31 s, no cumple 60 s) |
 
 Justificación: no se declara logrado ningún MVP sin prueba E2E en verde y captura. El MVP 4 es
 el único que cumple ambas condiciones al cierre de este documento; los MVPs 2 y 3 tienen sus

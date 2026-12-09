@@ -1,13 +1,14 @@
-% Generado por tools/generar_informe.py el 2026-12-08 20:14 (no editar a mano)
-\newcommand{\fechaestado}{08/12/2026 20:14}
+% Generado por tools/generar_informe.py el 2026-12-08 20:46 (no editar a mano)
+\newcommand{\fechaestado}{08/12/2026 20:46}
 \newcommand{\resumenavance}{\begin{center}\begin{tabular}{lrp{8.2cm}}\toprule Integrante & Commits & Tareas mencionadas en los commits \\\midrule
-Jhon (P1) & 0 & \raggedright --- \tabularnewline
-Nicole (P2) & 14 & \raggedright T1, T2, T3, T4, T5, T6, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
+Jhon (P1) & 17 & \raggedright T1, T2, T3, T4, T5, T6, T7, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
+Nicole (P2) & 15 & \raggedright T1, T2, T3, T4, T5, T6, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
 Alvaro (P3) & 3 & \raggedright T1, T2, T3, T4, T5, T6, T7, T8, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
 Franco (P4) & 1 & \raggedright T1, T2, T3, T4, T5, T6, T7, A1, A2, A3, A4, A5, A6, A7 \tabularnewline
-Juanjo (P5) & 5 & \raggedright A7 \tabularnewline
+Juanjo (P5) & 6 & \raggedright A7 \tabularnewline
 Planificación & 7 & \raggedright --- \tabularnewline
-Coded7Chaos & 3 & \raggedright --- \tabularnewline
+Coded7Chaos & 4 & \raggedright --- \tabularnewline
+SkyWing & 1 & \raggedright --- \tabularnewline
 \bottomrule\end{tabular}\end{center}}
 \newcommand{\dailys}{
 \paragraph{Preparación (hasta las 19:15)}
@@ -20,23 +21,35 @@ Planificación & 19:14 & v1.4: pruebas E2E de aceptaciÃ³n por MVP (22), CI de 
 \bottomrule\end{longtable}
 \paragraph{Sprint 1 (19:15--19:50)}
 \begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
+Jhon (P1) & 19:21 & T1: dominio del agregado Solicitud, politica POL-2026-12 y tasa\_para con pruebas unitarias \newline\scriptsize\texttt{cccf086} \\
+Jhon (P1) & 19:24 & T2: event store append-only con cadena de hashes, outbox transaccional y snapshots (A1) con pruebas \newline\scriptsize\texttt{d49356f} \\
 Alvaro (P3) & 19:25 & T1-T3 + A1-A3: desembolsos (canal/respaldo, consumidor CreditoAprobado, retiros, banco asÃncrono, lÃmites diarios, outbox) \newline\scriptsize\texttt{282afef} \\
 Planificación & 19:26 & v1.5: documentaciÃ³n de arquitectura (C4, pipeline de scoring, Event Sourcing, circuit breaker, activo-activo, secuencias), 14 ADRs y guÃa de evidencias \newline\scriptsize\texttt{0c8c343} \\
 Alvaro (P3) & 19:26 & T4-T8 + A3-A7: cobranza (cronograma, pagos, evaluar-cartera, acuerdos/reestructura, burÃ³, outbox, champion/challenger, moratorio, promesas, castigo) \newline\scriptsize\texttt{003dd8a} \\
+Jhon (P1) & 19:32 & T3: adaptadores fake/http, saga del pipeline y API de solicitudes con publicacion de eventos \newline\scriptsize\texttt{ae615ed} \\
+Jhon (P1) & 19:33 & T5: reconstruccion de proyecciones, verificacion de la cadena, historial del agregado y consumidor idempotente \newline\scriptsize\texttt{540cd53} \\
+Jhon (P1) & 19:33 & T4: revision manual con evidencia SHAP y decision del analista; A6 gestion de analistas con pruebas \newline\scriptsize\texttt{3be6cdd} \\
 Juanjo (P5) & 19:35 & MVP4: auditoria firmada, E2E propio, evidencias y documento final \newline\scriptsize\texttt{7b345e3} \\
 Franco (P4) & 19:37 & T1-T7 + A1-A7: fraude (biometrÃa cifrada, redes, Ãndice, explicaciÃ³n) y portal de inversionistas en tiempo real \newline\scriptsize\texttt{55e04a8} \\
 Juanjo (P5) & 19:37 & Documento final: refleja estado real de los MVPs y enlaza docs/arquitectura \newline\scriptsize\texttt{7f22a91} \\
 Planificación & 19:40 & v1.6: informe LaTeX con la estructura del informe anterior (carÃ¡tula UCB, fases, 13 diagramas TikZ, dailys desde git, tareas, pruebas y capturas automÃ¡ticas) \newline\scriptsize\texttt{6fa4ce6} \\
+Jhon (P1) & 19:41 & T7 y A2-A5, A7: modo asincrono, outbox, metricas, idempotencia, SSE, saga reanudable, comercios y trazabilidad \newline\scriptsize\texttt{55ab33e} \\
+Jhon (P1) & 19:41 & T6: app movil con cronometro, consola del analista con barras SHAP y caja del comercio \newline\scriptsize\texttt{5c7118f} \\
 Juanjo (P5) & 19:41 & A7: demo activo-activo sin MVP 1 (--eventos-demo) validada en dos regiones \newline\scriptsize\texttt{fbe8924} \\
 Coded7Chaos & 19:43 & Documento\_NeoLend: estado real a las 19:42 (P3, P4 y P5 completos; faltan P1 y P2) \newline\scriptsize\texttt{5545002} \\
+Jhon (P1) & 19:47 & Consistencia lectura/bus: se proyecta despues de publicar el outbox, proyeccion monotona y puesta al dia al arrancar \newline\scriptsize\texttt{3e31f2d} \\
 Alvaro (P3) & 19:48 & pruebas manuales: campos pagada/dias\_mora, 200 en POST, formato de montos, tono de mora y sin rutas en reporte burÃ³ \newline\scriptsize\texttt{e69ec20} \\
 \bottomrule\end{longtable}
 \paragraph{Sprint 2 (19:50--20:25)}
 \begin{longtable}{p{2.6cm}p{1.0cm}p{10.6cm}}\toprule Integrante & Hora & Avance registrado (commit) \\\midrule\endhead
+Jhon (P1) & 19:50 & Registro del intercambio de paquetes: Franco desarrolla P1 y Jhon desarrolla P4 \newline\scriptsize\texttt{229dee7} \\
 Nicole (P2) & 19:52 & T1: pruebas del modelo de referencia contra resultados esperados + adaptadores fake de las 4 fuentes \newline\scriptsize\texttt{097a188} \\
+Jhon (P1) & 19:52 & T6: icono de la pagina y formato sin '-0' en las barras SHAP \newline\scriptsize\texttt{0616b21} \\
 Coded7Chaos & 19:53 & Iniciaciada la preparacion, iniciadas las tareas, esperando su conclusion \newline\scriptsize\texttt{8de301b} \\
+Jhon (P1) & 19:54 & Estado: CP2 adelantado, resultado E2E integrado y pre-verificacion de la seccion 8 \newline\scriptsize\texttt{9e78e41} \\
 Nicole (P2) & 19:54 & T2: circuit breaker, rate limiter, cachÃ© 24h/30d con single-flight y cliente SOAP del burÃ³ \newline\scriptsize\texttt{23135a9} \\
 Nicole (P2) & 19:55 & T6: servicio educacion completo (catÃ¡logo, lecciones, quiz, puntos, niveles, insignias, ranking, /academia, CursoCompletado) \newline\scriptsize\texttt{a77ffba} \\
+Jhon (P1) & 19:56 & Integracion: merge de main en feature/franco-p1 \newline\scriptsize\texttt{bcce063} \\
 Nicole (P2) & 19:56 & T3: POST /v1/evaluaciones con fuentes en paralelo, firma Ed25519, persistencia y ScoreCalculado + claves pÃºblicas y dependencias \newline\scriptsize\texttt{d123823} \\
 Coded7Chaos & 19:56 & Documento\_NeoLend: estado real 19:56 (educacion completo; scoring en curso; falta solicitudes) \newline\scriptsize\texttt{791dbe8} \\
 Nicole (P2) & 19:57 & T4: blue/green del modelo con smoke test, activaciÃ³n atÃ³mica, rollback y ModeloActivado \newline\scriptsize\texttt{4ccb85b} \\
@@ -49,7 +62,16 @@ Nicole (P2) & 20:02 & A3: control de sesgo (impacto dispar por gÃ©nero y zona)
 Nicole (P2) & 20:04 & A4: monitoreo de deriva con PSI de la distribuciÃ³n de puntajes \newline\scriptsize\texttt{edb14c9} \\
 Nicole (P2) & 20:04 & A5: refresh-ahead de la cachÃ© del burÃ³ \newline\scriptsize\texttt{535f597} \\
 Nicole (P2) & 20:05 & A6: mÃ©tricas tipo Prometheus en GET /metrics \newline\scriptsize\texttt{7ea5d5a} \\
+Jhon (P1) & 20:07 & Estado: E2E con la rama actualizada a main (17/24; las 7 restantes dependen de la API de scoring) \newline\scriptsize\texttt{2c5825c} \\
+Jhon (P1) & 20:07 & Integracion: merge de main en feature/franco-p1 (API de scoring) \newline\scriptsize\texttt{274e7c2} \\
 Nicole (P2) & 20:09 & T6/A7 revisiÃ³n: validaciÃ³n de fechas y respuestas, errores 404/405 con formato estÃ¡ndar, reto en /progreso \newline\scriptsize\texttt{a698398} \\
+Jhon (P1) & 20:09 & Estado: E2E 23/24 con todo real tras integrar main; bug de la E2E de auditoria reportado a P5 \newline\scriptsize\texttt{6d5a871} \\
 Juanjo (P5) & 20:10 & Estado final: scoring/fraude/inversionistas/educacion ya en verde; informe y capturas actualizados \newline\scriptsize\texttt{efdb36b} \\
+Jhon (P1) & 20:10 & Integracion: merge de main en feature/franco-p1 (educacion y estado de P5) \newline\scriptsize\texttt{5199369} \\
+Jhon (P1) & 20:11 & Estado: E2E 23/24 tras integrar main efdb36b \newline\scriptsize\texttt{181b5a8} \\
+SkyWing & 20:13 & Merge pull request \#1 from The-Furious-Five/feature/franco-p1 \newline\scriptsize\texttt{0beac94} \\
+Nicole (P2) & 20:13 & RevisiÃ³n final de scoring: lock SQLite compartido, publicar nunca tumba la evaluaciÃ³n y registro de traspaso \newline\scriptsize\texttt{b83152d} \\
+Coded7Chaos & 20:15 & Documento\_NeoLend y datos.tex: estado verificado 20:15 (E2E 23/24; MVP 1-3 sin capturas) \newline\scriptsize\texttt{fe1f088} \\
+Juanjo (P5) & 20:15 & Informe final con conteos reales (scoring 168, educacion 63) y CI \#29 \newline\scriptsize\texttt{84eb8ef} \\
 \bottomrule\end{longtable}
 }

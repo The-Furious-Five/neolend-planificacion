@@ -1,0 +1,365 @@
+{
+  "fecha": "2026-12-09T00:45:34.340798+00:00",
+  "url": "http://localhost:8001",
+  "n": 50,
+  "concurrencia": 10,
+  "exitos": 12,
+  "fallos": 38,
+  "p50_s": 73.848,
+  "p95_s": 76.314,
+  "media_s": 61.08,
+  "max_s": 76.317,
+  "bajo_60_s": 5,
+  "porcentaje_bajo_60_s": 41.67,
+  "sla_60_s": false,
+  "resultados": [
+    {
+      "alias": "DIEGO",
+      "ok": true,
+      "solicitud_id": "SOL-5e481833658e",
+      "estado": "RECHAZADA",
+      "motivos": [
+        "FRAUDE_IDENTIDAD"
+      ],
+      "segundos": 37.813
+    },
+    {
+      "alias": "CARLA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-197de709a6ca). Espera su resultado.\"}}",
+      "segundos": 2.0807812213897705
+    },
+    {
+      "alias": "BRUNO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-ac10b1198309). Espera su resultado.\"}}",
+      "segundos": 0.06184792518615723
+    },
+    {
+      "alias": "FABIO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-a297e530c827). Espera su resultado.\"}}",
+      "segundos": 0.0946512222290039
+    },
+    {
+      "alias": "GABRIELA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-63750f783b17). Espera su resultado.\"}}",
+      "segundos": 0.07781267166137695
+    },
+    {
+      "alias": "HUGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-b6d42f18d3f4). Espera su resultado.\"}}",
+      "segundos": 0.04246187210083008
+    },
+    {
+      "alias": "FABIO",
+      "ok": true,
+      "solicitud_id": "SOL-a297e530c827",
+      "estado": "EN_REVISION",
+      "motivos": [
+        "ZONA_GRIS"
+      ],
+      "segundos": 41.073
+    },
+    {
+      "alias": "ANA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-73e1e2a33e52). Espera su resultado.\"}}",
+      "segundos": 0.07471394538879395
+    },
+    {
+      "alias": "ELENA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-91d8d40bd215). Espera su resultado.\"}}",
+      "segundos": 0.07627177238464355
+    },
+    {
+      "alias": "CARLA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-197de709a6ca). Espera su resultado.\"}}",
+      "segundos": 0.06350398063659668
+    },
+    {
+      "alias": "BRUNO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-ac10b1198309). Espera su resultado.\"}}",
+      "segundos": 0.07828664779663086
+    },
+    {
+      "alias": "ANA",
+      "ok": true,
+      "solicitud_id": "SOL-4137544a7479",
+      "estado": "APROBADA",
+      "motivos": [
+        "APROBACION_AUTOMATICA"
+      ],
+      "segundos": 51.604
+    },
+    {
+      "alias": "GABRIELA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-63750f783b17). Espera su resultado.\"}}",
+      "segundos": 2.113039493560791
+    },
+    {
+      "alias": "HUGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-b6d42f18d3f4). Espera su resultado.\"}}",
+      "segundos": 0.07504701614379883
+    },
+    {
+      "alias": "DIEGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-5e7db6182520). Espera su resultado.\"}}",
+      "segundos": 0.048046112060546875
+    },
+    {
+      "alias": "ANA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-73e1e2a33e52). Espera su resultado.\"}}",
+      "segundos": 0.05985689163208008
+    },
+    {
+      "alias": "ELENA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-91d8d40bd215). Espera su resultado.\"}}",
+      "segundos": 0.047765254974365234
+    },
+    {
+      "alias": "CARLA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-197de709a6ca). Espera su resultado.\"}}",
+      "segundos": 0.09122705459594727
+    },
+    {
+      "alias": "BRUNO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-ac10b1198309). Espera su resultado.\"}}",
+      "segundos": 0.0926971435546875
+    },
+    {
+      "alias": "FABIO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-7cbfa5e5fed7). Espera su resultado.\"}}",
+      "segundos": 0.04721426963806152
+    },
+    {
+      "alias": "GABRIELA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-63750f783b17). Espera su resultado.\"}}",
+      "segundos": 0.06195354461669922
+    },
+    {
+      "alias": "HUGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-b6d42f18d3f4). Espera su resultado.\"}}",
+      "segundos": 0.032010793685913086
+    },
+    {
+      "alias": "DIEGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-5e7db6182520). Espera su resultado.\"}}",
+      "segundos": 0.0458521842956543
+    },
+    {
+      "alias": "ANA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-73e1e2a33e52). Espera su resultado.\"}}",
+      "segundos": 0.03032088279724121
+    },
+    {
+      "alias": "ELENA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-91d8d40bd215). Espera su resultado.\"}}",
+      "segundos": 0.04641842842102051
+    },
+    {
+      "alias": "CARLA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-197de709a6ca). Espera su resultado.\"}}",
+      "segundos": 0.06291651725769043
+    },
+    {
+      "alias": "BRUNO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-ac10b1198309). Espera su resultado.\"}}",
+      "segundos": 0.07725858688354492
+    },
+    {
+      "alias": "FABIO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-7cbfa5e5fed7). Espera su resultado.\"}}",
+      "segundos": 0.0452880859375
+    },
+    {
+      "alias": "GABRIELA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-63750f783b17). Espera su resultado.\"}}",
+      "segundos": 0.047936201095581055
+    },
+    {
+      "alias": "HUGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-b6d42f18d3f4). Espera su resultado.\"}}",
+      "segundos": 0.04729199409484863
+    },
+    {
+      "alias": "DIEGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-5e7db6182520). Espera su resultado.\"}}",
+      "segundos": 0.06257843971252441
+    },
+    {
+      "alias": "ANA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-73e1e2a33e52). Espera su resultado.\"}}",
+      "segundos": 0.04620814323425293
+    },
+    {
+      "alias": "ELENA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-91d8d40bd215). Espera su resultado.\"}}",
+      "segundos": 0.07703423500061035
+    },
+    {
+      "alias": "CARLA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-197de709a6ca). Espera su resultado.\"}}",
+      "segundos": 0.09322977066040039
+    },
+    {
+      "alias": "BRUNO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-ac10b1198309). Espera su resultado.\"}}",
+      "segundos": 0.07681393623352051
+    },
+    {
+      "alias": "FABIO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-7cbfa5e5fed7). Espera su resultado.\"}}",
+      "segundos": 0.06336641311645508
+    },
+    {
+      "alias": "GABRIELA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-63750f783b17). Espera su resultado.\"}}",
+      "segundos": 0.09523749351501465
+    },
+    {
+      "alias": "HUGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-b6d42f18d3f4). Espera su resultado.\"}}",
+      "segundos": 0.06262421607971191
+    },
+    {
+      "alias": "DIEGO",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-5e7db6182520). Espera su resultado.\"}}",
+      "segundos": 0.04586386680603027
+    },
+    {
+      "alias": "ANA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-73e1e2a33e52). Espera su resultado.\"}}",
+      "segundos": 0.0937051773071289
+    },
+    {
+      "alias": "ELENA",
+      "ok": false,
+      "error": "HTTP 409: {\"error\":{\"codigo\":\"SOLICITUD_EN_CURSO\",\"mensaje\":\"Ya hay una solicitud en curso para este documento (SOL-91d8d40bd215). Espera su resultado.\"}}",
+      "segundos": 0.062245845794677734
+    },
+    {
+      "alias": "CARLA",
+      "ok": true,
+      "solicitud_id": "SOL-197de709a6ca",
+      "estado": "EN_REVISION",
+      "motivos": [
+        "MONTO_SUPERA_LIMITE_AUTOMATICO"
+      ],
+      "segundos": 73.805
+    },
+    {
+      "alias": "BRUNO",
+      "ok": true,
+      "solicitud_id": "SOL-ac10b1198309",
+      "estado": "RECHAZADA",
+      "motivos": [
+        "PUNTAJE_INSUFICIENTE"
+      ],
+      "segundos": 73.891
+    },
+    {
+      "alias": "ELENA",
+      "ok": true,
+      "solicitud_id": "SOL-91d8d40bd215",
+      "estado": "EN_REVISION",
+      "motivos": [
+        "DATOS_DEGRADADOS"
+      ],
+      "segundos": 76.23
+    },
+    {
+      "alias": "ELENA",
+      "ok": true,
+      "solicitud_id": "SOL-9aa943265c8a",
+      "estado": "APROBADA",
+      "motivos": [
+        "APROBACION_AUTOMATICA"
+      ],
+      "segundos": 76.266
+    },
+    {
+      "alias": "ANA",
+      "ok": true,
+      "solicitud_id": "SOL-73e1e2a33e52",
+      "estado": "DESEMBOLSADA",
+      "motivos": [
+        "APROBACION_AUTOMATICA"
+      ],
+      "segundos": 76.285
+    },
+    {
+      "alias": "HUGO",
+      "ok": true,
+      "solicitud_id": "SOL-b6d42f18d3f4",
+      "estado": "EN_REVISION",
+      "motivos": [
+        "FRAUDE_SOSPECHOSO"
+      ],
+      "segundos": 76.312
+    },
+    {
+      "alias": "GABRIELA",
+      "ok": true,
+      "solicitud_id": "SOL-63750f783b17",
+      "estado": "EN_REVISION",
+      "motivos": [
+        "DATOS_DEGRADADOS"
+      ],
+      "segundos": 76.317
+    },
+    {
+      "alias": "DIEGO",
+      "ok": true,
+      "solicitud_id": "SOL-5e7db6182520",
+      "estado": "RECHAZADA",
+      "motivos": [
+        "FRAUDE_IDENTIDAD"
+      ],
+      "segundos": 36.162
+    },
+    {
+      "alias": "FABIO",
+      "ok": true,
+      "solicitud_id": "SOL-7cbfa5e5fed7",
+      "estado": "EN_REVISION",
+      "motivos": [
+        "ZONA_GRIS"
+      ],
+      "segundos": 37.2
+    }
+  ]
+}

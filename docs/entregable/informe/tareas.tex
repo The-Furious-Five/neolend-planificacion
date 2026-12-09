@@ -2,20 +2,20 @@
 \newcommand{\tablatareas}{
 \paragraph{Jhon (P1)}
 \begin{longtable}{p{0.9cm}p{11.2cm}p{2.0cm}}\toprule ID & Tarea & Estado \\\midrule\endhead
-T1* & \texttt{dominio.py}: agregado \texttt{Solicitud} (\texttt{aplicar}, \texttt{reconstruir}, \texttt{TransicionInvalida}), \texttt{decidir()} con \texttt{POL-2026-12} y \texttt{tasa\_para()} & \textcolor{red}{pendiente} \\
-T2* & \texttt{db.py} + \texttt{event\_store.py}: tablas, triggers append-only, \texttt{agregar\_eventos(agregado\_id, version\_esperada, eventos)} con cadena de hashes, \texttt{cargar(agregado\_id)}, outbox & \textcolor{red}{pendiente} \\
-T3* & \texttt{adaptadores.py} (OCR, fraude y scoring en modo fake/http) + \texttt{saga.py} + \texttt{POST /v1/solicitudes} y \texttt{GET /v1/solicitudes/\{id\}} (modo síncrono) + publicación de eventos & \textcolor{red}{pendiente} \\
-T4* & Revisión manual: \texttt{GET /v1/revisiones}, \texttt{GET /v1/revisiones/\{id\}} (evidencia con SHAP), \texttt{POST .../decision} & \textcolor{red}{pendiente} \\
-T5 & \texttt{POST /v1/admin/proyecciones/reconstruir}, \texttt{GET /v1/eventos-store/verificar}, \texttt{GET /v1/solicitudes/\{id\}/eventos}, consumidor \texttt{/v1/eventos/entrantes} & \textcolor{red}{pendiente} \\
-T6* & \texttt{static/app.html} (app móvil con cronómetro) y \texttt{static/analista.html} (barras SHAP) & \textcolor{red}{pendiente} \\
-T7 & Modo asíncrono (202 + tarea en segundo plano), publicador del outbox, \texttt{GET /v1/metricas} & \textcolor{red}{pendiente} \\
-A1 & Snapshots del agregado cada 5 eventos (tabla \texttt{snapshots}); \texttt{cargar()} parte del último snapshot y aplica solo los eventos posteriores & \textcolor{red}{pendiente} \\
-A2 & Idempotencia de la API: cabecera \texttt{Idempotency-Key} en \texttt{POST /v1/solicitudes} (misma clave $\rightarrow$ misma respuesta, sin crear un agregado nuevo; tabla \texttt{idempotencia}) + anti-duplicado: mismo documento con una... & \textcolor{red}{pendiente} \\
-A3 & SSE \texttt{GET /v1/solicitudes/\{id\}/stream} (un evento por cambio de estado); la app usa \texttt{EventSource} en lugar de consultar cada segundo & \textcolor{red}{pendiente} \\
-A4 & Saga explícita como máquina de estados (\texttt{PASO\_FRAUDE $\rightarrow$ PASO\_SCORING $\rightarrow$ PASO\_DECISION}), guardada en la tabla \texttt{sagas} con \texttt{intentos} y \texttt{ultimo\_error}; \texttt{POST /v1/admin/sagas/reanudar} retoma las sagas... & \textcolor{red}{pendiente} \\
-A5 & Comercios afiliados (punto de venta): \texttt{POST /v1/comercios/\{comercio\_id\}/solicitudes} (el desembolso va a la cuenta del comercio: \texttt{canal\_desembolso = \{"tipo": "BANCO", "proveedor": "COMERCIO-\textless{}id\textgreater{}", "cuenta":...} & \textcolor{red}{pendiente} \\
-A6 & Gestión de analistas: asignación round-robin entre \texttt{ANALISTAS = ["ana.risk", "beto.risk", "caro.risk"]}, SLA de 4 h (\texttt{vence\_sla\_en}), prioridad = monto $\times$ (1 - puntaje/850); \texttt{GET /v1/revisiones/metricas}... & \textcolor{red}{pendiente} \\
-A7 & Trazabilidad técnica: cabecera \texttt{X-Correlacion-Id} (= solicitud\_id) propagada a fraude y scoring; logs en JSON por línea (\texttt{\{"ts", "nivel", "servicio", "correlacion\_id", "msg"\}}) & \textcolor{red}{pendiente} \\
+T1* & \texttt{dominio.py}: agregado \texttt{Solicitud} (\texttt{aplicar}, \texttt{reconstruir}, \texttt{TransicionInvalida}), \texttt{decidir()} con \texttt{POL-2026-12} y \texttt{tasa\_para()} & \textbf{hecha} \\
+T2* & \texttt{db.py} + \texttt{event\_store.py}: tablas, triggers append-only, \texttt{agregar\_eventos(agregado\_id, version\_esperada, eventos)} con cadena de hashes, \texttt{cargar(agregado\_id)}, outbox & \textbf{hecha} \\
+T3* & \texttt{adaptadores.py} (OCR, fraude y scoring en modo fake/http) + \texttt{saga.py} + \texttt{POST /v1/solicitudes} y \texttt{GET /v1/solicitudes/\{id\}} (modo síncrono) + publicación de eventos & \textbf{hecha} \\
+T4* & Revisión manual: \texttt{GET /v1/revisiones}, \texttt{GET /v1/revisiones/\{id\}} (evidencia con SHAP), \texttt{POST .../decision} & \textbf{hecha} \\
+T5 & \texttt{POST /v1/admin/proyecciones/reconstruir}, \texttt{GET /v1/eventos-store/verificar}, \texttt{GET /v1/solicitudes/\{id\}/eventos}, consumidor \texttt{/v1/eventos/entrantes} & \textbf{hecha} \\
+T6* & \texttt{static/app.html} (app móvil con cronómetro) y \texttt{static/analista.html} (barras SHAP) & \textbf{hecha} \\
+T7 & Modo asíncrono (202 + tarea en segundo plano), publicador del outbox, \texttt{GET /v1/metricas} & \textbf{hecha} \\
+A1 & Snapshots del agregado cada 5 eventos (tabla \texttt{snapshots}); \texttt{cargar()} parte del último snapshot y aplica solo los eventos posteriores & \textbf{hecha} \\
+A2 & Idempotencia de la API: cabecera \texttt{Idempotency-Key} en \texttt{POST /v1/solicitudes} (misma clave $\rightarrow$ misma respuesta, sin crear un agregado nuevo; tabla \texttt{idempotencia}) + anti-duplicado: mismo documento con una... & \textbf{hecha} \\
+A3 & SSE \texttt{GET /v1/solicitudes/\{id\}/stream} (un evento por cambio de estado); la app usa \texttt{EventSource} en lugar de consultar cada segundo & \textbf{hecha} \\
+A4 & Saga explícita como máquina de estados (\texttt{PASO\_FRAUDE $\rightarrow$ PASO\_SCORING $\rightarrow$ PASO\_DECISION}), guardada en la tabla \texttt{sagas} con \texttt{intentos} y \texttt{ultimo\_error}; \texttt{POST /v1/admin/sagas/reanudar} retoma las sagas... & \textbf{hecha} \\
+A5 & Comercios afiliados (punto de venta): \texttt{POST /v1/comercios/\{comercio\_id\}/solicitudes} (el desembolso va a la cuenta del comercio: \texttt{canal\_desembolso = \{"tipo": "BANCO", "proveedor": "COMERCIO-\textless{}id\textgreater{}", "cuenta":...} & \textbf{hecha} \\
+A6 & Gestión de analistas: asignación round-robin entre \texttt{ANALISTAS = ["ana.risk", "beto.risk", "caro.risk"]}, SLA de 4 h (\texttt{vence\_sla\_en}), prioridad = monto $\times$ (1 - puntaje/850); \texttt{GET /v1/revisiones/metricas}... & \textbf{hecha} \\
+A7 & Trazabilidad técnica: cabecera \texttt{X-Correlacion-Id} (= solicitud\_id) propagada a fraude y scoring; logs en JSON por línea (\texttt{\{"ts", "nivel", "servicio", "correlacion\_id", "msg"\}}) & \textbf{hecha} \\
 \bottomrule\end{longtable}
 {\footnotesize * tarea obligatoria. T: base; A: nivel avanzado.}
 \paragraph{Nicole (P2)}

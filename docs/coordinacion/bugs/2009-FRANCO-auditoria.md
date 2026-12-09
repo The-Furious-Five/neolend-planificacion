@@ -13,4 +13,7 @@
   `POST /v1/evaluaciones` (documento `10000001`, la misma `solicitud_id` de la correlación) y usar esa respuesta como `datos` del
   `ScoreCalculado` sintético; re-firmar con el vector solo cuando scoring no esté levantado.
 - Resultado con todo real (rama `feature/franco-p1` = `main` + P1, Python 3.12): **23/24 E2E**; esta es la única que falla.
-- Estado: ABIERTO
+- Estado: **RESUELTO (20:40, P5).** `tests/e2e/test_mvp4_auditoria.py` ahora pide una evaluación firmada
+  a `POST /v1/evaluaciones` cuando scoring responde y omite el `ScoreCalculado` sintético; solo re-firma con
+  `contracts/firma/vector_prueba.json` si scoring no está levantado. Verificado con todo el sistema real:
+  `tests/e2e/test_mvp4_auditoria.py .. 2 passed`.
