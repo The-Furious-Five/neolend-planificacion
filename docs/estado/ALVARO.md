@@ -51,5 +51,5 @@
 - Cobranza publica el outbox dentro del lock y cada publicación al bus tarda unos 2,5 s en esta máquina (`localhost` resuelve primero IPv6): una evaluación con muchos eventos tarda más de 20 s. Mitigación: usar `127.0.0.1` en las URLs.
 - Reestructuración: las cuotas nuevas siguen la numeración (6 → 7..15); un acuerdo previo queda sobre cuotas reemplazadas.
 - Buró: `estado` es el actual y `dias_mora_max` es del período (puede salir `EN_MORA` con 0 días).
-- Evidencias: E-2.1 y E-2.2 en `docs/entregable/capturas/` (sistema real, Claude en Chrome). E-2.3 a E-2.6 pendientes por tiempo (los flujos se verificaron a mano en las pruebas manuales 4–8).
+- Evidencias E-2.1 a E-2.6 en `docs/entregable/capturas/` (sistema real con `run_all`, capturadas con Claude en Chrome; cobranza reiniciada con el fix de 37e16af: evaluar-cartera ~0,6 s).
 - Cobranza: un `DesembolsoRealizado` cuya solicitud no existe (404) ahora responde 422 → DLQ; antes 503 eterno bloqueaba la cola en orden del bus.
